@@ -1,7 +1,7 @@
 /* ============================================================
-   HYDEA — game.js (v6)
-   Detail page koycash-style + identity preserved
-   Identifier: slug (code dihapus)
+   HYDEA — game.js (v7)
+   Detail page + icon PNG + glow
+   Identifier: slug
    ============================================================ */
 
 function escUrl(u) {
@@ -9,14 +9,24 @@ function escUrl(u) {
     .replace(/\)/g, '%29').replace(/\(/g, '%28');
 }
 
+/* ---------- Platform icons (Icons8 PNG + glow) ---------- */
+const ICON_ANDROID = 'https://img.icons8.com/?size=100&id=2586&format=png&color=3ddc84';
+const ICON_WINDOWS = 'https://img.icons8.com/?size=100&id=JSovFPeJN9IG&format=png&color=00a8ff';
+
 function platformIconsDetail(game) {
   const platforms = Array.isArray(game.platforms) && game.platforms.length
     ? game.platforms : ['android'];
   return platforms.map(p => {
     const k = String(p).toLowerCase();
-    if (k === 'android') return '<span class="kc-stat-plat" title="Android">🤖</span>';
-    if (k === 'pc') return '<span class="kc-stat-plat" title="PC">💻</span>';
-    if (k === 'joiplay') return '<span class="kc-stat-plat" title="Joiplay">🎮</span>';
+    if (k === 'android') {
+      return `<span class="kc-stat-plat kc-plat-android" title="Android"><img src="${ICON_ANDROID}" alt="Android" style="width:12px;height:12px;"></span>`;
+    }
+    if (k === 'pc' || k === 'windows') {
+      return `<span class="kc-stat-plat kc-plat-windows" title="PC"><img src="${ICON_WINDOWS}" alt="PC" style="width:12px;height:12px;"></span>`;
+    }
+    if (k === 'joiplay') {
+      return `<span class="kc-stat-plat" title="Joiplay">🎮</span>`;
+    }
     return '';
   }).join('');
 }
@@ -26,9 +36,15 @@ function platformIconsInfo(game) {
     ? game.platforms : ['android'];
   return platforms.map(p => {
     const k = String(p).toLowerCase();
-    if (k === 'android') return '<span class="kc-info-plat" title="Android">🤖</span>';
-    if (k === 'pc') return '<span class="kc-info-plat" title="PC">💻</span>';
-    if (k === 'joiplay') return '<span class="kc-info-plat" title="Joiplay">🎮</span>';
+    if (k === 'android') {
+      return `<span class="kc-info-plat kc-plat-android" title="Android"><img src="${ICON_ANDROID}" alt="Android" style="width:11px;height:11px;"></span>`;
+    }
+    if (k === 'pc' || k === 'windows') {
+      return `<span class="kc-info-plat kc-plat-windows" title="PC"><img src="${ICON_WINDOWS}" alt="PC" style="width:11px;height:11px;"></span>`;
+    }
+    if (k === 'joiplay') {
+      return `<span class="kc-info-plat" title="Joiplay">🎮</span>`;
+    }
     return '';
   }).join('');
 }
@@ -48,9 +64,7 @@ function getScreenshots(game) {
   return game.cover ? [game.cover] : [];
 }
 
-/* ============================================================
-   DETAIL BUILDER
-   ============================================================ */
+/* ---------- Detail builder ---------- */
 function buildDetailPage(game) {
   const title = escapeHtml(game.title);
   const meta = escapeHtml(game.meta || '');
@@ -95,7 +109,6 @@ function buildDetailPage(game) {
   const bahasa = game.tl ? 'Indonesia' : 'Original';
 
   return `
-    <!-- ===== HERO ===== -->
     <section class="kc-detail-hero">
       <div class="kc-detail-hero-bg" style="background-image:url(&quot;${coverBg}&quot;)"></div>
       <div class="kc-detail-hero-overlay"></div>
@@ -107,15 +120,12 @@ function buildDetailPage(game) {
         <div class="kc-detail-info">
           <div class="kc-detail-badges">${badges.join('')}</div>
           <h1 class="kc-detail-title">${title}</h1>
-          <div class="kc-detail-genres">
-            ${chips}${moreCount}
-          </div>
+          <div class="kc-detail-genres">${chips}${moreCount}</div>
           <button type="button" class="kc-shots-toggle" id="gotoShots">🖼 Lihat screenshot ›</button>
         </div>
       </div>
     </section>
 
-    <!-- ===== STATS STRIP ===== -->
     <div class="kc-stats-strip">
       <div class="kc-stat-cell">
         <div class="kc-stat-label">Versi Game</div>
@@ -137,9 +147,7 @@ function buildDetailPage(game) {
       </div>
     </div>
 
-    <!-- ===== GRID: LEFT + SIDEBAR ===== -->
     <div class="kc-detail-grid">
-
       <div class="kc-detail-left">
         <div class="kc-panel">
           <h2 class="kc-panel-title">Tentang Game</h2>
@@ -165,7 +173,6 @@ function buildDetailPage(game) {
           <div class="kc-shots-rail" id="shotsRail">${shotsHtml}</div>
         </div>
 
-        <!-- identitas Blogger: bottom nav WA + YouTube -->
         <div class="hermes-bottom-nav" style="margin-top:6px;">
           <a class="hermes-bottom-item" href="${HYDEA.whatsapp}" target="_blank" rel="noopener">
             <span class="emoji">💬</span>
@@ -215,40 +222,14 @@ function buildDetailPage(game) {
         <div class="kc-panel">
           <h2 class="kc-panel-title">Informasi Game</h2>
           <ul class="kc-info-list">
-            <li class="kc-info-row">
-              <span class="kc-info-key">Versi Game</span>
-              <span class="kc-info-val">${version}</span>
-            </li>
-            <li class="kc-info-row">
-              <span class="kc-info-key">Platform</span>
-              <span class="kc-info-val"><span class="kc-info-plats">${platformIconsInfo(game)}</span></span>
-            </li>
-            <li class="kc-info-row">
-              <span class="kc-info-key">Bahasa</span>
-              <span class="kc-info-val">
-                ${game.tl ? '<span class="kc-stat-lang">🇮🇩 Indonesia</span>' : escapeHtml(bahasa)}
-              </span>
-            </li>
-            <li class="kc-info-row">
-              <span class="kc-info-key">Ukuran File</span>
-              <span class="kc-info-val">${size}</span>
-            </li>
-            <li class="kc-info-row">
-              <span class="kc-info-key">Tahun Rilis</span>
-              <span class="kc-info-val">${year}</span>
-            </li>
-            <li class="kc-info-row">
-              <span class="kc-info-key">Studio</span>
-              <span class="kc-info-val">${studio}</span>
-            </li>
-            <li class="kc-info-row">
-              <span class="kc-info-key">Posting</span>
-              <span class="kc-info-val">${escapeHtml(posting)}</span>
-            </li>
-            <li class="kc-info-row">
-              <span class="kc-info-key">Status Game</span>
-              <span class="kc-info-val">${escapeHtml(status)}</span>
-            </li>
+            <li class="kc-info-row"><span class="kc-info-key">Versi Game</span><span class="kc-info-val">${version}</span></li>
+            <li class="kc-info-row"><span class="kc-info-key">Platform</span><span class="kc-info-val"><span class="kc-info-plats">${platformIconsInfo(game)}</span></span></li>
+            <li class="kc-info-row"><span class="kc-info-key">Bahasa</span><span class="kc-info-val">${game.tl ? '<span class="kc-stat-lang">🇮🇩 Indonesia</span>' : escapeHtml(bahasa)}</span></li>
+            <li class="kc-info-row"><span class="kc-info-key">Ukuran File</span><span class="kc-info-val">${size}</span></li>
+            <li class="kc-info-row"><span class="kc-info-key">Tahun Rilis</span><span class="kc-info-val">${year}</span></li>
+            <li class="kc-info-row"><span class="kc-info-key">Studio</span><span class="kc-info-val">${studio}</span></li>
+            <li class="kc-info-row"><span class="kc-info-key">Posting</span><span class="kc-info-val">${escapeHtml(posting)}</span></li>
+            <li class="kc-info-row"><span class="kc-info-key">Status Game</span><span class="kc-info-val">${escapeHtml(status)}</span></li>
           </ul>
         </div>
 
@@ -277,9 +258,7 @@ function buildDetailPage(game) {
   `;
 }
 
-/* ============================================================
-   SUGGESTION — "Mungkin Kamu Suka"
-   ============================================================ */
+/* ---------- Suggestions ---------- */
 function buildSuggestions(allGames, current) {
   const curTags = (current.tags || []).map(t => String(t).toLowerCase());
   const curId = gameId(current);
@@ -323,9 +302,7 @@ function renderSuggestions(games, current) {
   if (typeof bindRailButtons === 'function') bindRailButtons();
 }
 
-/* ============================================================
-   INIT DETAIL
-   ============================================================ */
+/* ---------- Init detail ---------- */
 async function initDetailPage() {
   const slug = getQueryParam('slug');
   const root = document.getElementById('detailRoot');
@@ -346,7 +323,6 @@ async function initDetailPage() {
 
     saveRecentGame(gameId(game));
 
-    /* metadata */
     document.title = `${game.title} — hydea last of kitty`;
     const ogTitle = document.querySelector('meta[property="og:title"]');
     const ogImg = document.querySelector('meta[property="og:image"]');
@@ -359,12 +335,10 @@ async function initDetailPage() {
 
     root.innerHTML = buildDetailPage(game);
 
-    /* copy password */
     root.querySelectorAll('[data-copy]').forEach(btn => {
       btn.addEventListener('click', () => copyText(btn.dataset.copy));
     });
 
-    /* modal about */
     root.querySelectorAll('[data-modal]').forEach(btn => {
       btn.addEventListener('click', () => {
         const modal = document.getElementById(btn.getAttribute('data-modal'));
@@ -384,7 +358,6 @@ async function initDetailPage() {
       }
     });
 
-    /* goto screenshots */
     const goto = document.getElementById('gotoShots');
     const shotsPanel = document.getElementById('shotsPanel');
     if (goto && shotsPanel) {
@@ -393,7 +366,6 @@ async function initDetailPage() {
       });
     }
 
-    /* shots carousel */
     const rail = document.getElementById('shotsRail');
     const counter = document.getElementById('shotsCounter');
     if (rail) {
@@ -417,7 +389,6 @@ async function initDetailPage() {
       updateCounter();
     }
 
-    /* share */
     const shareBtn = document.getElementById('shareGameBtn');
     if (shareBtn) {
       shareBtn.addEventListener('click', async () => {
@@ -430,7 +401,6 @@ async function initDetailPage() {
       });
     }
 
-    /* suggestions */
     renderSuggestions(games, game);
 
   } catch (err) {
