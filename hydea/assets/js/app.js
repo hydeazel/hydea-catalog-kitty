@@ -1,5 +1,7 @@
 /* ============================================================
-   HYDEA — app.js (v3 — full)
+   HYDEA — app.js (v4)
+   Shared: config, helpers, gates, nav, recent, stats
+   Identifier: slug (code dihapus)
    ============================================================ */
 
 const HYDEA = {
@@ -43,6 +45,19 @@ function getQueryParam(key) {
   return new URLSearchParams(window.location.search).get(key);
 }
 
+/* ---------- ID helpers (slug sebagai identifier utama) ---------- */
+function slugify(s) {
+  return String(s || '').toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function gameId(g) {
+  return g.slug || slugify(g.title);
+}
+
+/* ---------- Clipboard + toast ---------- */
 function copyText(text) {
   if (navigator.clipboard) {
     navigator.clipboard.writeText(text).then(() => toast('Copied!'));
@@ -124,12 +139,12 @@ function initTopNav() {
   });
 }
 
-/* ---------- Recently Visited Storage ---------- */
-function saveRecentGame(code) {
+/* ---------- Recently Visited Storage (slug) ---------- */
+function saveRecentGame(id) {
   try {
     let recent = JSON.parse(localStorage.getItem('hydea_recent') || '[]');
-    recent = recent.filter(c => c !== code);
-    recent.unshift(code);
+    recent = recent.filter(x => x !== id);
+    recent.unshift(id);
     recent = recent.slice(0, 4);
     localStorage.setItem('hydea_recent', JSON.stringify(recent));
   } catch (e) {}
@@ -154,7 +169,7 @@ async function initStats() {
     const games = await loadGames();
     if (totalEl) totalEl.textContent = games.length;
     if (tlEl) tlEl.textContent = games.filter(g => g.tl).length;
-    if (freeEl) freeEl.textContent = games.filter(g => (g.access || 'free') === 'free').length;
+    if (freeEl) freeEl.textContent = games.filter(g => (g.access || 'premium') === 'free').length;
   } catch (err) {
     console.error(err);
   }
