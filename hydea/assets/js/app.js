@@ -5,6 +5,9 @@
    ============================================================ */
 
 const HYDEA = {
+   /* ---------- Platform icons (single source of truth) ---------- */
+const ICON_ANDROID = 'https://cdn.photo2url.com/uploads/2026/12/aa1f4d1a-9833-4cf6-87f5-86cc9e5060e0.png';
+const ICON_WINDOWS = 'https://cdn.photo2url.com/uploads/2026/12/3f977f09-153e-4e54-bf8b-b738e6cdcd6e.png';
   dataUrl: '/games.json',
   brand: 'hydea last of kitty',
   whatsapp: 'https://whatsapp.com/channel/0029VbEN26C1dAw9WSQqkh3o',
