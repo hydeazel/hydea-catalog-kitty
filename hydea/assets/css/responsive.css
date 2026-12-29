@@ -1,0 +1,27 @@
+@media (max-width: 768px) {
+  .hermes-topnav { padding-left: 160px; }
+  .hermes-brand { font-size: 18px; }
+  .hermes-section-title { font-size: 24px; }
+  .hermes-stats { gap: 20px; }
+  .hermes-stat-num { font-size: 30px; }
+  .hermes-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+}
+
+@media (max-width: 480px) {
+  .hermes-link-page { padding-top: 70px; }
+  .hermes-brand { font-size: 18px; top: 20px; left: 20px; }
+  .hermes-image-protect { width: 210px; }
+  .hermes-watermark-bar { font-size: 9px; padding: 4px 6px; }
+  .hermes-game-title { font-size: 18px; }
+  .hermes-btn { padding: 16px; font-size: 13px; }
+  .hermes-tutorial-btn { padding: 14px; font-size: 12px; }
+  .hermes-bottom-nav { gap: 16px; flex-wrap: wrap; }
+  .hermes-bottom-item { font-size: 10px; }
+  .hermes-topnav { padding: 10px 16px; padding-top: 68px; padding-left: 16px; }
+  .hermes-catalog { padding: 20px 16px 40px; }
+  .hermes-agegate-brand { font-size: 32px; }
+  .hermes-stats { flex-wrap: wrap; }
+  .hermes-searchbar { flex-direction: column; }
+  .hermes-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .hermes-grid .hermes-game-title { font-size: 13px; }
+}
