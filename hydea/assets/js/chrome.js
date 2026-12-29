@@ -1,17 +1,17 @@
 /* ============================================================
    HYDEA — chrome.js (v2)
-   Header + tabs + drawer + footer — match koycash 1:1
+   Inject header + tabs + drawer + footer koycash
    ============================================================ */
 (function () {
   if (document.body.dataset.chrome === 'off') return;
   const page = document.body.dataset.page || '';
 
   const tabs = [
-    { href: '/index.html',    label: 'HOME',     icon: 'home',   page: 'home' },
-    { href: '/premium.html',  label: 'PREMIUM',  icon: 'crown',  page: 'premium' },
-    { href: '/top-game.html', label: 'TOP GAME', icon: 'trophy', page: 'top-game' },
+    { href: '/index.html',    label: 'HOME',     icon: 'home',    page: 'home' },
+    { href: '/premium.html',  label: 'PREMIUM',  icon: 'crown',   page: 'premium' },
+    { href: '/top-game.html', label: 'TOP GAME', icon: 'trophy',  page: 'top-game' },
     { href: '/bantuan.html',  label: 'BANTUAN',  icon: 'headset', page: 'bantuan' },
-    { href: '/donasi.html',   label: 'DONASI',   icon: 'heart',  page: 'donasi' },
+    { href: '/donasi.html',   label: 'DONASI',   icon: 'heart',   page: 'donasi' },
   ];
 
   const icons = {
