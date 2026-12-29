@@ -12,16 +12,39 @@
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/css/style.css" />
   <link rel="stylesheet" href="/assets/css/responsive.css" />
+  <link rel="stylesheet" href="/assets/css/koycash.css" />
 </head>
-<body class="hermes-shell page-detail" data-page="detail">
+<body class="hermes-shell page-detail" data-page="detail" data-chrome="off">
   <div class="hermes-bg"></div>
 
-  <main class="hermes-link-page">
-    <a class="hermes-brand" href="/index.html">hydea<br>last of <em>kitty</em></a>
+  <header class="kc-detail-top">
+    <a class="kc-back-btn" href="/index.html"
+       onclick="if(history.length>1){history.back();return false;}">← Kembali</a>
+    <a class="kc-detail-brand" href="/index.html">hydea last of <em>kitty</em></a>
+    <a class="kc-home-btn" href="/index.html">⌂ Home</a>
+  </header>
+
+  <main class="kc-detail-main">
     <div id="detailRoot"></div>
+    <div id="suggestSlot"></div>
   </main>
 
+  <footer class="kc-footer kc-detail-footer">
+    <div class="kc-footer-brand">
+      <span class="kc-footer-logo">hydea last of <em>kitty</em></span>
+      <span class="kc-footer-tag">Temukan game berikutnya di HYDEA</span>
+    </div>
+    <nav class="kc-footer-links">
+      <a href="/request.html">Request Game</a>
+      <a href="/bantuan.html">Bantuan</a>
+      <a href="/cara.html">Cara Download</a>
+      <a href="/tentang.html">Tentang</a>
+    </nav>
+    <div class="kc-footer-copy">© 2026 hydea last of kitty</div>
+  </footer>
+
   <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/catalog.js"></script>
   <script src="/assets/js/game.js"></script>
 </body>
 </html>
