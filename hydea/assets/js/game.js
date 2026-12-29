@@ -1,5 +1,7 @@
 /* ============================================================
-   HYDEA — game.js (v5 — koycash-style detail + identity kept)
+   HYDEA — game.js (v6)
+   Detail page koycash-style + identity preserved
+   Identifier: slug (code dihapus)
    ============================================================ */
 
 function escUrl(u) {
@@ -8,7 +10,8 @@ function escUrl(u) {
 }
 
 function platformIconsDetail(game) {
-  const platforms = Array.isArray(game.platforms) ? game.platforms : ['android'];
+  const platforms = Array.isArray(game.platforms) && game.platforms.length
+    ? game.platforms : ['android'];
   return platforms.map(p => {
     const k = String(p).toLowerCase();
     if (k === 'android') return '<span class="kc-stat-plat" title="Android">🤖</span>';
@@ -19,7 +22,8 @@ function platformIconsDetail(game) {
 }
 
 function platformIconsInfo(game) {
-  const platforms = Array.isArray(game.platforms) ? game.platforms : ['android'];
+  const platforms = Array.isArray(game.platforms) && game.platforms.length
+    ? game.platforms : ['android'];
   return platforms.map(p => {
     const k = String(p).toLowerCase();
     if (k === 'android') return '<span class="kc-info-plat" title="Android">🤖</span>';
@@ -44,6 +48,9 @@ function getScreenshots(game) {
   return game.cover ? [game.cover] : [];
 }
 
+/* ============================================================
+   DETAIL BUILDER
+   ============================================================ */
 function buildDetailPage(game) {
   const title = escapeHtml(game.title);
   const meta = escapeHtml(game.meta || '');
@@ -275,7 +282,8 @@ function buildDetailPage(game) {
    ============================================================ */
 function buildSuggestions(allGames, current) {
   const curTags = (current.tags || []).map(t => String(t).toLowerCase());
-  const others = allGames.filter(g => g.code !== current.code);
+  const curId = gameId(current);
+  const others = allGames.filter(g => gameId(g) !== curId);
 
   const scored = others.map(g => {
     const gTags = (g.tags || []).map(t => String(t).toLowerCase());
@@ -319,24 +327,24 @@ function renderSuggestions(games, current) {
    INIT DETAIL
    ============================================================ */
 async function initDetailPage() {
-  const code = getQueryParam('code');
+  const slug = getQueryParam('slug');
   const root = document.getElementById('detailRoot');
   if (!root) return;
 
-  if (!code) {
-    root.innerHTML = '<div class="kc-empty">Missing game code.</div>';
+  if (!slug) {
+    root.innerHTML = '<div class="kc-empty">Missing game slug.</div>';
     return;
   }
 
   try {
     const games = await loadGames();
-    const game = games.find(g => g.code === code);
+    const game = games.find(g => gameId(g) === slug);
     if (!game) {
       root.innerHTML = '<div class="kc-empty">Game not found.</div>';
       return;
     }
 
-    saveRecentGame(game.code);
+    saveRecentGame(gameId(game));
 
     /* metadata */
     document.title = `${game.title} — hydea last of kitty`;
