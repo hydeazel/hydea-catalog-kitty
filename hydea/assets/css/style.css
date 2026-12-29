@@ -1,0 +1,690 @@
+/* ============================================================
+   HYDEA — hydea last of kitty
+   ============================================================ */
+
+:root {
+  --bg-blue: #0000f2;
+  --neon: #edff45;
+  --white: #f5f5f5;
+  --muted: #A5A5C7;
+  --midnight: #17182D;
+  --navy: #101126;
+  --font-display: 'Playfair Display', 'Times New Roman', serif;
+  --font-mono: 'Courier Prime', 'Courier New', monospace;
+  --font-ui: 'Oswald', 'Bebas Neue', 'Courier Prime', sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+img { max-width: 100%; }
+
+/* ============ BACKGROUND LAYER ============ */
+.hermes-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: url('https://cdn.phototourl.com/anon/2026-12-13-546dd5ec-9b22-4c3c-a9d5-de28507c14fe.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-color: var(--bg-blue);
+}
+.hermes-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,0,50,0.75) 0%, rgba(0,0,15,0.9) 100%);
+}
+.hermes-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============ PAGE SHELL ============ */
+.hermes-shell {
+  min-height: 100vh;
+  color: var(--white);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ============ BRAND ============ */
+.hermes-brand {
+  display: block;
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  z-index: 100;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+  text-decoration: none;
+  text-align: left;
+}
+.hermes-brand em {
+  font-style: italic;
+  color: var(--neon);
+  text-shadow: 0 0 10px rgba(237,255,69,0.6), 0 0 20px rgba(237,255,69,0.3);
+  animation: hermes-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes hermes-glow {
+  0%   { text-shadow: 0 0 8px rgba(237,255,69,0.4), 0 0 15px rgba(237,255,69,0.1); }
+  100% { text-shadow: 0 0 15px rgba(237,255,69,0.8), 0 0 30px rgba(237,255,69,0.4); }
+}
+@keyframes hermes-fade {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes hermes-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.3; transform: scale(0.8); }
+}
+
+/* ============ TOP NAV ============ */
+.hermes-topnav {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  display: flex;
+  gap: 8px;
+  padding: 12px 20px 12px 200px;
+  background: rgba(0,0,15,0.55);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(237,255,69,0.15);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.hermes-topnav a {
+  color: rgba(245,245,245,0.75);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+.hermes-topnav a:hover,
+.hermes-topnav a.active {
+  color: var(--neon);
+  border-color: var(--neon);
+}
+
+/* ============ CONTAINERS ============ */
+.hermes-container {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: hermes-fade 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.hermes-container-wide {
+  max-width: 1100px;
+  padding: 0 20px;
+}
+
+/* ============ DETAIL PAGE ============ */
+.hermes-link-page {
+  margin: 0;
+  padding: 80px 20px 40px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* ============ TL BADGE ============ */
+.hermes-tl-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  background: rgba(237,255,69,0.15);
+  border: 1px solid var(--neon);
+  color: var(--neon);
+  border-radius: 50px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  box-shadow: 0 0 15px rgba(237,255,69,0.2);
+  backdrop-filter: blur(4px);
+}
+
+/* ============ GAME CARD ============ */
+.hermes-image-protect {
+  position: relative;
+  width: 240px;
+  max-width: 100%;
+  margin: 0 auto 14px;
+  border-radius: 12px;
+  border: 2px solid rgba(237,255,69,0.3);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+a.hermes-card-link { text-decoration: none; color: inherit; display: block; }
+a.hermes-card-link:hover .hermes-image-protect {
+  border-color: var(--neon);
+  transform: translateY(-3px);
+}
+.hermes-image-protect::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: transparent;
+}
+.hermes-watermark-bar {
+  width: 100%;
+  background: rgba(237,255,69,0.14);
+  color: var(--neon);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 5px 6px;
+  line-height: 1.2;
+  border-bottom: 1px solid rgba(237,255,69,0.35);
+  text-shadow: 0 0 8px rgba(237,255,69,0.6);
+  pointer-events: none;
+  user-select: none;
+}
+.hermes-game-image {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.hermes-game-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.15;
+  color: var(--white);
+  text-align: center;
+  margin: 0 auto 6px;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.8), 0 0 18px rgba(237,255,69,0.25);
+}
+.hermes-game-meta {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--neon);
+  text-align: center;
+  margin: 0 auto 16px;
+  opacity: 0.9;
+}
+
+/* ============ LABEL ============ */
+.hermes-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--neon);
+  margin-bottom: 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(237,255,69,0.4);
+}
+.hermes-label-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--neon);
+  border-radius: 50%;
+  display: inline-block;
+  animation: hermes-pulse 1.8s ease-in-out infinite;
+}
+
+/* ============ BUTTONS ============ */
+.hermes-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 20px 24px;
+  background-color: var(--neon);
+  color: var(--bg-blue);
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  border: 2px solid var(--neon);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  transition: color 0.25s ease;
+  cursor: pointer;
+  font-family: var(--font-mono);
+}
+.hermes-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bg-blue);
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 0;
+}
+.hermes-btn:hover { color: var(--neon); }
+.hermes-btn:hover::before { transform: translateY(0); }
+.hermes-btn > span { position: relative; z-index: 1; }
+.hermes-btn-arrow { font-size: 18px; transition: transform 0.25s ease; }
+.hermes-btn:hover .hermes-btn-arrow { transform: translateX(4px); }
+
+.hermes-tutorial-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 16px 24px;
+  background-color: transparent;
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  border: 1px solid rgba(245,245,245,0.3);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.hermes-tutorial-btn:hover {
+  background-color: rgba(237,255,69,0.08);
+  border-color: var(--neon);
+  color: var(--neon);
+}
+
+/* ============ BOTTOM NAV ============ */
+.hermes-bottom-nav {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(245,245,245,0.1);
+  width: 100%;
+}
+.hermes-bottom-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(245,245,245,0.7);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  padding: 0;
+}
+.hermes-bottom-item:hover { color: var(--neon); }
+.hermes-bottom-item .emoji {
+  font-size: 14px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: grayscale(1) brightness(10);
+  transition: filter 0.2s ease;
+}
+.hermes-bottom-item:hover .emoji { filter: grayscale(0) brightness(1); }
+
+/* ============ MODAL ============ */
+.hermes-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0,0,15,0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-family: var(--font-mono);
+}
+.hermes-modal.is-open { display: flex; }
+.hermes-modal-card {
+  position: relative;
+  max-width: 440px;
+  width: 100%;
+  background: rgba(0,0,30,0.95);
+  border: 1px solid rgba(237,255,69,0.4);
+  padding: 32px 26px;
+  color: var(--white);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  animation: hermes-fade 0.35s ease both;
+}
+.hermes-modal-card h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 900;
+  color: var(--neon);
+  margin: 0 0 14px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.hermes-modal-card p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(245,245,245,0.85);
+  margin: 0 0 18px;
+  text-align: justify;
+  white-space: pre-line;
+}
+.hermes-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: var(--white);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 8px;
+  transition: color 0.2s ease;
+}
+.hermes-modal-close:hover { color: var(--neon); }
+
+/* ============ FOOTER ============ */
+.hermes-footer {
+  margin-top: 24px;
+  font-size: 10px;
+  color: rgba(245,245,245,0.4);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 40px 20px 30px;
+}
+
+/* ============ AGE GATE ============ */
+.hermes-agegate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999999;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: var(--font-mono);
+  animation: hermes-fade 0.4s ease both;
+}
+.hermes-agegate.is-hidden { display: none; }
+.hermes-agegate-inner {
+  max-width: 360px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  z-index: 10000000;
+}
+.hermes-agegate-brand {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  text-shadow: 0 4px 30px rgba(0,0,0,0.8);
+  margin-bottom: 28px;
+}
+.hermes-agegate-brand em {
+  font-style: italic;
+  color: var(--neon);
+  text-shadow: 0 0 12px rgba(237,255,69,0.7), 0 0 30px rgba(237,255,69,0.35);
+  animation: hermes-glow 3s ease-in-out infinite alternate;
+}
+.hermes-agegate-text {
+  color: rgba(245,245,245,0.72);
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0 0 30px;
+  font-weight: 700;
+}
+.hermes-agegate-btns {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  align-items: center;
+}
+.hermes-agegate-btn {
+  min-width: 110px;
+  padding: 14px 22px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border: 2px solid;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border-radius: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.hermes-agegate-btn.ok {
+  background: var(--neon);
+  border-color: var(--neon);
+  color: var(--bg-blue);
+  box-shadow: 0 0 20px rgba(237,255,69,0.4);
+}
+.hermes-agegate-btn.ok:hover {
+  background: #f2ff7a;
+  box-shadow: 0 0 30px rgba(237,255,69,0.6);
+  transform: translateY(-1px);
+}
+.hermes-agegate-btn.cancel {
+  background: transparent;
+  border-color: rgba(245,245,245,0.3);
+  color: var(--white);
+}
+.hermes-agegate-btn.cancel:hover {
+  border-color: var(--neon);
+  color: var(--neon);
+}
+
+/* ============ CATALOG GRID ============ */
+.hermes-catalog {
+  padding: 100px 20px 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.hermes-section-title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-style: italic;
+  font-weight: 900;
+  color: var(--white);
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+}
+.hermes-section-sub {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--neon);
+  margin-bottom: 32px;
+  font-weight: 700;
+}
+.hermes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 24px;
+}
+.hermes-grid .hermes-image-protect {
+  width: 100%;
+  margin-bottom: 10px;
+}
+.hermes-grid .hermes-game-title { font-size: 15px; }
+.hermes-grid .hermes-game-meta { font-size: 8px; margin-bottom: 0; }
+
+/* ============ SEARCH BAR ============ */
+.hermes-searchbar {
+  display: flex;
+  gap: 10px;
+  max-width: 600px;
+  margin: 0 auto 32px;
+}
+.hermes-search-input {
+  flex: 1;
+  padding: 16px 18px;
+  background: rgba(0,0,30,0.85);
+  border: 1px solid rgba(237,255,69,0.4);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.hermes-search-input:focus { border-color: var(--neon); }
+.hermes-search-input::placeholder { color: rgba(245,245,245,0.35); }
+
+/* ============ FILTER PILLS ============ */
+.hermes-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+.hermes-pill {
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid rgba(245,245,245,0.25);
+  color: rgba(245,245,245,0.75);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+.hermes-pill:hover,
+.hermes-pill.active {
+  border-color: var(--neon);
+  color: var(--neon);
+  background: rgba(237,255,69,0.08);
+}
+
+/* ============ STATS ============ */
+.hermes-stats {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  margin: 24px 0 40px;
+}
+.hermes-stat {
+  text-align: center;
+}
+.hermes-stat-num {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--neon);
+  line-height: 1;
+  text-shadow: 0 0 20px rgba(237,255,69,0.4);
+}
+.hermes-stat-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 8px;
+  font-weight: 700;
+}
+
+/* ============ COPY BUTTON ============ */
+.hermes-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid rgba(237,255,69,0.4);
+  color: var(--neon);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.hermes-copy-btn:hover {
+  background: rgba(237,255,69,0.1);
+  border-color: var(--neon);
+}
+
+/* ============ LOADING / EMPTY ============ */
+.hermes-loading,
+.hermes-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  grid-column: 1 / -1;
+}
