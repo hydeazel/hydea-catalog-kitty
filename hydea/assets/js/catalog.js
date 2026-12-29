@@ -1,7 +1,7 @@
 /* ============================================================
-   HYDEA — catalog.js (v9)
+   HYDEA — catalog.js (v10)
    Homepage rails + dense grid + recent
-   Identifier: slug · platform icons: Icons8 PNG + glow
+   Platform icon: custom PNG + glow
    ============================================================ */
 
 function sortByDateDesc(a, b) {
@@ -28,9 +28,9 @@ function escapeUrl(u) {
     .replace(/\)/g, '%29').replace(/\(/g, '%28');
 }
 
-/* ---------- Platform icons (Icons8 PNG + glow) ---------- */
-const ICON_ANDROID = 'https://img.icons8.com/?size=100&id=2586&format=png&color=3ddc84';
-const ICON_WINDOWS = 'https://img.icons8.com/?size=100&id=JSovFPeJN9IG&format=png&color=00a8ff';
+/* ---------- Platform icons (custom PNG) ---------- */
+const ICON_ANDROID = 'https://cdn.photo2url.com/uploads/2026/12/aa1f4d1a-9833-4cf6-87f5-86cc9e5060e0.png';
+const ICON_WINDOWS = 'https://cdn.photo2url.com/uploads/2026/12/3f977f09-153e-4e54-bf8b-b738e6cdcd6e.png';
 
 function platformIcons(game) {
   const platforms = Array.isArray(game.platforms) && game.platforms.length
