@@ -1,5 +1,5 @@
 /* ============================================================
-   HYDEA — game.js
+   HYDEA — game.js (v3 — full, dengan recent save)
    ============================================================ */
 
 function buildDetailPage(game) {
@@ -116,6 +116,10 @@ async function initDetailPage() {
       return;
     }
 
+    /* Simpan ke recent — dipakai section "Baru Kamu Buka" di homepage */
+    saveRecentGame(game.code);
+
+    /* Update metadata halaman */
     document.title = `${game.title} — hydea last of kitty`;
     const ogTitle = document.querySelector('meta[property="og:title"]');
     const ogImg = document.querySelector('meta[property="og:image"]');
@@ -126,12 +130,15 @@ async function initDetailPage() {
     if (ogImg && game.cover) ogImg.setAttribute('content', game.cover);
     if (twImg && game.cover) twImg.setAttribute('content', game.cover);
 
+    /* Render konten */
     root.innerHTML = buildDetailPage(game);
 
+    /* Copy password buttons */
     root.querySelectorAll('[data-copy]').forEach(btn => {
       btn.addEventListener('click', () => copyText(btn.dataset.copy));
     });
 
+    /* Modal bindings (About Game) */
     root.querySelectorAll('[data-modal]').forEach(btn => {
       btn.addEventListener('click', () => {
         const modal = document.getElementById(btn.getAttribute('data-modal'));
