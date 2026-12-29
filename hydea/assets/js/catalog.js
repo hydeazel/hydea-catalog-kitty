@@ -1,7 +1,31 @@
 /* ============================================================
-   HYDEA — catalog.js (v3 — minimalist + recent)
+   HYDEA — catalog.js (v4 — badges platform + TL)
    ============================================================ */
 
+/* ---------- Mini badges (untuk card) ---------- */
+function buildCardBadges(game) {
+  const badges = [];
+
+  if (game.tl) {
+    badges.push('<span class="hermes-card-badge hermes-card-badge-tl" title="TL Indonesia">🇮🇩</span>');
+  }
+
+  const platforms = Array.isArray(game.platforms) ? game.platforms : ['android'];
+  platforms.forEach(p => {
+    const key = String(p).toLowerCase();
+    if (key === 'android') {
+      badges.push('<span class="hermes-card-badge hermes-card-badge-android" title="Android">🤖</span>');
+    } else if (key === 'pc') {
+      badges.push('<span class="hermes-card-badge hermes-card-badge-pc" title="PC">💻</span>');
+    } else if (key === 'joiplay') {
+      badges.push('<span class="hermes-card-badge hermes-card-badge-joiplay" title="Joiplay">🎮</span>');
+    }
+  });
+
+  return badges.length ? `<div class="hermes-card-badges">${badges.join('')}</div>` : '';
+}
+
+/* ---------- Card builder ---------- */
 function buildGameCard(game) {
   const href = `/game.html?code=${encodeURIComponent(game.code)}`;
   const title = escapeHtml(game.title);
@@ -17,10 +41,12 @@ function buildGameCard(game) {
       </div>
       <div class="hermes-game-title">${title}</div>
       <div class="hermes-game-meta">${meta}</div>
+      ${buildCardBadges(game)}
     </a>
   `;
 }
 
+/* ---------- Grid renderer ---------- */
 function renderGrid(container, games, emptyMsg = 'Belum ada game.') {
   if (!container) return;
   if (!games || games.length === 0) {
@@ -72,11 +98,9 @@ async function initHomepage() {
   try {
     const games = await loadGames();
 
-    // Latest
     const latest = [...games].sort(sortByDateDesc);
     if (latestGrid) renderGrid(latestGrid, latest.slice(0, 8), 'Belum ada game.');
 
-    // Premium — hide section if empty
     if (premiumGrid) {
       const premium = games.filter(isPremium).sort(sortByDateDesc).slice(0, 4);
       if (premium.length > 0) {
@@ -87,10 +111,8 @@ async function initHomepage() {
       }
     }
 
-    // Recent
     initRecent(games);
 
-    // Category pills
     const pillHost = document.getElementById('categoryPills');
     if (pillHost) {
       const tagCounts = {};
