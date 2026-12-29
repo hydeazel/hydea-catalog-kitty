@@ -1,30 +1,122 @@
-.kc-hero-big {
-  position: relative;
-  border-radius: 14px;
-  overflow: hidden;
-  min-height: 360px;
-  margin-bottom: 30px;
-  background-size: cover;
-  background-position: center;
-  border: 1px solid rgba(237,255,69,0.25);
-  display: flex;
-  align-items: flex-end;
-}
-.kc-hero-big-overlay {
-  position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgba(0,0,20,0.95) 0%, rgba(0,0,20,0.7) 45%, rgba(0,0,20,0.2) 100%);
-}
-.kc-hero-big-content {
-  position: relative;
-  z-index: 2;
-  padding: 26px;
-  max-width: 620px;
-}
-.kc-hero-big-label { ... neon pill ... }
-.kc-hero-big-title { font-family Playfair italic 900, font-size 42px; }
-.kc-hero-big-meta { Courier 10px neon uppercase; }
-.kc-hero-big-actions { display flex gap 10px; margin: 14px 0; }
-.kc-hero-btn-primary { background neon; color bg-blue; padding 10px 20px; font-weight bold; }
-.kc-hero-btn-outline { border 1px solid neon; color neon; ... }
-.kc-hero-big-tags { display flex gap 6px; flex-wrap; }
-.kc-hero-tag { font-size 9px; padding 3px 10px; border 1px solid rgba; border-radius 999px; }
+/* ============================================================
+   HYDEA — chrome.js
+   Inject header + tabs + drawer + footer di semua halaman
+   Kecuali body[data-chrome="off"] (dipakai game.html)
+   ============================================================ */
+(function () {
+  if (document.body.dataset.chrome === 'off') return;
+  const page = document.body.dataset.page || '';
+
+  const tabs = [
+    { href: '/index.html',    label: 'HOME',     icon: 'home',   page: 'home' },
+    { href: '/premium.html',  label: 'PREMIUM',  icon: 'crown',  page: 'premium' },
+    { href: '/top-game.html', label: 'TOP GAME', icon: 'trophy', page: 'top-game' },
+    { href: '/cara.html',     label: 'BANTUAN',  icon: 'book',   page: 'cara' },
+    { href: '/donasi.html',   label: 'DONASI',   icon: 'heart',  page: 'donasi' },
+  ];
+
+  const icons = {
+    menu:   '<path d="M3 6h18M3 12h18M3 18h18"/>',
+    home:   '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
+    crown:  '<path d="M3 18h18L19 7l-4.5 4L12 5l-2.5 6L5 7z"/>',
+    trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>',
+    book:   '<path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h7M8 11h7"/>',
+    heart:  '<path d="M12 21s-7-4.5-9.5-8.5C.7 9.5 3 5 7 5c2 0 3.5 1 5 3 1.5-2 3-3 5-3 4 0 6.3 4.5 4.5 7.5C19 16.5 12 21 12 21z"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+    bell:   '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
+  };
+
+  const header = document.createElement('header');
+  header.className = 'kc-header';
+  header.innerHTML = `
+    <button class="kc-hamburger" id="drawerOpen" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${icons.menu}</svg>
+    </button>
+    <a class="kc-brand" href="/index.html">hydea last of <em>kitty</em></a>
+    <div class="kc-header-actions">
+      <a class="kc-icon-btn" href="/notifikasi.html" aria-label="Notifikasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icons.bell}</svg>
+      </a>
+      <a class="kc-icon-btn" href="/cari.html" aria-label="Cari">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icons.search}</svg>
+      </a>
+    </div>
+  `;
+
+  const tabsEl = document.createElement('nav');
+  tabsEl.className = 'kc-tabs';
+  tabsEl.innerHTML = tabs.map(t => `
+    <a href="${t.href}" class="${t.page === page ? 'active' : ''}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[t.icon]}</svg>
+      ${t.label}
+    </a>
+  `).join('');
+
+  const overlay = document.createElement('div');
+  overlay.className = 'kc-drawer-overlay';
+  overlay.id = 'drawerOverlay';
+
+  const drawer = document.createElement('aside');
+  drawer.className = 'kc-drawer';
+  drawer.id = 'drawer';
+  drawer.innerHTML = `
+    <div class="kc-drawer-head">
+      <span class="kc-drawer-brand">hydea last of <em>kitty</em></span>
+      <button class="kc-drawer-close" id="drawerClose" aria-label="Tutup">✕</button>
+    </div>
+    <div class="kc-drawer-mini-nav">
+      <a href="/index.html">Home</a>
+      <a href="/premium.html">Premium</a>
+      <a href="/top-game.html">Top Game</a>
+    </div>
+    <a class="kc-drawer-card" href="/request.html">
+      <span>🎮</span><span>REQUEST GAME</span><span class="kc-dc-arrow">›</span>
+    </a>
+    <a class="kc-drawer-card" href="/cara.html">
+      <span>⬇️</span><span>LANGKAH DOWNLOAD</span><span class="kc-dc-arrow">›</span>
+    </a>
+    <a class="kc-drawer-card" href="/notifikasi.html">
+      <span>🔔</span><span>NOTIFIKASI</span><span class="kc-dc-arrow">›</span>
+    </a>
+    <a class="kc-drawer-card" href="/tentang.html">
+      <span>ℹ️</span><span>TENTANG</span><span class="kc-dc-arrow">›</span>
+    </a>
+    <a class="kc-drawer-card" href="/donasi.html">
+      <span>❤️</span><span>BANTU KONTRIBUSI<span class="kc-dc-sub">Bayar Server</span></span><span class="kc-dc-arrow">↗</span>
+    </a>
+  `;
+
+  const footer = document.createElement('footer');
+  footer.className = 'kc-footer';
+  footer.innerHTML = `
+    <div class="kc-footer-brand">
+      <span class="kc-footer-logo">hydea last of <em>kitty</em></span>
+      <span class="kc-footer-tag">Temukan game berikutnya di HYDEA</span>
+    </div>
+    <nav class="kc-footer-links">
+      <a href="/request.html">Request Game</a>
+      <a href="/cara.html">Bantuan</a>
+      <a href="/cara.html">Cara Download</a>
+      <a href="/tentang.html">Tentang</a>
+    </nav>
+    <div class="kc-footer-copy">© 2026 hydea last of kitty</div>
+  `;
+
+  const body = document.body;
+  body.insertBefore(header, body.firstChild);
+  header.insertAdjacentElement('afterend', tabsEl);
+  tabsEl.insertAdjacentElement('afterend', overlay);
+  overlay.insertAdjacentElement('afterend', drawer);
+
+  const main = document.querySelector('.kc-main') || body;
+  main.appendChild(footer);
+
+  const openBtn = document.getElementById('drawerOpen');
+  const closeBtn = document.getElementById('drawerClose');
+  function open(){ drawer.classList.add('open'); overlay.classList.add('open'); document.body.style.overflow='hidden'; }
+  function close(){ drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.style.overflow=''; }
+  if (openBtn) openBtn.addEventListener('click', open);
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  overlay.addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+})();
