@@ -903,7 +903,7 @@ a.kc-genre-chip:hover { border-color: var(--neon); color: var(--neon); }
   filter: drop-shadow(0 0 4px rgba(0, 168, 255, 0.9));
 }
 
-/* ===== Platform icon (Icons8 PNG + glow) ===== */
+/* ===== Platform icon (custom PNG + glow) ===== */
 .kc-plat {
   width: 18px;
   height: 18px;
