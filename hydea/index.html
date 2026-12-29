@@ -17,8 +17,20 @@
 <body class="hermes-shell" data-page="home">
   <div class="hermes-bg"></div>
 
-  <a class="hermes-brand" href="/index.html">hydea<br>last of <em>kitty</em></a>
+  <!-- ===== HEADER (koycash-style: brand kiri, aksi kanan) ===== -->
+  <header class="hermes-app-header">
+    <a class="hermes-brand" href="/index.html">hydea<br>last of <em>kitty</em></a>
+    <div class="hermes-header-actions">
+      <a class="hermes-icon-btn" href="/cari.html" aria-label="Cari">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </a>
+      <a class="hermes-icon-btn" href="/notifikasi.html" aria-label="Notifikasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+      </a>
+    </div>
+  </header>
 
+  <!-- ===== TOP NAV (tetap ada, untuk navigasi cepat) ===== -->
   <nav class="hermes-topnav">
     <a href="/index.html">Home</a>
     <a href="/cari.html">Cari</a>
@@ -30,40 +42,63 @@
   </nav>
 
   <main class="hermes-catalog">
-    <header class="hermes-home-head">
-      <h1 class="hermes-home-title">hydea last of <em>kitty</em></h1>
-      <p class="hermes-home-sub">Akses Resmi · Koleksi Pilihan</p>
-    </header>
 
-    <a class="hermes-search-link" href="/cari.html">
-      <span class="hermes-search-icon">🔍</span>
-      <span>Cari judul, tag, atau kode...</span>
-    </a>
-
-    <div class="hermes-pills" id="categoryPills"></div>
-
-    <section class="hermes-section" id="recentSection" style="display:none;">
+    <!-- ===== SECTION 1: Game Terbaru (horizontal rail) ===== -->
+    <section class="hermes-rail-section">
       <div class="hermes-section-head">
-        <h2 class="hermes-section-title">Baru Kamu Buka</h2>
+        <div>
+          <h2 class="hermes-section-title">Game Terbaru</h2>
+          <p class="hermes-section-sub">Perbaikan dan versi terbaru, dari yang paling baru.</p>
+        </div>
+        <a href="/top-game.html" class="hermes-see-all">Lihat Semua</a>
+      </div>
+      <div class="hermes-rail-wrap">
+        <button class="hermes-rail-arrow prev" data-rail="latestRail" data-dir="-1" aria-label="Geser kiri">‹</button>
+        <div class="hermes-rail" id="latestRail"></div>
+        <button class="hermes-rail-arrow next" data-rail="latestRail" data-dir="1" aria-label="Geser kanan">›</button>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 2: Baru Kamu Buka ===== -->
+    <section class="hermes-rail-section" id="recentSection" style="display:none;">
+      <div class="hermes-section-head">
+        <div>
+          <h2 class="hermes-section-title">Baru Kamu Buka</h2>
+          <p class="hermes-section-sub">Temukan lagi game yang baru kamu kunjungi.</p>
+        </div>
         <a href="#" class="hermes-see-all" id="clearRecent">Hapus</a>
       </div>
-      <div class="hermes-grid" id="recentGrid"></div>
+      <div class="hermes-rail-wrap">
+        <button class="hermes-rail-arrow prev" data-rail="recentRail" data-dir="-1" aria-label="Geser kiri">‹</button>
+        <div class="hermes-rail" id="recentRail"></div>
+        <button class="hermes-rail-arrow next" data-rail="recentRail" data-dir="1" aria-label="Geser kanan">›</button>
+      </div>
     </section>
 
-    <section class="hermes-section">
+    <!-- ===== SECTION 3: Premium Pilihan ===== -->
+    <section class="hermes-rail-section" id="premiumSection">
       <div class="hermes-section-head">
-        <h2 class="hermes-section-title">Game Terbaru</h2>
-        <a href="/top-game.html" class="hermes-see-all">Lihat Semua →</a>
+        <div>
+          <h2 class="hermes-section-title">Premium Pilihan</h2>
+          <p class="hermes-section-sub">Lihat koleksi premium pilihan HYDEA.</p>
+        </div>
+        <a href="/premium.html" class="hermes-see-all">Lihat Semua</a>
       </div>
-      <div class="hermes-grid" id="latestGrid"></div>
+      <div class="hermes-rail-wrap">
+        <button class="hermes-rail-arrow prev" data-rail="premiumRail" data-dir="-1" aria-label="Geser kiri">‹</button>
+        <div class="hermes-rail" id="premiumRail"></div>
+        <button class="hermes-rail-arrow next" data-rail="premiumRail" data-dir="1" aria-label="Geser kanan">›</button>
+      </div>
     </section>
 
-    <section class="hermes-section" id="premiumSection">
+    <!-- ===== Kategori pills (tetap, untuk filter cepat) ===== -->
+    <section class="hermes-rail-section">
       <div class="hermes-section-head">
-        <h2 class="hermes-section-title">Premium Pilihan</h2>
-        <a href="/premium.html" class="hermes-see-all">Lihat Semua →</a>
+        <div>
+          <h2 class="hermes-section-title">Jelajahi Kategori</h2>
+        </div>
       </div>
-      <div class="hermes-grid" id="premiumGrid"></div>
+      <div class="hermes-pills" id="categoryPills"></div>
     </section>
 
     <div class="hermes-footer">&copy; 2026 hydea last of kitty</div>
