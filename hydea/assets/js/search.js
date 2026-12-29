@@ -1,5 +1,5 @@
 /* ============================================================
-   HYDEA — search.js (v3 — include platform search)
+   HYDEA — search.js (v4 — dense grid)
    ============================================================ */
 
 let __allGames = [];
@@ -11,14 +11,13 @@ async function initSearch() {
   try {
     __allGames = await loadGames();
   } catch (err) {
-    grid.innerHTML = '<div class="hermes-empty">Failed to load data.</div>';
+    grid.innerHTML = '<div class="kc-empty">Failed to load data.</div>';
     return;
   }
 
   const input = document.getElementById('searchInput');
   const resultCount = document.getElementById('searchCount');
   const tag = getQueryParam('tag');
-
   if (tag) input.value = tag;
 
   function run() {
@@ -34,7 +33,7 @@ async function initSearch() {
       ].join(' ').toLowerCase();
       return hay.includes(q);
     });
-    renderGrid(grid, results, 'No results found.');
+    renderDense(grid, results, 'No results found.');
     if (resultCount) resultCount.textContent = results.length;
   }
 
