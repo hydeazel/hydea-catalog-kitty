@@ -1,11 +1,9 @@
 /* ============================================================
-   HYDEA — catalog.js (v8)
+   HYDEA — catalog.js (v9)
    Homepage rails + dense grid + recent
-   Identifier: slug
-   Default: access=premium · platforms=[android]
+   Identifier: slug · platform icons: Icons8 PNG + glow
    ============================================================ */
 
-/* ---------- Helpers ---------- */
 function sortByDateDesc(a, b) {
   return (b.dateAdded || '').localeCompare(a.dateAdded || '');
 }
@@ -30,14 +28,24 @@ function escapeUrl(u) {
     .replace(/\)/g, '%29').replace(/\(/g, '%28');
 }
 
+/* ---------- Platform icons (Icons8 PNG + glow) ---------- */
+const ICON_ANDROID = 'https://img.icons8.com/?size=100&id=2586&format=png&color=3ddc84';
+const ICON_WINDOWS = 'https://img.icons8.com/?size=100&id=JSovFPeJN9IG&format=png&color=00a8ff';
+
 function platformIcons(game) {
   const platforms = Array.isArray(game.platforms) && game.platforms.length
     ? game.platforms : ['android'];
   return platforms.map(p => {
     const k = String(p).toLowerCase();
-    if (k === 'android') return '<span class="kc-plat" title="Android">🤖</span>';
-    if (k === 'pc') return '<span class="kc-plat" title="PC">💻</span>';
-    if (k === 'joiplay') return '<span class="kc-plat" title="Joiplay">🎮</span>';
+    if (k === 'android') {
+      return `<span class="kc-plat kc-plat-android" title="Android"><img src="${ICON_ANDROID}" alt="Android"></span>`;
+    }
+    if (k === 'pc' || k === 'windows') {
+      return `<span class="kc-plat kc-plat-windows" title="PC"><img src="${ICON_WINDOWS}" alt="PC"></span>`;
+    }
+    if (k === 'joiplay') {
+      return `<span class="kc-plat" title="Joiplay">🎮</span>`;
+    }
     return '';
   }).join('');
 }
@@ -102,7 +110,6 @@ function buildDenseCard(game) {
   `;
 }
 
-/* ---------- Renderers ---------- */
 function renderRail(container, games) {
   if (!container) return;
   if (!games || !games.length) { container.innerHTML = ''; return; }
@@ -146,7 +153,6 @@ function buildHero(game) {
   `;
 }
 
-/* ---------- Rail section ---------- */
 function buildRailSection(title, icon, games, id) {
   if (!games || !games.length) return '';
   return `
@@ -165,7 +171,6 @@ function buildRailSection(title, icon, games, id) {
   `;
 }
 
-/* ---------- Rail scroll buttons ---------- */
 function bindRailButtons() {
   document.querySelectorAll('[data-rail-scroll]').forEach(btn => {
     if (btn.dataset.bound) return;
@@ -181,7 +186,6 @@ function bindRailButtons() {
   });
 }
 
-/* ---------- Recent section ---------- */
 function initRecent(allGames) {
   const rail = document.getElementById('recentRail');
   const empty = document.getElementById('recentEmpty');
@@ -222,13 +226,11 @@ async function initHomepage() {
     const sorted = [...games].sort(sortByDateDesc);
     const premium = sorted.filter(isPremiumGame);
 
-    /* Hero: featured terbaru → premium terbaru → terbaru */
     let hero = games.filter(g => g.featured).sort(sortByDateDesc)[0];
     if (!hero) hero = premium[0];
     if (!hero) hero = sorted[0];
     if (hero) heroSlot.innerHTML = buildHero(hero);
 
-    /* Sections */
     const secs = [];
     secs.push(buildRailSection('PREMIUM TERBARU', '👑', premium.slice(0, 12), 'secPrem'));
     secs.push(buildRailSection('WAJIB DICOBA', '⭐',
@@ -240,7 +242,6 @@ async function initHomepage() {
     secs.push(buildRailSection('GAMEPLAY TERBAIK', '🎮',
       sorted.filter(g => tagHasAny(g, ['action','rpg','management','simulation','puzzle','strategy','gameplay'])).slice(0, 12), 'secGame'));
 
-    /* LIST GAME PREMIUM */
     secs.push(`
       <section class="kc-section" id="secListPremium">
         <div class="kc-section-head">
@@ -264,7 +265,6 @@ async function initHomepage() {
   }
 }
 
-/* ---------- Dense page (premium) ---------- */
 async function initDensePage(filterFn, emptyMsg) {
   const grid = document.getElementById('catalogGrid');
   if (!grid) return;
@@ -280,7 +280,6 @@ async function initDensePage(filterFn, emptyMsg) {
   }
 }
 
-/* ---------- Top game ---------- */
 async function initTopGame() {
   const grid = document.getElementById('catalogGrid');
   if (!grid) return;
@@ -301,7 +300,6 @@ async function initTopGame() {
   }
 }
 
-/* ---------- Boot ---------- */
 document.addEventListener('DOMContentLoaded', () => {
   const page = document.body.dataset.page;
   if (page === 'home') initHomepage();
