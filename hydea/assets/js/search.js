@@ -1,5 +1,5 @@
 /* ============================================================
-   HYDEA — search.js
+   HYDEA — search.js (v3 — include platform search)
    ============================================================ */
 
 let __allGames = [];
@@ -25,9 +25,12 @@ async function initSearch() {
     const q = input.value.trim().toLowerCase();
     const results = __allGames.filter(g => {
       if (!q) return true;
+      const platforms = Array.isArray(g.platforms) ? g.platforms : ['android'];
       const hay = [
         g.title, g.meta, g.code, g.slug,
-        ...(g.tags || [])
+        ...(g.tags || []),
+        ...platforms,
+        g.tl ? 'tl indonesia' : ''
       ].join(' ').toLowerCase();
       return hay.includes(q);
     });
