@@ -1,0 +1,44 @@
+/* ============================================================
+   HYDEA — search.js
+   ============================================================ */
+
+let __allGames = [];
+
+async function initSearch() {
+  const grid = document.getElementById('searchGrid');
+  if (!grid) return;
+
+  try {
+    __allGames = await loadGames();
+  } catch (err) {
+    grid.innerHTML = '<div class="hermes-empty">Failed to load data.</div>';
+    return;
+  }
+
+  const input = document.getElementById('searchInput');
+  const resultCount = document.getElementById('searchCount');
+  const tag = getQueryParam('tag');
+
+  if (tag) input.value = tag;
+
+  function run() {
+    const q = input.value.trim().toLowerCase();
+    const results = __allGames.filter(g => {
+      if (!q) return true;
+      const hay = [
+        g.title, g.meta, g.code, g.slug,
+        ...(g.tags || [])
+      ].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+    renderGrid(grid, results, 'No results found.');
+    if (resultCount) resultCount.textContent = results.length;
+  }
+
+  input.addEventListener('input', run);
+  run();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (document.body.dataset.page === 'cari') initSearch();
+});
