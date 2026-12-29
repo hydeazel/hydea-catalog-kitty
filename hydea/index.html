@@ -21,40 +21,50 @@
 
   <nav class="hermes-topnav">
     <a href="/index.html">Home</a>
-    <a href="/cari.html">Search</a>
-    <a href="/gratis.html">Free</a>
+    <a href="/cari.html">Cari</a>
+    <a href="/gratis.html">Gratis</a>
     <a href="/premium.html">Premium</a>
     <a href="/top-game.html">Top</a>
     <a href="/cara.html">Tutorial</a>
-    <a href="/tentang.html">About</a>
+    <a href="/tentang.html">Tentang</a>
   </nav>
 
   <main class="hermes-catalog">
-    <h1 class="hermes-section-title">hydea last of <em style="color:#edff45;font-style:italic;">kitty</em></h1>
-    <div class="hermes-section-sub">Akses Resmi · Koleksi Pilihan</div>
+    <header class="hermes-home-head">
+      <h1 class="hermes-home-title">hydea last of <em>kitty</em></h1>
+      <p class="hermes-home-sub">Akses Resmi · Koleksi Pilihan</p>
+    </header>
 
-    <div class="hermes-stats">
-      <div class="hermes-stat">
-        <div class="hermes-stat-num" id="statTotal">—</div>
-        <div class="hermes-stat-label">Total Games</div>
-      </div>
-      <div class="hermes-stat">
-        <div class="hermes-stat-num" id="statTL">—</div>
-        <div class="hermes-stat-label">TL Indonesia</div>
-      </div>
-      <div class="hermes-stat">
-        <div class="hermes-stat-num" id="statFree">—</div>
-        <div class="hermes-stat-label">Free Access</div>
-      </div>
-    </div>
+    <a class="hermes-search-link" href="/cari.html">
+      <span class="hermes-search-icon">🔍</span>
+      <span>Cari judul, tag, atau kode...</span>
+    </a>
 
     <div class="hermes-pills" id="categoryPills"></div>
 
-    <h2 class="hermes-section-title" style="font-size:22px;">Featured</h2>
-    <div class="hermes-grid" id="featuredGrid"></div>
+    <section class="hermes-section" id="recentSection" style="display:none;">
+      <div class="hermes-section-head">
+        <h2 class="hermes-section-title">Baru Kamu Buka</h2>
+        <a href="#" class="hermes-see-all" id="clearRecent">Hapus</a>
+      </div>
+      <div class="hermes-grid" id="recentGrid"></div>
+    </section>
 
-    <h2 class="hermes-section-title" style="font-size:22px;margin-top:40px;">Latest</h2>
-    <div class="hermes-grid" id="latestGrid"></div>
+    <section class="hermes-section">
+      <div class="hermes-section-head">
+        <h2 class="hermes-section-title">Game Terbaru</h2>
+        <a href="/top-game.html" class="hermes-see-all">Lihat Semua →</a>
+      </div>
+      <div class="hermes-grid" id="latestGrid"></div>
+    </section>
+
+    <section class="hermes-section" id="premiumSection">
+      <div class="hermes-section-head">
+        <h2 class="hermes-section-title">Premium Pilihan</h2>
+        <a href="/premium.html" class="hermes-see-all">Lihat Semua →</a>
+      </div>
+      <div class="hermes-grid" id="premiumGrid"></div>
+    </section>
 
     <div class="hermes-footer">&copy; 2026 hydea last of kitty</div>
   </main>
