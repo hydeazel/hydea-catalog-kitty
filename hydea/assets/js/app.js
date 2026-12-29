@@ -1,19 +1,18 @@
 /* ============================================================
    HYDEA — app.js (v4)
-   Shared: config, helpers, gates, nav, recent, stats
-   Identifier: slug
    ============================================================ */
 
 const HYDEA = {
-   /* ---------- Platform icons (single source of truth) ---------- */
-const ICON_ANDROID = 'https://cdn.photo2url.com/uploads/2026/12/aa1f4d1a-9833-4cf6-87f5-86cc9e5060e0.png';
-const ICON_WINDOWS = 'https://cdn.photo2url.com/uploads/2026/12/3f977f09-153e-4e54-bf8b-b738e6cdcd6e.png';
   dataUrl: '/games.json',
   brand: 'hydea last of kitty',
   whatsapp: 'https://whatsapp.com/channel/0029VbEN26C1dAw9WSQqkh3o',
   youtube: 'https://youtube.com/shorts/ffDz8Ny_WS4?si=saoiK-9pvM3xG_rD',
   ageCancelRedirect: 'https://www.google.com/',
 };
+
+/* ---------- Platform icons (single source of truth) ---------- */
+const ICON_ANDROID = 'https://cdn.photo2url.com/uploads/2026/12/aa1f4d1a-9833-4cf6-87f5-86cc9e5060e0.png';
+const ICON_WINDOWS = 'https://cdn.photo2url.com/uploads/2026/12/3f977f09-153e-4e54-bf8b-b738e6cdcd6e.png';
 
 function h(tag, attrs = {}, children = []) {
   const el = document.createElement(tag);
@@ -47,7 +46,6 @@ function getQueryParam(key) {
   return new URLSearchParams(window.location.search).get(key);
 }
 
-/* ---------- ID helpers ---------- */
 function slugify(s) {
   return String(s || '').toLowerCase()
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -59,7 +57,6 @@ function gameId(g) {
   return g.slug || slugify(g.title);
 }
 
-/* ---------- Clipboard + toast ---------- */
 function copyText(text) {
   if (navigator.clipboard) {
     navigator.clipboard.writeText(text).then(() => toast('Copied!'));
@@ -82,7 +79,6 @@ function toast(msg) {
   setTimeout(() => t.remove(), 2000);
 }
 
-/* ---------- Age Gate ---------- */
 function initAgeGate() {
   if (!document.body.classList.contains('page-detail')) return;
   if (document.getElementById('hermesAgeGate')) return;
@@ -129,7 +125,6 @@ document.addEventListener('click', function (e) {
   }
 }, true);
 
-/* ---------- Top Nav Active ---------- */
 function initTopNav() {
   const nav = document.querySelector('.hermes-topnav');
   if (!nav) return;
@@ -140,7 +135,6 @@ function initTopNav() {
   });
 }
 
-/* ---------- Recently Visited ---------- */
 function saveRecentGame(id) {
   try {
     let recent = JSON.parse(localStorage.getItem('hydea_recent') || '[]');
@@ -159,7 +153,6 @@ function loadRecentCodes() {
   }
 }
 
-/* ---------- Stats ---------- */
 async function initStats() {
   const totalEl = document.getElementById('statTotal');
   const tlEl = document.getElementById('statTL');
@@ -176,7 +169,6 @@ async function initStats() {
   }
 }
 
-/* ---------- Anti-download ---------- */
 document.addEventListener('contextmenu', function (e) {
   if (e.target.tagName === 'IMG' || (e.target.closest && e.target.closest('.hermes-image-protect'))) {
     e.preventDefault();
@@ -186,7 +178,6 @@ document.addEventListener('dragstart', function (e) {
   if (e.target.tagName === 'IMG') e.preventDefault();
 });
 
-/* ---------- Boot ---------- */
 document.addEventListener('DOMContentLoaded', () => {
   initAgeGate();
   initTopNav();
