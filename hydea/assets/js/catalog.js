@@ -1,15 +1,83 @@
 /* ============================================================
-   HYDEA — catalog.js (v5 — koycash-style rails)
+   HYDEA — catalog.js (v6 — koycash-style homepage)
+   - buildRailCard : kartu koycash-style (homepage rail)
+   - buildGridCard : kartu lama (halaman gratis/premium/top/cari)
    ============================================================ */
 
-/* ---------- Card builder (rail version) ---------- */
-function buildGameCard(game) {
+/* ---------- Helpers ---------- */
+function sortByDateDesc(a, b) {
+  return (b.dateAdded || '').localeCompare(a.dateAdded || '');
+}
+function isFree(g) { return (g.access || 'free') === 'free'; }
+function isPremium(g) { return g.access === 'premium'; }
+
+function formatCardDate(g) {
+  if (!g.dateAdded) return 'Diperbarui';
+  const d = new Date(g.dateAdded + 'T00:00:00');
+  if (isNaN(d)) return 'Diperbarui';
+  const months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  return `${d.getDate()} ${months[d.getMonth()]}`;
+}
+
+/* ============================================================
+   RAIL CARD (homepage — koycash style)
+   ============================================================ */
+function buildRailCard(game) {
+  const href = `/game.html?code=${encodeURIComponent(game.code)}`;
+  const title = escapeHtml(game.title);
+  const cover = escapeHtml(game.cover || '');
+  const isPrem = game.access === 'premium';
+
+  const platforms = Array.isArray(game.platforms) ? game.platforms : ['android'];
+  const platIcons = platforms.map(p => {
+    const k = String(p).toLowerCase();
+    if (k === 'android') return '<span class="kc-plat" title="Android">🤖</span>';
+    if (k === 'pc') return '<span class="kc-plat" title="PC">💻</span>';
+    if (k === 'joiplay') return '<span class="kc-plat" title="Joiplay">🎮</span>';
+    return '';
+  }).join('');
+
+  const tlBadge = game.tl ? '<span class="kc-badge-tl">INDONESIA</span>' : '';
+  const pricePill = isPrem
+    ? '<span class="kc-price kc-price-prem">👑 PREMIUM</span>'
+    : '<span class="kc-price kc-price-free">GRATIS</span>';
+
+  return `
+    <a class="kc-card" href="${href}">
+      <div class="kc-card-media">
+        <div class="kc-wm">HYDEA LAST OF KITTY</div>
+        <img src="${cover}" alt="${title}" loading="lazy" draggable="false" oncontextmenu="return false;">
+        ${tlBadge}
+        <div class="kc-plats">${platIcons}</div>
+        <div class="kc-card-grad"></div>
+        <div class="kc-card-bottom">
+          <div class="kc-card-title">${title}</div>
+          ${pricePill}
+        </div>
+      </div>
+      <div class="kc-card-meta">🕐 ${escapeHtml(formatCardDate(game))}</div>
+    </a>
+  `;
+}
+
+function renderRail(container, games, emptyMsg = '') {
+  if (!container) return;
+  if (!games || games.length === 0) {
+    container.innerHTML = emptyMsg ? `<div class="hermes-empty">${escapeHtml(emptyMsg)}</div>` : '';
+    return;
+  }
+  container.innerHTML = games.map(buildRailCard).join('');
+}
+
+/* ============================================================
+   GRID CARD (halaman filter — tetap seperti sebelumnya)
+   ============================================================ */
+function buildGridCard(game) {
   const href = `/game.html?code=${encodeURIComponent(game.code)}`;
   const title = escapeHtml(game.title);
   const meta = escapeHtml(game.meta || '');
   const cover = escapeHtml(game.cover || '');
 
-  /* Mini badges (TL + platform) */
   const badges = [];
   if (game.tl) badges.push('<span class="hermes-card-badge hermes-card-badge-tl" title="TL Indonesia">🇮🇩</span>');
   const platforms = Array.isArray(game.platforms) ? game.platforms : ['android'];
@@ -35,113 +103,169 @@ function buildGameCard(game) {
   `;
 }
 
-/* ---------- Render rail ---------- */
-function renderRail(container, games, emptyMsg = 'Belum ada game.') {
+function renderGrid(container, games, emptyMsg = 'Belum ada game.') {
   if (!container) return;
   if (!games || games.length === 0) {
     container.innerHTML = emptyMsg ? `<div class="hermes-empty">${escapeHtml(emptyMsg)}</div>` : '';
     return;
   }
-  container.innerHTML = games.map(buildGameCard).join('');
+  container.innerHTML = games.map(buildGridCard).join('');
 }
 
-function sortByDateDesc(a, b) {
-  return (b.dateAdded || '').localeCompare(a.dateAdded || '');
+/* ============================================================
+   HOMEPAGE
+   ============================================================ */
+function computeHeroSub(games) {
+  const withDate = games.filter(g => g.dateAdded).sort(sortByDateDesc);
+  if (!withDate.length) return 'Jelajahi game terbaru dari hydea last of kitty';
+  const newest = withDate[0].dateAdded;
+  const d = new Date(newest + 'T00:00:00');
+  const now = new Date();
+  const diffDays = Math.max(0, Math.floor((now - d) / 86400000));
+  const countOnDay = withDate.filter(g => g.dateAdded === newest).length;
+  let line1;
+  if (diffDays === 0) line1 = `Hari ini upload ${countOnDay} game`;
+  else if (diffDays === 1) line1 = `1 hari yang lalu upload ${countOnDay} game`;
+  else line1 = `${diffDays} hari yang lalu upload ${countOnDay} game`;
+  return `${line1} · Jelajahi game terbaru dari hydea last of kitty`;
 }
 
-function isFree(g) { return (g.access || 'free') === 'free'; }
-function isPremium(g) { return g.access === 'premium'; }
-
-/* ---------- Rail arrow binding ---------- */
-function bindRailArrows() {
-  document.querySelectorAll('.hermes-rail-arrow').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const rail = document.getElementById(btn.dataset.rail);
-      if (!rail) return;
-      const dir = parseInt(btn.dataset.dir, 10);
-      const step = rail.querySelector('.hermes-card-link')?.offsetWidth || 160;
-      rail.scrollBy({ left: dir * (step + 12) * 2, behavior: 'smooth' });
-    });
-  });
-}
-
-/* ---------- Recent section (rail version) ---------- */
 function initRecent(allGames) {
-  const section = document.getElementById('recentSection');
   const rail = document.getElementById('recentRail');
+  const empty = document.getElementById('recentEmpty');
   const clearBtn = document.getElementById('clearRecent');
-  if (!section || !rail) return;
+  if (!rail || !empty) return;
 
   const codes = loadRecentCodes();
   const games = codes.map(c => allGames.find(g => g.code === c)).filter(Boolean);
 
-  if (games.length === 0) {
-    section.style.display = 'none';
+  if (!games.length) {
+    empty.style.display = 'flex';
+    rail.style.display = 'none';
+    if (clearBtn) clearBtn.style.display = 'none';
     return;
   }
-  section.style.display = '';
+  empty.style.display = 'none';
+  rail.style.display = 'flex';
   renderRail(rail, games);
 
   if (clearBtn) {
+    clearBtn.style.display = '';
     clearBtn.onclick = (e) => {
       e.preventDefault();
       localStorage.removeItem('hydea_recent');
-      section.style.display = 'none';
+      initRecent(allGames);
     };
   }
 }
 
-/* ---------- Homepage ---------- */
+function bindRailButtons() {
+  document.querySelectorAll('[data-rail-scroll]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const rail = document.getElementById(btn.dataset.railScroll);
+      if (!rail) return;
+      const dir = parseInt(btn.dataset.dir, 10) || 1;
+      const card = rail.querySelector('.kc-card');
+      const step = (card ? card.offsetWidth : 150) + 12;
+      rail.scrollBy({ left: dir * step * 2, behavior: 'smooth' });
+    });
+  });
+  document.querySelectorAll('[data-hero-rail]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const rail = document.getElementById('heroRail');
+      if (!rail) return;
+      const dir = parseInt(btn.dataset.heroRail, 10) || 1;
+      const card = rail.querySelector('.kc-card');
+      const step = (card ? card.offsetWidth : 150) + 12;
+      rail.scrollBy({ left: dir * step * 2, behavior: 'smooth' });
+    });
+  });
+}
+
+function initDrawer() {
+  const drawer = document.getElementById('drawer');
+  const overlay = document.getElementById('drawerOverlay');
+  const openBtn = document.getElementById('drawerOpen');
+  const closeBtn = document.getElementById('drawerClose');
+  if (!drawer || !overlay || !openBtn) return;
+
+  function open() {
+    drawer.classList.add('open');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    drawer.classList.remove('open');
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  openBtn.addEventListener('click', open);
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  overlay.addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+}
+
 async function initHomepage() {
-  const latestRail = document.getElementById('latestRail');
-  const premiumRail = document.getElementById('premiumRail');
-  if (!latestRail && !premiumRail) return;
+  const heroRail = document.getElementById('heroRail');
+  if (!heroRail) return;
 
   try {
     const games = await loadGames();
-
-    /* Latest rail */
     const latest = [...games].sort(sortByDateDesc);
-    if (latestRail) renderRail(latestRail, latest.slice(0, 12), 'Belum ada game.');
 
-    /* Premium rail — hide section if empty */
-    if (premiumRail) {
-      const premium = games.filter(isPremium).sort(sortByDateDesc).slice(0, 12);
-      if (premium.length > 0) {
-        renderRail(premiumRail, premium);
+    /* Hero rail */
+    renderRail(heroRail, latest.slice(0, 10), 'Belum ada game.');
+
+    /* Game Diperbarui rail */
+    const updatedRail = document.getElementById('updatedRail');
+    if (updatedRail) renderRail(updatedRail, latest.slice(0, 12), 'Belum ada game.');
+
+    /* Premium Terbaru rail */
+    const premRail = document.getElementById('premiumRail');
+    if (premRail) {
+      const prem = games.filter(isPremium).sort(sortByDateDesc).slice(0, 12);
+      if (prem.length) {
+        renderRail(premRail, prem);
       } else {
-        const section = premiumRail.closest('.hermes-rail-section');
-        if (section) section.style.display = 'none';
+        const sec = premRail.closest('.kc-section');
+        if (sec) sec.style.display = 'none';
       }
     }
 
-    /* Recent rail */
+    /* Hero subtitle */
+    const heroSub = document.getElementById('heroSub');
+    if (heroSub) heroSub.textContent = computeHeroSub(games);
+
+    /* Recent */
     initRecent(games);
 
-    /* Category pills */
+    /* Kategori pills */
     const pillHost = document.getElementById('categoryPills');
     if (pillHost) {
       const tagCounts = {};
       games.forEach(g => (g.tags || []).forEach(t => {
         tagCounts[t] = (tagCounts[t] || 0) + 1;
       }));
-      const sorted = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]).slice(0, 10);
+      const sorted = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]).slice(0, 12);
       pillHost.innerHTML = sorted.map(([tag]) =>
         `<a class="hermes-pill" href="/cari.html?tag=${encodeURIComponent(tag)}">${escapeHtml(tag)}</a>`
       ).join('');
-      if (sorted.length === 0) pillHost.style.display = 'none';
+      if (!sorted.length) pillHost.style.display = 'none';
     }
 
-    /* Bind arrows */
-    bindRailArrows();
+    bindRailButtons();
+    initDrawer();
 
   } catch (err) {
     console.error(err);
-    if (latestRail) latestRail.innerHTML = '<div class="hermes-empty">Failed to load data.</div>';
+    heroRail.innerHTML = '<div class="hermes-empty">Failed to load data.</div>';
   }
 }
 
-/* ---------- Filtered pages (tetap grid, bukan rail) ---------- */
+/* ============================================================
+   FILTERED PAGES (grid)
+   ============================================================ */
 async function initFilteredPage(filterFn, emptyMsg) {
   const grid = document.getElementById('catalogGrid');
   if (!grid) return;
@@ -157,17 +281,6 @@ async function initFilteredPage(filterFn, emptyMsg) {
   }
 }
 
-/* ---------- Grid renderer (untuk halaman filter) ---------- */
-function renderGrid(container, games, emptyMsg = 'Belum ada game.') {
-  if (!container) return;
-  if (!games || games.length === 0) {
-    container.innerHTML = emptyMsg ? `<div class="hermes-empty">${escapeHtml(emptyMsg)}</div>` : '';
-    return;
-  }
-  container.innerHTML = games.map(buildGameCard).join('');
-}
-
-/* ---------- Top game ---------- */
 async function initTopGame() {
   const grid = document.getElementById('catalogGrid');
   if (!grid) return;
