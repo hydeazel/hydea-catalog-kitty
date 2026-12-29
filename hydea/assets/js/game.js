@@ -1,7 +1,33 @@
 /* ============================================================
-   HYDEA — game.js (v3 — full, dengan recent save)
+   HYDEA — game.js (v4 — badges platform + TL)
    ============================================================ */
 
+/* ---------- Badge builder ---------- */
+function buildBadges(game) {
+  const badges = [];
+
+  /* TL Indonesia — identity dari Blogger */
+  if (game.tl) {
+    badges.push('<div class="hermes-tl-badge">TL Indonesia</div>');
+  }
+
+  /* Platform (default: android) */
+  const platforms = Array.isArray(game.platforms) ? game.platforms : ['android'];
+  platforms.forEach(p => {
+    const key = String(p).toLowerCase();
+    if (key === 'android') {
+      badges.push('<span class="hermes-badge hermes-badge-android"><span class="hermes-badge-icon">🤖</span>Android</span>');
+    } else if (key === 'pc') {
+      badges.push('<span class="hermes-badge hermes-badge-pc"><span class="hermes-badge-icon">💻</span>PC</span>');
+    } else if (key === 'joiplay') {
+      badges.push('<span class="hermes-badge hermes-badge-joiplay"><span class="hermes-badge-icon">🎮</span>Joiplay</span>');
+    }
+  });
+
+  return badges.length ? `<div class="hermes-badges">${badges.join('')}</div>` : '';
+}
+
+/* ---------- Detail page builder ---------- */
 function buildDetailPage(game) {
   const title = escapeHtml(game.title);
   const meta = escapeHtml(game.meta || '');
@@ -21,7 +47,7 @@ function buildDetailPage(game) {
         Akses Resmi
       </span>
 
-      ${game.tl ? '<div class="hermes-tl-badge">TL Indonesia</div>' : ''}
+      ${buildBadges(game)}
 
       <div class="hermes-image-protect" oncontextmenu="return false;">
         <div class="hermes-watermark-bar">HYDEA LAST OF KITTY</div>
@@ -98,6 +124,7 @@ function buildDetailPage(game) {
   `;
 }
 
+/* ---------- Detail page init ---------- */
 async function initDetailPage() {
   const code = getQueryParam('code');
   const root = document.getElementById('detailRoot');
@@ -116,7 +143,6 @@ async function initDetailPage() {
       return;
     }
 
-    /* Simpan ke recent — dipakai section "Baru Kamu Buka" di homepage */
     saveRecentGame(game.code);
 
     /* Update metadata halaman */
@@ -130,15 +156,12 @@ async function initDetailPage() {
     if (ogImg && game.cover) ogImg.setAttribute('content', game.cover);
     if (twImg && game.cover) twImg.setAttribute('content', game.cover);
 
-    /* Render konten */
     root.innerHTML = buildDetailPage(game);
 
-    /* Copy password buttons */
     root.querySelectorAll('[data-copy]').forEach(btn => {
       btn.addEventListener('click', () => copyText(btn.dataset.copy));
     });
 
-    /* Modal bindings (About Game) */
     root.querySelectorAll('[data-modal]').forEach(btn => {
       btn.addEventListener('click', () => {
         const modal = document.getElementById(btn.getAttribute('data-modal'));
