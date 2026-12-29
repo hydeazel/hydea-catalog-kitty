@@ -1,52 +1,142 @@
-@media (max-width: 768px) {
-  .hermes-topnav { padding-left: 160px; }
-  .hermes-brand { font-size: 18px; }
-  .hermes-home-title { font-size: 22px; }
-  .hermes-section-title { font-size: 17px; }
-  .hermes-stats { gap: 20px; }
-  .hermes-stat-num { font-size: 30px; }
+/* ============================================================
+   HYDEA — responsive.css (v4)
+   Ratio & density per device
+   ------------------------------------------------------------
+   Phone   (≤479px)   : 2 cols · 4:5  portrait
+   BigPhone (≥480px)  : 2 cols · 4:5  portrait
+   Tablet S (≥640px)  : 3 cols · 4:3  landscape-ish
+   Tablet   (≥768px)  : 3 cols · 16:10 landscape
+   Laptop   (≥1024px) : 4 cols · 16:10
+   Desktop  (≥1280px) : 5 cols · 16:10
+   Wide     (≥1536px) : 6 cols · 16:10
+   ============================================================ */
+
+/* ============ BASE — SMALL PHONE (default) ============ */
+.hermes-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.hermes-grid .hermes-image-protect {
+  aspect-ratio: 4 / 5;   /* portrait — impact di layar sempit */
+  margin-bottom: 8px;
+}
+.hermes-grid .hermes-game-title {
+  font-size: 11px;
+  line-height: 1.3;
+}
+.hermes-grid .hermes-game-meta {
+  font-size: 7px;
+  letter-spacing: 0.08em;
 }
 
-@media (min-width: 640px) {
+/* ============ ≥480px — LARGE PHONE ============ */
+@media (min-width: 480px) {
   .hermes-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
   }
-  .hermes-grid .hermes-game-title { font-size: 14px; }
+  .hermes-grid .hermes-image-protect {
+    aspect-ratio: 4 / 5;
+  }
+  .hermes-grid .hermes-game-title { font-size: 12px; }
+  .hermes-grid .hermes-game-meta  { font-size: 8px; }
   .hermes-pills {
     flex-wrap: wrap;
     overflow-x: visible;
   }
 }
 
-@media (min-width: 900px) {
+/* ============ ≥640px — SMALL TABLET ============ */
+@media (min-width: 640px) {
   .hermes-grid {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
   }
+  .hermes-grid .hermes-image-protect {
+    aspect-ratio: 4 / 3;   /* mulai landscape */
+  }
+  .hermes-grid .hermes-game-title { font-size: 13px; }
+  .hermes-grid .hermes-game-meta  { font-size: 8px; }
 }
 
+/* ============ ≥768px — TABLET ============ */
+@media (min-width: 768px) {
+  .hermes-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .hermes-grid .hermes-image-protect {
+    aspect-ratio: 16 / 10;  /* landscape standard */
+  }
+  .hermes-grid .hermes-game-title { font-size: 14px; }
+  .hermes-grid .hermes-game-meta  { font-size: 9px; }
+
+  .hermes-topnav { padding-left: 180px; }
+  .hermes-brand  { font-size: 22px; top: 24px; left: 24px; }
+  .hermes-catalog { padding: 110px 24px 50px; }
+}
+
+/* ============ ≥1024px — LAPTOP ============ */
+@media (min-width: 1024px) {
+  .hermes-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .hermes-grid .hermes-image-protect {
+    aspect-ratio: 16 / 10;
+  }
+  .hermes-grid .hermes-game-title { font-size: 14px; }
+  .hermes-grid .hermes-game-meta  { font-size: 9px; }
+
+  .hermes-catalog { padding: 120px 32px 60px; }
+  .hermes-home-title   { font-size: 32px; }
+  .hermes-section-title { font-size: 22px; }
+}
+
+/* ============ ≥1280px — DESKTOP ============ */
+@media (min-width: 1280px) {
+  .hermes-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+  }
+  .hermes-catalog {
+    max-width: 1280px;
+    padding: 130px 40px 70px;
+  }
+  .hermes-home-title    { font-size: 36px; }
+  .hermes-section-title { font-size: 24px; }
+}
+
+/* ============ ≥1536px — WIDE DESKTOP ============ */
+@media (min-width: 1536px) {
+  .hermes-grid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 22px;
+  }
+  .hermes-catalog { max-width: 1440px; }
+  .hermes-home-title    { font-size: 40px; }
+  .hermes-section-title { font-size: 26px; }
+}
+
+/* ============ DETAIL PAGE — SMALL (≤480px) ============ */
 @media (max-width: 480px) {
   .hermes-link-page { padding-top: 70px; }
-  .hermes-brand { font-size: 18px; top: 20px; left: 20px; }
+  .hermes-brand     { font-size: 18px; top: 20px; left: 20px; }
   .hermes-image-protect { width: 210px; }
   .hermes-watermark-bar { font-size: 9px; padding: 4px 6px; }
-  .hermes-game-title { font-size: 18px; }
-  .hermes-btn { padding: 16px; font-size: 13px; }
-  .hermes-tutorial-btn { padding: 14px; font-size: 12px; }
-  .hermes-bottom-nav { gap: 16px; flex-wrap: wrap; }
-  .hermes-bottom-item { font-size: 10px; }
-  .hermes-topnav {
-    padding: 10px 16px;
-    padding-top: 68px;
-  }
-  .hermes-catalog { padding: 20px 16px 40px; }
+  .hermes-game-title    { font-size: 18px; }
+  .hermes-btn           { padding: 16px; font-size: 13px; }
+  .hermes-tutorial-btn  { padding: 14px; font-size: 12px; }
+  .hermes-bottom-nav    { gap: 16px; flex-wrap: wrap; }
+  .hermes-bottom-item   { font-size: 10px; }
   .hermes-agegate-brand { font-size: 32px; }
-  .hermes-stats { flex-wrap: wrap; }
-  .hermes-searchbar { flex-direction: column; }
-  .hermes-home-title { font-size: 20px; }
+
+  /* Topnav: ruang untuk brand di atas */
+  .hermes-topnav { padding: 10px 16px; padding-top: 68px; }
+
+  /* Catalog: header lebih rapat */
+  .hermes-catalog      { padding: 20px 16px 40px; }
+  .hermes-home-title   { font-size: 20px; }
   .hermes-section-title { font-size: 16px; }
-  .hermes-grid { gap: 10px; }
-  .hermes-grid .hermes-game-title { font-size: 11px; }
-  .hermes-grid .hermes-game-meta { font-size: 7px; }
+  .hermes-search-link  { font-size: 12px; padding: 12px 14px; }
 }
