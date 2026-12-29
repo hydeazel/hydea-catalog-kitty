@@ -136,3 +136,36 @@ document.addEventListener('DOMContentLoaded', () => {
   initAgeGate();
   initTopNav();
 });
+
+/* ---------- Recent Games Storage ---------- */
+function saveRecentGame(code) {
+  try {
+    let recent = JSON.parse(localStorage.getItem('hydea_recent') || '[]');
+    recent = recent.filter(c => c !== code);
+    recent.unshift(code);
+    recent = recent.slice(0, 4);
+    localStorage.setItem('hydea_recent', JSON.stringify(recent));
+  } catch (e) {}
+}
+
+function loadRecentCodes() {
+  try {
+    return JSON.parse(localStorage.getItem('hydea_recent') || '[]');
+  } catch (e) {
+    return [];
+  }
+}
+
+/* ---------- Auto-populate stats wherever the elements exist ---------- */
+async function initStats() {
+  const totalEl = document.getElementById('statTotal');
+  const tlEl = document.getElementById('statTL');
+  const freeEl = document.getElementById('statFree');
+  if (!totalEl && !tlEl && !freeEl) return;
+  try {
+    const games = await loadGames();
+    if (totalEl) totalEl.textContent = games.length;
+    if (tlEl) tlEl.textContent = games.filter(g => g.tl).length;
+    if (freeEl) freeEl.textContent = games.filter(g => (g.access || 'free') === 'free').length;
+  } catch (err) { console.error(err); }
+}
