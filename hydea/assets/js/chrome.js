@@ -1,7 +1,6 @@
 /* ============================================================
-   HYDEA — chrome.js
-   Inject header + tabs + drawer + footer di semua halaman
-   Kecuali body[data-chrome="off"] (dipakai game.html)
+   HYDEA — chrome.js (v2)
+   Header + tabs + drawer + footer — match koycash 1:1
    ============================================================ */
 (function () {
   if (document.body.dataset.chrome === 'off') return;
@@ -11,19 +10,19 @@
     { href: '/index.html',    label: 'HOME',     icon: 'home',   page: 'home' },
     { href: '/premium.html',  label: 'PREMIUM',  icon: 'crown',  page: 'premium' },
     { href: '/top-game.html', label: 'TOP GAME', icon: 'trophy', page: 'top-game' },
-    { href: '/cara.html',     label: 'BANTUAN',  icon: 'book',   page: 'cara' },
+    { href: '/bantuan.html',  label: 'BANTUAN',  icon: 'headset', page: 'bantuan' },
     { href: '/donasi.html',   label: 'DONASI',   icon: 'heart',  page: 'donasi' },
   ];
 
   const icons = {
-    menu:   '<path d="M3 6h18M3 12h18M3 18h18"/>',
-    home:   '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
-    crown:  '<path d="M3 18h18L19 7l-4.5 4L12 5l-2.5 6L5 7z"/>',
-    trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>',
-    book:   '<path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h7M8 11h7"/>',
-    heart:  '<path d="M12 21s-7-4.5-9.5-8.5C.7 9.5 3 5 7 5c2 0 3.5 1 5 3 1.5-2 3-3 5-3 4 0 6.3 4.5 4.5 7.5C19 16.5 12 21 12 21z"/>',
-    search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
-    bell:   '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
+    menu:    '<path d="M3 6h18M3 12h18M3 18h18"/>',
+    home:    '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
+    crown:   '<path d="M3 18h18L19 7l-4.5 4L12 5l-2.5 6L5 7z"/>',
+    trophy:  '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>',
+    headset: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="4" height="6" rx="1"/><rect x="18" y="14" width="4" height="6" rx="1"/><path d="M20 20a3 3 0 0 1-3 3h-3"/>',
+    heart:   '<path d="M12 21s-7-4.5-9.5-8.5C.7 9.5 3 5 7 5c2 0 3.5 1 5 3 1.5-2 3-3 5-3 4 0 6.3 4.5 4.5 7.5C19 16.5 12 21 12 21z"/>',
+    search:  '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+    bell:    '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
   };
 
   const header = document.createElement('header');
@@ -75,14 +74,14 @@
     <a class="kc-drawer-card" href="/cara.html">
       <span>⬇️</span><span>LANGKAH DOWNLOAD</span><span class="kc-dc-arrow">›</span>
     </a>
-    <a class="kc-drawer-card" href="/notifikasi.html">
-      <span>🔔</span><span>NOTIFIKASI</span><span class="kc-dc-arrow">›</span>
+    <a class="kc-drawer-card" href="/bantuan.html">
+      <span>🎧</span><span>BANTUAN</span><span class="kc-dc-arrow">›</span>
     </a>
     <a class="kc-drawer-card" href="/tentang.html">
       <span>ℹ️</span><span>TENTANG</span><span class="kc-dc-arrow">›</span>
     </a>
     <a class="kc-drawer-card" href="/donasi.html">
-      <span>❤️</span><span>BANTU KONTRIBUSI<span class="kc-dc-sub">Bayar Server</span></span><span class="kc-dc-arrow">↗</span>
+      <span>❤️</span><span>BANTU ADMIN<span class="kc-dc-sub">Bayar Server</span></span><span class="kc-dc-arrow">↗</span>
     </a>
   `;
 
@@ -95,7 +94,7 @@
     </div>
     <nav class="kc-footer-links">
       <a href="/request.html">Request Game</a>
-      <a href="/cara.html">Bantuan</a>
+      <a href="/bantuan.html">Bantuan</a>
       <a href="/cara.html">Cara Download</a>
       <a href="/tentang.html">Tentang</a>
     </nav>
