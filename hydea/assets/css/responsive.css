@@ -1,10 +1,29 @@
 @media (max-width: 768px) {
   .hermes-topnav { padding-left: 160px; }
   .hermes-brand { font-size: 18px; }
-  .hermes-section-title { font-size: 24px; }
+  .hermes-home-title { font-size: 22px; }
+  .hermes-section-title { font-size: 17px; }
   .hermes-stats { gap: 20px; }
   .hermes-stat-num { font-size: 30px; }
-  .hermes-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+}
+
+@media (min-width: 640px) {
+  .hermes-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .hermes-grid .hermes-game-title { font-size: 14px; }
+  .hermes-pills {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+@media (min-width: 900px) {
+  .hermes-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -17,11 +36,17 @@
   .hermes-tutorial-btn { padding: 14px; font-size: 12px; }
   .hermes-bottom-nav { gap: 16px; flex-wrap: wrap; }
   .hermes-bottom-item { font-size: 10px; }
-  .hermes-topnav { padding: 10px 16px; padding-top: 68px; padding-left: 16px; }
+  .hermes-topnav {
+    padding: 10px 16px;
+    padding-top: 68px;
+  }
   .hermes-catalog { padding: 20px 16px 40px; }
   .hermes-agegate-brand { font-size: 32px; }
   .hermes-stats { flex-wrap: wrap; }
   .hermes-searchbar { flex-direction: column; }
-  .hermes-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .hermes-grid .hermes-game-title { font-size: 13px; }
+  .hermes-home-title { font-size: 20px; }
+  .hermes-section-title { font-size: 16px; }
+  .hermes-grid { gap: 10px; }
+  .hermes-grid .hermes-game-title { font-size: 11px; }
+  .hermes-grid .hermes-game-meta { font-size: 7px; }
 }
