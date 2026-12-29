@@ -1,5 +1,8 @@
 /* ============================================================
-   HYDEA — catalog.js (v7 — koycash full)
+   HYDEA — catalog.js (v8)
+   Homepage rails + dense grid + recent
+   Identifier: slug
+   Default: access=premium · platforms=[android]
    ============================================================ */
 
 /* ---------- Helpers ---------- */
@@ -28,7 +31,8 @@ function escapeUrl(u) {
 }
 
 function platformIcons(game) {
-  const platforms = Array.isArray(game.platforms) ? game.platforms : ['android'];
+  const platforms = Array.isArray(game.platforms) && game.platforms.length
+    ? game.platforms : ['android'];
   return platforms.map(p => {
     const k = String(p).toLowerCase();
     if (k === 'android') return '<span class="kc-plat" title="Android">🤖</span>';
@@ -40,7 +44,8 @@ function platformIcons(game) {
 
 /* ---------- Rail card ---------- */
 function buildRailCard(game) {
-  const href = `/game.html?code=${encodeURIComponent(game.code)}`;
+  const id = gameId(game);
+  const href = `/game.html?slug=${encodeURIComponent(id)}`;
   const title = escapeHtml(game.title);
   const cover = escapeHtml(game.cover || '');
   const isPrem = isPremiumGame(game);
@@ -69,7 +74,8 @@ function buildRailCard(game) {
 
 /* ---------- Dense card ---------- */
 function buildDenseCard(game) {
-  const href = `/game.html?code=${encodeURIComponent(game.code)}`;
+  const id = gameId(game);
+  const href = `/game.html?slug=${encodeURIComponent(id)}`;
   const title = escapeHtml(game.title);
   const meta = escapeHtml(game.meta || '');
   const cover = escapeHtml(game.cover || '');
@@ -96,6 +102,7 @@ function buildDenseCard(game) {
   `;
 }
 
+/* ---------- Renderers ---------- */
 function renderRail(container, games) {
   if (!container) return;
   if (!games || !games.length) { container.innerHTML = ''; return; }
@@ -113,7 +120,8 @@ function renderDense(container, games, emptyMsg = 'Belum ada game.') {
 
 /* ---------- Hero ---------- */
 function buildHero(game) {
-  const href = `/game.html?code=${encodeURIComponent(game.code)}`;
+  const id = gameId(game);
+  const href = `/game.html?slug=${encodeURIComponent(id)}`;
   const cover = escapeUrl(game.cover || '');
   const title = escapeHtml(game.title);
   const meta = escapeHtml(game.meta || '');
@@ -138,6 +146,7 @@ function buildHero(game) {
   `;
 }
 
+/* ---------- Rail section ---------- */
 function buildRailSection(title, icon, games, id) {
   if (!games || !games.length) return '';
   return `
@@ -156,6 +165,7 @@ function buildRailSection(title, icon, games, id) {
   `;
 }
 
+/* ---------- Rail scroll buttons ---------- */
 function bindRailButtons() {
   document.querySelectorAll('[data-rail-scroll]').forEach(btn => {
     if (btn.dataset.bound) return;
@@ -171,6 +181,36 @@ function bindRailButtons() {
   });
 }
 
+/* ---------- Recent section ---------- */
+function initRecent(allGames) {
+  const rail = document.getElementById('recentRail');
+  const empty = document.getElementById('recentEmpty');
+  const clearBtn = document.getElementById('clearRecent');
+  if (!rail || !empty) return;
+
+  const ids = loadRecentCodes();
+  const games = ids.map(id => allGames.find(g => gameId(g) === id)).filter(Boolean);
+
+  if (!games.length) {
+    empty.style.display = 'flex';
+    rail.style.display = 'none';
+    if (clearBtn) clearBtn.style.display = 'none';
+    return;
+  }
+  empty.style.display = 'none';
+  rail.style.display = 'flex';
+  renderRail(rail, games);
+
+  if (clearBtn) {
+    clearBtn.style.display = '';
+    clearBtn.onclick = (e) => {
+      e.preventDefault();
+      localStorage.removeItem('hydea_recent');
+      initRecent(allGames);
+    };
+  }
+}
+
 /* ---------- Homepage ---------- */
 async function initHomepage() {
   const heroSlot = document.getElementById('heroSlot');
@@ -182,7 +222,7 @@ async function initHomepage() {
     const sorted = [...games].sort(sortByDateDesc);
     const premium = sorted.filter(isPremiumGame);
 
-    /* Hero: featured terbaru -> premium terbaru -> terbaru */
+    /* Hero: featured terbaru → premium terbaru → terbaru */
     let hero = games.filter(g => g.featured).sort(sortByDateDesc)[0];
     if (!hero) hero = premium[0];
     if (!hero) hero = sorted[0];
@@ -224,13 +264,13 @@ async function initHomepage() {
   }
 }
 
-/* ---------- Dense page (premium / top-game) ---------- */
+/* ---------- Dense page (premium) ---------- */
 async function initDensePage(filterFn, emptyMsg) {
   const grid = document.getElementById('catalogGrid');
   if (!grid) return;
   try {
     const games = await loadGames();
-    const filtered = games.filter(filterFn);
+    const filtered = games.filter(filterFn).sort(sortByDateDesc);
     renderDense(grid, filtered, emptyMsg);
     const countEl = document.getElementById('catalogCount');
     if (countEl) countEl.textContent = filtered.length;
@@ -240,6 +280,7 @@ async function initDensePage(filterFn, emptyMsg) {
   }
 }
 
+/* ---------- Top game ---------- */
 async function initTopGame() {
   const grid = document.getElementById('catalogGrid');
   if (!grid) return;
@@ -260,6 +301,7 @@ async function initTopGame() {
   }
 }
 
+/* ---------- Boot ---------- */
 document.addEventListener('DOMContentLoaded', () => {
   const page = document.body.dataset.page;
   if (page === 'home') initHomepage();
