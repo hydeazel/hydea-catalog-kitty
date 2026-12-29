@@ -1,7 +1,7 @@
 /* ============================================================
    HYDEA — app.js (v4)
    Shared: config, helpers, gates, nav, recent, stats
-   Identifier: slug (code dihapus)
+   Identifier: slug
    ============================================================ */
 
 const HYDEA = {
@@ -12,7 +12,6 @@ const HYDEA = {
   ageCancelRedirect: 'https://www.google.com/',
 };
 
-/* ---------- Helpers ---------- */
 function h(tag, attrs = {}, children = []) {
   const el = document.createElement(tag);
   Object.entries(attrs).forEach(([k, v]) => {
@@ -45,7 +44,7 @@ function getQueryParam(key) {
   return new URLSearchParams(window.location.search).get(key);
 }
 
-/* ---------- ID helpers (slug sebagai identifier utama) ---------- */
+/* ---------- ID helpers ---------- */
 function slugify(s) {
   return String(s || '').toLowerCase()
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -80,7 +79,7 @@ function toast(msg) {
   setTimeout(() => t.remove(), 2000);
 }
 
-/* ---------- Age Gate (detail page only, always on refresh) ---------- */
+/* ---------- Age Gate ---------- */
 function initAgeGate() {
   if (!document.body.classList.contains('page-detail')) return;
   if (document.getElementById('hermesAgeGate')) return;
@@ -111,7 +110,6 @@ function initAgeGate() {
   document.body.style.overflow = 'hidden';
 }
 
-/* Fallback capture listener — selaras dengan Blogger */
 document.addEventListener('click', function (e) {
   var t = e.target;
   if (!t) return;
@@ -139,7 +137,7 @@ function initTopNav() {
   });
 }
 
-/* ---------- Recently Visited Storage (slug) ---------- */
+/* ---------- Recently Visited ---------- */
 function saveRecentGame(id) {
   try {
     let recent = JSON.parse(localStorage.getItem('hydea_recent') || '[]');
@@ -158,7 +156,7 @@ function loadRecentCodes() {
   }
 }
 
-/* ---------- Auto-populate stats (about page) ---------- */
+/* ---------- Stats ---------- */
 async function initStats() {
   const totalEl = document.getElementById('statTotal');
   const tlEl = document.getElementById('statTL');
@@ -175,7 +173,7 @@ async function initStats() {
   }
 }
 
-/* ---------- Anti-download protection ---------- */
+/* ---------- Anti-download ---------- */
 document.addEventListener('contextmenu', function (e) {
   if (e.target.tagName === 'IMG' || (e.target.closest && e.target.closest('.hermes-image-protect'))) {
     e.preventDefault();
