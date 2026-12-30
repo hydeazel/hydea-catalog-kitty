@@ -1,8 +1,6 @@
 /* ============================================================
-   HYDEA — app.js (v11)
-   Shared + inject style:
-   - desktop: header/tabs koycash besar
-   - mobile : rail cards 80px (4 kartu visible), tab bar kotak fixed bawah
+   HYDEA — app.js (v12)
+   Shared + inject style: topbar koycash + PERF mobile
    ============================================================ */
 
 const HYDEA = {
@@ -13,6 +11,7 @@ const HYDEA = {
   ageCancelRedirect: 'https://www.google.com/',
 };
 
+/* ---------- Inject style: header/tabs/tombol bulat (koycash) ---------- */
 (function injectTopBarStyle() {
   if (document.getElementById('kc-top-style')) return;
   const style = document.createElement('style');
@@ -77,7 +76,6 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
   text-shadow:0 0 12px rgba(237,255,69,.55)!important;
 }
 
-/* ===== Hero List Game (desktop) ===== */
 .kc-list-hero{
   display:flex!important;gap:30px!important;padding:30px!important;
   margin-bottom:46px!important;border-radius:18px!important;
@@ -114,7 +112,6 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
 .kc-list-hero-right .kc-rail{padding:4px 0!important}
 .kc-list-hero-right .kc-card{width:200px!important}
 
-/* ===== Sections & rail ===== */
 .kc-section{margin-bottom:46px!important}
 .kc-section-head{margin-bottom:20px!important}
 .kc-section-title{font-size:30px!important}
@@ -136,7 +133,6 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
 .kc-footer-links{gap:20px!important}
 .kc-footer-links a{font-size:10px!important}
 
-/* ===== Detail top bar ===== */
 .kc-detail-top{height:72px!important;padding:0 28px!important}
 .kc-detail-brand{font-size:32px!important}
 .kc-back-btn,.kc-home-btn{
@@ -147,9 +143,6 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
 .kc-back-btn:hover,.kc-home-btn:hover{border-color:#edff45!important;box-shadow:0 0 20px rgba(237,255,69,.4)!important}
 .kc-detail-main{padding-top:100px!important;max-width:1400px!important}
 
-/* ============================================================
-   SEARCH PAGE (desktop)
-   ============================================================ */
 .kc-search-head{margin-bottom:28px!important}
 .kc-search-eyebrow{display:inline-block!important;font-family:'Courier Prime',monospace!important;font-size:9px!important;font-weight:700!important;letter-spacing:.2em!important;text-transform:uppercase!important;color:#edff45!important;margin-bottom:10px!important}
 .kc-search-title{font-family:'Playfair Display',serif!important;font-style:italic!important;font-weight:900!important;font-size:32px!important;line-height:1.05!important;margin:0 0 6px!important;color:#f5f5f5!important;letter-spacing:-.02em!important;text-shadow:0 2px 12px rgba(0,0,0,.8)!important}
@@ -213,7 +206,7 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
 .kc-hash-tag:hover{border-color:#edff45!important;color:#edff45!important}
 
 /* ============================================================
-   MOBILE (≤768px) — kartu kecil 80px (4 visible)
+   MOBILE
    ============================================================ */
 @media (max-width:768px){
   .kc-header{height:60px!important;padding:0 14px!important;width:100%!important;background:rgba(0,0,15,.78)!important}
@@ -251,7 +244,6 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
   main.kc-donasi-page{padding:84px 14px 110px!important}
   .kc-footer{padding-bottom:96px!important}
 
-  /* ===== Hero home mobile ===== */
   .kc-list-hero{
     flex-direction:column!important;padding:12px!important;gap:10px!important;
     margin-bottom:26px!important;border-radius:12px!important;
@@ -265,7 +257,6 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
   .kc-list-hero-actions{display:none!important}
   .kc-list-hero-right{width:100%!important}
 
-  /* ===== RAIL MOBILE — 80px, 4 kartu muat ===== */
   .kc-rail{gap:6px!important;padding:2px 0 4px!important}
   .kc-rail .kc-card,
   .kc-list-hero-right .kc-card{
@@ -276,14 +267,8 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
   .kc-card-title{font-size:8px!important;line-height:1.15!important;padding:0 2px!important}
   .kc-card-meta{font-size:5.5px!important;margin-top:3px!important;gap:2px!important}
   .kc-price{font-size:5.5px!important;padding:1px 4px!important;letter-spacing:.04em!important}
-  .kc-badge-tl{
-    font-size:5px!important;padding:1px 3px!important;
-    top:14px!important;left:3px!important;border-radius:3px!important;
-  }
-  .kc-badge-new{
-    font-size:5px!important;padding:1px 3px!important;
-    bottom:3px!important;left:3px!important;border-radius:3px!important;
-  }
+  .kc-badge-tl{font-size:5px!important;padding:1px 3px!important;top:14px!important;left:3px!important;border-radius:3px!important}
+  .kc-badge-new{font-size:5px!important;padding:1px 3px!important;bottom:3px!important;left:3px!important;border-radius:3px!important}
   .kc-plats{gap:2px!important;top:14px!important;right:3px!important}
   .kc-plat{width:12px!important;height:12px!important;border-width:1px!important}
   .kc-plat img{width:8px!important;height:8px!important}
@@ -291,38 +276,26 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
   .kc-card-bottom{left:3px!important;right:3px!important;bottom:3px!important;gap:2px!important}
   .kc-card-grad{background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,20,.95) 100%)!important}
 
-  /* Section mobile */
   .kc-section{margin-bottom:26px!important}
   .kc-section-title{font-size:22px!important}
   .kc-section-actions .kc-circle-btn{display:none!important}
   .kc-section-actions .kc-pill-btn{padding:6px 12px!important;font-size:9px!important}
   .kc-section-badge{display:inline-block!important;margin-left:6px!important;font-size:8px!important;padding:1px 6px!important}
 
-  /* Detail mobile */
   .kc-detail-top{height:54px!important;padding:0 12px!important}
   .kc-detail-brand{font-size:20px!important}
   .kc-back-btn,.kc-home-btn{height:34px!important;padding:0 12px!important;font-size:9px!important}
   .kc-detail-main{padding-top:76px!important;padding-bottom:40px!important}
 
-  /* ============================================================
-     SEARCH MOBILE
-     ============================================================ */
   .kc-search-eyebrow{font-size:8px!important;margin-bottom:8px!important}
   .kc-search-title{font-size:26px!important}
   .kc-search-sub{font-size:10px!important;margin-bottom:14px!important}
 
-  .kc-search-row{
-    padding:6px 6px 6px 14px!important;gap:8px!important;flex-wrap:nowrap!important;
-    border-radius:12px!important;background:rgba(0,0,20,.9)!important;
-  }
+  .kc-search-row{padding:6px 6px 6px 14px!important;gap:8px!important;flex-wrap:nowrap!important;border-radius:12px!important;background:rgba(0,0,20,.9)!important}
   .kc-search-icon{width:18px!important;height:18px!important}
   .kc-search-icon svg{width:18px!important;height:18px!important;max-width:18px!important;max-height:18px!important}
   .kc-search-row .kc-search-input{font-size:13px!important;padding:12px 2px!important}
-  .kc-search-submit{
-    width:46px!important;height:46px!important;min-width:46px!important;
-    padding:0!important;border-radius:10px!important;
-    display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  }
+  .kc-search-submit{width:46px!important;height:46px!important;min-width:46px!important;padding:0!important;border-radius:10px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
   .kc-btn-txt{display:none!important}
   .kc-btn-arrow{font-size:18px!important}
 
@@ -332,20 +305,12 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
   .kc-quick-pills::-webkit-scrollbar{display:none!important}
   .kc-quick-pill{flex-shrink:0!important;padding:10px 16px!important;font-size:11px!important;border-radius:10px!important}
 
-  .kc-recent-search.has-items{
-    display:block!important;margin-top:14px!important;
-    padding-top:14px!important;border-top:1px solid rgba(237,255,69,.12)!important;
-  }
+  .kc-recent-search.has-items{display:block!important;margin-top:14px!important;padding-top:14px!important;border-top:1px solid rgba(237,255,69,.12)!important}
   .kc-recent-head{display:flex!important;justify-content:space-between!important;align-items:center!important;margin-bottom:10px!important}
   .kc-recent-label{font-family:'Courier Prime',monospace!important;font-size:11px!important;letter-spacing:.04em!important;color:rgba(245,245,245,.7)!important}
   .kc-recent-clear{background:transparent!important;border:none!important;color:#edff45!important;font-family:'Courier Prime',monospace!important;font-size:11px!important;font-weight:700!important;letter-spacing:.06em!important;cursor:pointer!important}
   .kc-recent-pills{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
-  .kc-recent-pill{
-    padding:11px 16px!important;border-radius:10px!important;
-    border:1px solid rgba(245,245,245,.18)!important;background:rgba(0,0,30,.6)!important;
-    color:rgba(245,245,245,.85)!important;font-family:'Courier Prime',monospace!important;
-    font-size:11px!important;cursor:pointer!important;
-  }
+  .kc-recent-pill{padding:11px 16px!important;border-radius:10px!important;border:1px solid rgba(245,245,245,.18)!important;background:rgba(0,0,30,.6)!important;color:rgba(245,245,245,.85)!important;font-family:'Courier Prime',monospace!important;font-size:11px!important;cursor:pointer!important}
   .kc-recent-pill:hover{border-color:#edff45!important;color:#edff45!important}
 
   .kc-search-layout{display:flex!important;flex-direction:column!important;gap:14px!important}
@@ -367,19 +332,9 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
   .kc-results-titles{padding-bottom:10px!important;border-bottom:1px solid rgba(237,255,69,.1)!important}
   .kc-results-title{font-size:24px!important}
   .kc-results-controls{display:flex!important;gap:10px!important;align-items:center!important}
-  .kc-filter-btn{
-    display:inline-flex!important;align-items:center!important;gap:8px!important;
-    padding:12px 16px!important;border-radius:12px!important;
-    border:1px solid rgba(237,255,69,.3)!important;background:rgba(0,0,30,.7)!important;
-    color:#f5f5f5!important;font-family:'Courier Prime',monospace!important;
-    font-size:11px!important;font-weight:700!important;letter-spacing:.06em!important;
-    cursor:pointer!important;flex-shrink:0!important;
-  }
+  .kc-filter-btn{display:inline-flex!important;align-items:center!important;gap:8px!important;padding:12px 16px!important;border-radius:12px!important;border:1px solid rgba(237,255,69,.3)!important;background:rgba(0,0,30,.7)!important;color:#f5f5f5!important;font-family:'Courier Prime',monospace!important;font-size:11px!important;font-weight:700!important;letter-spacing:.06em!important;cursor:pointer!important;flex-shrink:0!important}
   .kc-filter-btn svg{width:14px!important;height:14px!important}
-  .kc-results-controls .kc-sort{
-    flex:1!important;min-width:0!important;height:46px!important;font-size:12px!important;
-    border-radius:12px!important;padding:0 14px!important;
-  }
+  .kc-results-controls .kc-sort{flex:1!important;min-width:0!important;height:46px!important;font-size:12px!important;border-radius:12px!important;padding:0 14px!important}
 
   .kc-search-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
   .kc-search-grid .kc-card-title{font-size:10px!important}
@@ -388,6 +343,170 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
 }
 `;
   document.head.appendChild(style);
+})();
+
+/* ---------- Inject PERF style: mobile optimization ---------- */
+(function injectPerfStyle() {
+  if (document.getElementById('kc-perf-style')) return;
+  const style = document.createElement('style');
+  style.id = 'kc-perf-style';
+  style.textContent = `
+/* PERF: kill backdrop-filter blur (biggest repaint source) */
+@media (max-width:768px){
+  .kc-header,
+  .kc-tabs,
+  .kc-list-hero,
+  .kc-wm,
+  .kc-price,
+  .kc-price-prem,
+  .kc-price-free,
+  .kc-badge-tl,
+  .kc-badge-new,
+  .kc-plat,
+  .kc-filter-side,
+  .kc-search-row,
+  .kc-quick-pill,
+  .kc-recent-pill,
+  .hermes-modal,
+  .hermes-modal-card,
+  .kc-side-btn,
+  .kc-dl-card,
+  .kc-dl-btn,
+  .kc-guide-nav,
+  .kc-guide-panel,
+  .kc-acc-item,
+  .kc-empty,
+  .kc-search-input{
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+  }
+  .kc-header{background:rgba(0,0,15,.97)!important}
+  .kc-tabs{background:rgba(0,0,12,.98)!important}
+  .kc-list-hero{background:rgba(0,0,15,.9)!important}
+  .kc-wm{background:rgba(0,0,20,.8)!important}
+  .kc-price-prem,.kc-price-free{background:rgba(0,0,20,.85)!important}
+  .kc-badge-tl{background:#edff45!important}
+  .kc-plat{background:rgba(0,0,15,.95)!important}
+}
+
+/* PERF: kill drop-shadow on platform icons (×100 on premium page) */
+@media (max-width:768px){
+  .kc-plat img,
+  .kc-plat-android img,
+  .kc-plat-windows img,
+  .kc-stat-plat img,
+  .kc-info-plat img,
+  .kc-stat-plat.kc-plat-android img,
+  .kc-stat-plat.kc-plat-windows img,
+  .kc-info-plat.kc-plat-android img,
+  .kc-info-plat.kc-plat-windows img{
+    filter:none!important;
+  }
+}
+
+/* PERF: lighter shadows on cards */
+@media (max-width:768px){
+  .kc-card-media{box-shadow:0 2px 6px rgba(0,0,0,.35)!important}
+  .kc-dense-media{box-shadow:none!important}
+  .kc-tabs{box-shadow:0 -6px 14px rgba(0,0,0,.4)!important}
+  .kc-price{text-shadow:none!important}
+  .kc-card-title{text-shadow:0 1px 3px rgba(0,0,0,.85)!important}
+}
+
+/* PERF: disable continuous animations on mobile */
+@media (max-width:768px){
+  .kc-brand em,
+  .hermes-brand em,
+  .hermes-agegate-brand em,
+  .kc-donate-hero h1 em,
+  .kc-footer-logo em,
+  .kc-drawer-brand em,
+  .kc-detail-brand em{
+    animation:none!important;
+    text-shadow:0 0 10px rgba(237,255,69,.55)!important;
+  }
+  .kc-mascot,
+  .kc-list-hero-mascot svg,
+  .kc-donate-side svg{animation:none!important}
+  .hermes-label-dot{animation:none!important}
+}
+
+/* PERF: no hover transitions on touch devices */
+@media (hover: none){
+  .kc-card-media,
+  .kc-card,
+  a.hermes-card-link .hermes-image-protect,
+  .kc-dense-media,
+  .kc-dense-card,
+  .kc-pill-btn,
+  .kc-circle-btn,
+  .kc-hamburger,
+  .kc-icon-btn,
+  .kc-quick-pill,
+  .kc-hash-tag,
+  .kc-price,
+  .kc-badge-tl,
+  .kc-plat{
+    transition:none!important;
+  }
+}
+
+/* PERF: background — remove fixed-attachment + hide noise on mobile */
+.hermes-bg{background-attachment:scroll!important}
+@media (max-width:768px){
+  .hermes-bg::after{display:none!important}
+}
+
+/* PERF: skip off-screen rendering on dense grid & search grid */
+.kc-dense-card,
+.kc-search-grid .kc-card{
+  content-visibility:auto;
+  contain-intrinsic-size:auto 280px;
+}
+@media (max-width:768px){
+  .kc-dense-card,
+  .kc-search-grid .kc-card{
+    contain-intrinsic-size:auto 165px;
+  }
+  .kc-card,
+  .kc-dense-card{
+    contain:layout paint style;
+  }
+  .kc-rail{overscroll-behavior-x:contain}
+}
+
+/* PERF: respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+`;
+  document.head.appendChild(style);
+})();
+
+/* ---------- Async decoding untuk semua gambar (auto-handle DOM additions) ---------- */
+(function asyncDecodeImages() {
+  function mark(img) {
+    if (img && img.tagName === 'IMG' && !img.decoding) img.decoding = 'async';
+  }
+  function scan(node) {
+    if (!node || node.nodeType !== 1) return;
+    if (node.tagName === 'IMG') mark(node);
+    else if (node.querySelectorAll) node.querySelectorAll('img').forEach(mark);
+  }
+  const mo = new MutationObserver(muts => {
+    for (const m of muts) {
+      for (const n of m.addedNodes) scan(n);
+    }
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('img').forEach(mark);
+    mo.observe(document.body, { childList: true, subtree: true });
+  });
 })();
 
 function h(tag, attrs = {}, children = []) {
