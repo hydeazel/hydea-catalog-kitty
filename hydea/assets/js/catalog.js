@@ -1,7 +1,7 @@
 /* ============================================================
-   HYDEA — catalog.js (v11)
-   Home  : hero List Game + Game Diperbarui + Baru Kamu Buka + banner
-   Premium : rail section + LIST GAME PREMIUM (dense grid)
+   HYDEA — catalog.js (v12 — no mascot)
+   Home    : hero List Game + Game Diperbarui + Baru Kamu Buka + banner
+   Premium : rail section + LIST GAME PREMIUM
    ============================================================ */
 
 function sortByDateDesc(a, b) {
@@ -50,7 +50,7 @@ function platformIcons(game) {
   }).join('');
 }
 
-/* ---------- Badge BARU helper (dateAdded <= 7 hari) ---------- */
+/* ---------- Badge BARU ---------- */
 function isNewGame(g) {
   if (!g.dateAdded) return false;
   const d = new Date(g.dateAdded + 'T00:00:00');
@@ -153,7 +153,7 @@ function bindRailButtons() {
   });
 }
 
-/* ---------- Recent section ---------- */
+/* ---------- Recent ---------- */
 function initRecent(allGames) {
   const rail = document.getElementById('recentRail');
   const empty = document.getElementById('recentEmpty');
@@ -184,13 +184,12 @@ function initRecent(allGames) {
 }
 
 /* ============================================================
-   HOME — mirip koycash screenshot
+   HOME
    ============================================================ */
 function buildListGameHero(games) {
   const sorted = [...games].sort(sortByDateDesc);
   const top = sorted.slice(0, 10);
 
-  /* Hitung upload dalam 7 hari terakhir */
   const weekAgo = Date.now() - 7 * 86400000;
   const recentCount = games.filter(g => {
     if (!g.dateAdded) return false;
@@ -210,19 +209,6 @@ function buildListGameHero(games) {
           <span class="kc-list-hero-pill">✦ ${subLine}</span>
           Jelajahi game terbaru dari hydea last of kitty
         </p>
-        <div class="kc-list-hero-mascot">
-          <svg viewBox="0 0 140 160" fill="none" aria-hidden="true">
-            <path d="M104 132c18-4 26-18 22-34" stroke="#edff45" stroke-width="4" stroke-linecap="round"/>
-            <path d="M40 118c0-18 12-34 30-34s30 16 30 34c0 10-8 16-30 16s-30-6-30-16Z" fill="rgba(237,255,69,.08)" stroke="#edff45" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M46 44 L38 14 L64 32 Z" fill="rgba(237,255,69,.08)" stroke="#edff45" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M94 44 L102 14 L76 32 Z" fill="rgba(237,255,69,.08)" stroke="#edff45" stroke-width="4" stroke-linejoin="round"/>
-            <circle cx="70" cy="62" r="30" fill="rgba(237,255,69,.08)" stroke="#edff45" stroke-width="4"/>
-            <circle cx="58" cy="60" r="3.5" fill="#edff45"/>
-            <circle cx="82" cy="60" r="3.5" fill="#edff45"/>
-            <path d="M66 70h8l-4 5z" fill="#edff45"/>
-            <path d="M34 66h14M92 66h14M36 76h12M92 76h12" stroke="#edff45" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-          </svg>
-        </div>
         <div class="kc-list-hero-actions">
           <a href="/premium.html" class="kc-pill-btn">Lihat Semua →</a>
           <button class="kc-circle-btn" data-rail-scroll="heroListRail" data-dir="-1" aria-label="Geser kiri">‹</button>
@@ -240,7 +226,6 @@ function buildHomeSections(games) {
   const sorted = [...games].sort(sortByDateDesc);
   let html = '';
 
-  /* ===== GAME DIPERBARUI ===== */
   html += `
     <section class="kc-section">
       <div class="kc-section-head">
@@ -258,7 +243,6 @@ function buildHomeSections(games) {
     </section>
   `;
 
-  /* ===== BARU KAMU BUKA ===== */
   html += `
     <section class="kc-section" id="recentSection">
       <div class="kc-section-head">
@@ -286,7 +270,6 @@ function buildHomeSections(games) {
     </section>
   `;
 
-  /* ===== PREMIUM EXCLUSIVE BANNER ===== */
   html += `
     <a class="kc-premium-banner" href="/premium.html">
       <div class="kc-premium-left">
@@ -319,7 +302,7 @@ async function initHome() {
 }
 
 /* ============================================================
-   PREMIUM PAGE — semua catalog lama dipindah ke sini
+   PREMIUM
    ============================================================ */
 function buildRailSection(title, icon, games, id) {
   if (!games || !games.length) return '';
@@ -384,7 +367,7 @@ async function initPremiumPage() {
 }
 
 /* ============================================================
-   Other pages (top-game, gratis, cari, dll)
+   OTHER PAGES
    ============================================================ */
 async function initDensePage(filterFn, emptyMsg) {
   const grid = document.getElementById('catalogGrid');
