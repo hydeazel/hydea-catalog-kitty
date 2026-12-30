@@ -12,16 +12,78 @@
 <body class="hermes-shell" data-page="cari">
   <div class="hermes-bg"></div>
   <main class="kc-main">
-    <div class="kc-page-head">
-      <h1 class="kc-page-title">Cari</h1>
-      <p class="kc-page-sub"><span id="searchCount">0</span> hasil</p>
+
+    <header class="kc-search-head">
+      <span class="kc-search-eyebrow">PENCARIAN HYDEA</span>
+      <h1 class="kc-search-title">Mau main apa hari ini?</h1>
+      <p class="kc-search-sub">Cari judul game atau jelajahi genre yang kamu suka.</p>
+
+      <div class="kc-search-row">
+        <span class="kc-search-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input class="kc-search-input" id="searchInput" type="text"
+               placeholder="Cari game, genre, atau kata kunci..." autocomplete="off" />
+        <button class="kc-search-submit" id="searchSubmit">Cari Game →</button>
+      </div>
+
+      <div class="kc-quick-tags">
+        <span class="kc-quick-label">Jelajahi:</span>
+        <div class="kc-quick-pills" id="quickPills"></div>
+      </div>
+    </header>
+
+    <div class="kc-search-layout">
+
+      <aside class="kc-filter-side" id="filterSide">
+        <div class="kc-filter-head">
+          <span class="kc-filter-icon">⚙</span>
+          <strong>Sesuaikan Pencarian</strong>
+          <button class="kc-filter-toggle" id="filterToggle" aria-label="Tampilkan filter">▾</button>
+        </div>
+
+        <div class="kc-filter-body" id="filterBody">
+          <div class="kc-filter-group">
+            <div class="kc-filter-label">PLATFORM</div>
+            <label class="kc-check"><input type="checkbox" data-filter="platform" value="windows" /><span class="kc-check-box"></span> Windows</label>
+            <label class="kc-check"><input type="checkbox" data-filter="platform" value="android" /><span class="kc-check-box"></span> Android</label>
+          </div>
+
+          <div class="kc-filter-group">
+            <div class="kc-filter-label">AKSES GAME</div>
+            <label class="kc-check"><input type="checkbox" data-filter="access" value="free" /><span class="kc-check-box"></span> Gratis</label>
+            <label class="kc-check"><input type="checkbox" data-filter="access" value="premium" /><span class="kc-check-box"></span> Premium</label>
+          </div>
+
+          <div class="kc-filter-group">
+            <div class="kc-filter-label">GENRE</div>
+            <div id="genreFilters"></div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="kc-search-results">
+        <div class="kc-results-head">
+          <div>
+            <h2 class="kc-results-title" id="resultsTitle">Game Populer</h2>
+            <p class="kc-results-sub"><span id="searchCount">0</span> game ditemukan</p>
+          </div>
+          <select class="kc-sort" id="sortSelect">
+            <option value="relevant">Paling relevan</option>
+            <option value="newest">Terbaru</option>
+            <option value="az">Judul A–Z</option>
+          </select>
+        </div>
+
+        <div id="searchGrid" class="kc-search-grid"></div>
+      </section>
+
     </div>
-    <div class="kc-searchbar">
-      <input class="kc-search-input" id="searchInput" type="text"
-             placeholder="Cari judul, tag, platform, atau slug..." autocomplete="off" />
-    </div>
-    <div id="searchGrid" class="kc-dense-grid"></div>
+
+    <div class="kc-hashtags" id="hashTags"></div>
+
   </main>
+
   <script src="/assets/js/app.js"></script>
   <script src="/assets/js/chrome.js"></script>
   <script src="/assets/js/catalog.js"></script>
