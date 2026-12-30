@@ -1,8 +1,8 @@
 /* ============================================================
-   HYDEA — app.js (v8)
+   HYDEA — app.js (v9)
    Shared: config, helpers, gates, nav, recent, stats
-   + inject style: header container terbatas, tombol bulat koycash,
-     tab bar trapezoid di atas (desktop) & kotak fixed di bawah (mobile)
+   + inject style: header/tabs koycash desktop besar,
+     mobile tab bar kotak fixed di bawah
    ============================================================ */
 
 const HYDEA = {
@@ -13,28 +13,51 @@ const HYDEA = {
   ageCancelRedirect: 'https://www.google.com/',
 };
 
-/* ---------- Inject top-bar proportions + tombol bulat (koycash) ---------- */
+/* ---------- Inject top-bar proportions (koycash) ---------- */
 (function injectTopBarStyle() {
   if (document.getElementById('kc-top-style')) return;
   const style = document.createElement('style');
   style.id = 'kc-top-style';
   style.textContent = `
-/* ===== Header container terbatas (bukan full-width black bar) ===== */
+/* ============================================================
+   DESKTOP (default) — proporsi koycash
+   ============================================================ */
+
+/* Container utama lebih lebar */
+.kc-main{
+  max-width:1400px!important;
+  padding:174px 28px 50px!important;
+  margin:0 auto!important;
+}
+main.kc-cari-page{
+  max-width:1400px!important;
+  padding-top:174px!important;
+  padding-left:28px!important;
+  padding-right:28px!important;
+}
+main.kc-donasi-page{
+  max-width:1400px!important;
+  padding-top:174px!important;
+  padding-left:28px!important;
+  padding-right:28px!important;
+}
+
+/* Header — contained, gelap, tinggi 72 */
 .kc-header{
   left:50%!important;right:auto!important;
   transform:translateX(-50%)!important;
-  width:min(1180px,100%)!important;
-  height:64px!important;padding:0 22px!important;
-  background:rgba(0,0,15,.55)!important;
+  width:min(1400px,100%)!important;
+  height:72px!important;padding:0 28px!important;
+  background:rgba(0,0,15,.62)!important;
   backdrop-filter:blur(14px)!important;
   -webkit-backdrop-filter:blur(14px)!important;
-  border-bottom:1px solid rgba(237,255,69,.1)!important;
+  border-bottom:1px solid rgba(237,255,69,.08)!important;
 }
 
-/* ===== Tombol bulat: hamburger · bell · search ===== */
+/* Tombol bulat: hamburger · bell · search */
 .kc-hamburger,.kc-icon-btn{
   position:relative!important;
-  width:42px!important;height:42px!important;
+  width:44px!important;height:44px!important;
   border-radius:50%!important;
   background:rgba(0,0,15,.85)!important;
   border:1px solid rgba(237,255,69,.35)!important;
@@ -46,7 +69,7 @@ const HYDEA = {
   justify-content:center!important;
 }
 .kc-hamburger svg,.kc-icon-btn svg{
-  width:18px!important;height:18px!important;display:block!important;
+  width:19px!important;height:19px!important;display:block!important;
 }
 .kc-hamburger:hover,.kc-icon-btn:hover{
   background:rgba(237,255,69,.1)!important;
@@ -54,77 +77,131 @@ const HYDEA = {
   color:#edff45!important;
   box-shadow:0 0 20px rgba(237,255,69,.4)!important;
 }
-
-/* Titik badge notifikasi (dot pink -> neon HYDEA) */
 .kc-header-actions .kc-icon-btn[href="/notifikasi.html"]::after{
   content:""!important;
   position:absolute!important;
   top:8px!important;right:9px!important;
-  width:7px!important;height:7px!important;
+  width:8px!important;height:8px!important;
   border-radius:50%!important;
   background:#edff45!important;
   border:1px solid rgba(0,0,15,.95)!important;
   box-shadow:0 0 8px #edff45,0 0 2px rgba(255,255,255,.8)!important;
   pointer-events:none!important;
 }
+.kc-header-actions{gap:12px!important}
 
-.kc-header-actions{gap:10px!important}
-.kc-brand{font-size:32px!important}
+/* Brand besar */
+.kc-brand{
+  font-size:36px!important;
+  letter-spacing:-0.01em!important;
+}
 
-/* ===== Tabs — trapezoid koycash, terbatas di tengah (desktop) ===== */
+/* Tabs — trapezoid lebar 1000px, sudut 44px */
 .kc-tabs{
-  top:64px!important;left:50%!important;right:auto!important;
+  top:72px!important;left:50%!important;right:auto!important;
   transform:translateX(-50%)!important;
-  width:min(840px,calc(100% - 28px))!important;
-  height:74px!important;
+  width:min(1000px,calc(100% - 80px))!important;
+  height:82px!important;
   display:flex!important;justify-content:space-between!important;
-  background:rgba(0,0,12,.93)!important;
-  clip-path:polygon(0 0,100% 0,calc(100% - 34px) 100%,34px 100%)!important;
+  background:rgba(0,0,12,.95)!important;
+  clip-path:polygon(0 0,100% 0,calc(100% - 44px) 100%,44px 100%)!important;
   border-bottom:none!important;
   overflow:hidden!important;
+  box-shadow:0 18px 40px rgba(0,0,0,.55)!important;
 }
 .kc-tabs a{
   flex:1!important;display:flex!important;flex-direction:column!important;
-  align-items:center!important;justify-content:center!important;gap:7px!important;
-  font-family:'Oswald',sans-serif!important;font-size:11px!important;font-weight:700!important;
-  letter-spacing:.16em!important;padding:0 6px!important;
+  align-items:center!important;justify-content:center!important;gap:8px!important;
+  font-family:'Oswald',sans-serif!important;font-size:12px!important;font-weight:700!important;
+  letter-spacing:.16em!important;padding:0 8px!important;
   border-bottom:3px solid transparent!important;
+  color:rgba(245,245,245,.7)!important;
 }
-.kc-tabs a svg{width:18px!important;height:18px!important}
+.kc-tabs a svg{width:20px!important;height:20px!important}
 .kc-tabs a:hover{color:#edff45!important}
 .kc-tabs a.active{
   color:#edff45!important;border-bottom-color:#edff45!important;
-  background:linear-gradient(180deg,rgba(237,255,69,.22),rgba(237,255,69,.03))!important;
-  text-shadow:0 0 12px rgba(237,255,69,.5)!important;
+  background:linear-gradient(180deg,rgba(237,255,69,.26),rgba(237,255,69,.03))!important;
+  text-shadow:0 0 12px rgba(237,255,69,.55)!important;
 }
 
-/* ===== Offset konten (header 64 + tabs 74) ===== */
-.kc-main{padding-top:154px!important}
-main.kc-cari-page{padding-top:154px!important}
-main.kc-donasi-page{padding-top:154px!important}
+/* Hero "List Game" — proporsi koycash */
+.kc-list-hero{
+  padding:30px!important;
+  gap:30px!important;
+  margin-bottom:46px!important;
+  border-radius:18px!important;
+}
+.kc-list-hero-left{flex:0 0 340px!important}
+.kc-list-hero-title{font-size:44px!important;margin-bottom:12px!important}
+.kc-list-hero-sub{font-size:11px!important;margin-bottom:14px!important}
+.kc-list-hero-pill{font-size:10px!important;padding:4px 12px!important}
+.kc-list-hero-actions{gap:10px!important;margin-top:14px!important}
+.kc-list-hero-actions .kc-pill-btn{padding:11px 20px!important;font-size:11px!important}
+.kc-list-hero-actions .kc-circle-btn{width:34px!important;height:34px!important;font-size:16px!important}
+.kc-list-hero-right .kc-card{width:200px!important}
 
-/* ===== Detail page top bar ===== */
-.kc-detail-top{height:64px!important;padding:0 22px!important}
-.kc-detail-brand{font-size:28px!important}
+/* Section spacing & judul */
+.kc-section{margin-bottom:46px!important}
+.kc-section-head{margin-bottom:20px!important}
+.kc-section-title{font-size:30px!important}
+.kc-section-sub{font-size:11px!important}
+.kc-section-actions{gap:10px!important}
+.kc-section-actions .kc-pill-btn{padding:10px 18px!important;font-size:11px!important}
+.kc-section-actions .kc-circle-btn{width:32px!important;height:32px!important}
+
+/* Rail cards lebih besar */
+.kc-rail{gap:16px!important}
+.kc-rail .kc-card{width:200px!important}
+.kc-card-title{font-size:13px!important}
+.kc-card-meta{font-size:9px!important}
+
+/* Premium banner */
+.kc-premium-banner{
+  padding:24px 28px!important;
+  margin-bottom:46px!important;
+  border-radius:14px!important;
+}
+.kc-premium-left strong{font-size:14px!important}
+.kc-premium-left span{font-size:11px!important}
+.kc-premium-link{font-size:11px!important}
+
+/* Footer lebih lega */
+.kc-footer{
+  padding:34px 0 16px!important;
+  margin-top:50px!important;
+}
+.kc-footer-logo{font-size:22px!important}
+.kc-footer-links{gap:20px!important}
+.kc-footer-links a{font-size:10px!important}
+
+/* Detail page top bar */
+.kc-detail-top{height:72px!important;padding:0 28px!important}
+.kc-detail-brand{font-size:32px!important}
 .kc-back-btn,.kc-home-btn{
-  height:38px!important;padding:0 16px!important;border-radius:999px!important;
+  height:40px!important;padding:0 18px!important;border-radius:999px!important;
   border:1px solid rgba(237,255,69,.35)!important;
   background:rgba(0,0,15,.85)!important;
   box-shadow:0 0 14px rgba(237,255,69,.12)!important;
+  font-size:10px!important;
 }
 .kc-back-btn:hover,.kc-home-btn:hover{
   border-color:#edff45!important;box-shadow:0 0 20px rgba(237,255,69,.4)!important;
 }
-.kc-detail-main{padding-top:92px!important}
+.kc-detail-main{padding-top:100px!important;max-width:1400px!important}
+
+/* Search page grid di desktop jadi lebih lebar */
+.kc-search-layout{grid-template-columns:260px minmax(0,1fr)!important;gap:28px!important}
+.kc-filter-side{top:180px!important}
 
 /* ============================================================
-   MOBILE (≤768px) — tab bar pindah ke BAWAH sebagai kotak fixed
+   MOBILE (≤768px) — tab bar kotak fixed di bawah (tetap seperti v8)
    ============================================================ */
 @media (max-width:768px){
-  /* Header mobile */
   .kc-header{
     height:54px!important;padding:0 14px!important;
     width:100%!important;
+    background:rgba(0,0,15,.75)!important;
   }
   .kc-brand{font-size:22px!important}
   .kc-hamburger,.kc-icon-btn{width:36px!important;height:36px!important}
@@ -134,7 +211,6 @@ main.kc-donasi-page{padding-top:154px!important}
     top:6px!important;right:7px!important;width:6px!important;height:6px!important;
   }
 
-  /* Tabs -> bottom fixed box */
   .kc-tabs{
     top:auto!important;
     bottom:0!important;
@@ -171,13 +247,11 @@ main.kc-donasi-page{padding-top:154px!important}
     text-shadow:0 0 10px rgba(237,255,69,.5)!important;
   }
 
-  /* Konten: kurangi padding-top (tab tidak di atas), tambah padding-bottom */
-  .kc-main{padding-top:78px!important;padding-bottom:100px!important}
-  main.kc-cari-page{padding-top:78px!important;padding-bottom:104px!important}
-  main.kc-donasi-page{padding-top:78px!important;padding-bottom:104px!important}
+  .kc-main{padding-top:78px!important;padding-bottom:100px!important;padding-left:14px!important;padding-right:14px!important}
+  main.kc-cari-page{padding-top:78px!important;padding-bottom:104px!important;padding-left:14px!important;padding-right:14px!important}
+  main.kc-donasi-page{padding-top:78px!important;padding-bottom:104px!important;padding-left:14px!important;padding-right:14px!important}
   .kc-footer{padding-bottom:96px!important}
 
-  /* Detail page */
   .kc-detail-top{height:54px!important;padding:0 12px!important}
   .kc-detail-brand{font-size:20px!important}
   .kc-back-btn,.kc-home-btn{height:34px!important;padding:0 12px!important;font-size:9px!important}
