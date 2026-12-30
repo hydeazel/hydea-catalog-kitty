@@ -1,9 +1,8 @@
 /* ============================================================
-   HYDEA — app.js (v10)
+   HYDEA — app.js (v11)
    Shared + inject style:
-   - desktop: header/tabs koycash besar (v9)
-   - mobile : hero home ala foto koycash, search page ala foto,
-              tab bar kotak fixed di bawah
+   - desktop: header/tabs koycash besar
+   - mobile : rail cards 80px (4 kartu visible), tab bar kotak fixed bawah
    ============================================================ */
 
 const HYDEA = {
@@ -149,7 +148,7 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
 .kc-detail-main{padding-top:100px!important;max-width:1400px!important}
 
 /* ============================================================
-   SEARCH PAGE (desktop) — self-contained
+   SEARCH PAGE (desktop)
    ============================================================ */
 .kc-search-head{margin-bottom:28px!important}
 .kc-search-eyebrow{display:inline-block!important;font-family:'Courier Prime',monospace!important;font-size:9px!important;font-weight:700!important;letter-spacing:.2em!important;text-transform:uppercase!important;color:#edff45!important;margin-bottom:10px!important}
@@ -171,7 +170,6 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
 .kc-quick-pill{padding:6px 14px!important;border-radius:8px!important;border:1px solid rgba(245,245,245,.18)!important;background:rgba(0,0,30,.5)!important;color:rgba(245,245,245,.78)!important;font-family:'Courier Prime',monospace!important;font-size:10px!important;font-weight:700!important;letter-spacing:.06em!important;cursor:pointer!important;transition:all .2s ease!important}
 .kc-quick-pill:hover{border-color:#edff45!important;color:#edff45!important;background:rgba(237,255,69,.06)!important}
 
-/* Recent search — hidden desktop */
 .kc-recent-search{display:none!important}
 
 .kc-search-layout{display:grid!important;grid-template-columns:260px minmax(0,1fr)!important;gap:28px!important;align-items:start!important;width:100%!important}
@@ -215,7 +213,7 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
 .kc-hash-tag:hover{border-color:#edff45!important;color:#edff45!important}
 
 /* ============================================================
-   MOBILE (≤768px)
+   MOBILE (≤768px) — kartu kecil 80px (4 visible)
    ============================================================ */
 @media (max-width:768px){
   .kc-header{height:60px!important;padding:0 14px!important;width:100%!important;background:rgba(0,0,15,.78)!important}
@@ -253,37 +251,61 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
   main.kc-donasi-page{padding:84px 14px 110px!important}
   .kc-footer{padding-bottom:96px!important}
 
-  /* ===== Hero home mobile (foto 1) ===== */
+  /* ===== Hero home mobile ===== */
   .kc-list-hero{
-    flex-direction:column!important;padding:18px!important;gap:14px!important;
-    margin-bottom:30px!important;border-radius:14px!important;
+    flex-direction:column!important;padding:12px!important;gap:10px!important;
+    margin-bottom:26px!important;border-radius:12px!important;
   }
   .kc-list-hero-head{flex:none!important;width:100%!important;display:flex!important;flex-direction:column!important}
-  .kc-list-hero-title-row{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:10px!important;margin-bottom:4px!important}
-  .kc-list-hero-title{font-size:28px!important;margin:0!important}
-  .kc-list-hero-see-all{padding:8px 14px!important;font-size:10px!important}
-  .kc-list-hero-sub{font-size:10px!important;margin:0 0 6px!important}
-  .kc-list-hero-pill{font-size:10px!important;padding:3px 10px!important;margin:0!important}
+  .kc-list-hero-title-row{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:8px!important;margin-bottom:4px!important}
+  .kc-list-hero-title{font-size:24px!important;margin:0!important}
+  .kc-list-hero-see-all{padding:6px 12px!important;font-size:9px!important}
+  .kc-list-hero-sub{font-size:9px!important;margin:0 0 6px!important}
+  .kc-list-hero-pill{font-size:9px!important;padding:3px 9px!important;margin:0!important}
   .kc-list-hero-actions{display:none!important}
   .kc-list-hero-right{width:100%!important}
-  .kc-list-hero-right .kc-card{width:150px!important}
-  .kc-rail .kc-card{width:150px!important}
-  .kc-rail{gap:12px!important}
 
-  .kc-section{margin-bottom:30px!important}
-  .kc-section-title{font-size:24px!important}
+  /* ===== RAIL MOBILE — 80px, 4 kartu muat ===== */
+  .kc-rail{gap:6px!important;padding:2px 0 4px!important}
+  .kc-rail .kc-card,
+  .kc-list-hero-right .kc-card{
+    width:80px!important;
+    flex:0 0 80px!important;
+  }
+  .kc-card-media{border-radius:8px!important}
+  .kc-card-title{font-size:8px!important;line-height:1.15!important;padding:0 2px!important}
+  .kc-card-meta{font-size:5.5px!important;margin-top:3px!important;gap:2px!important}
+  .kc-price{font-size:5.5px!important;padding:1px 4px!important;letter-spacing:.04em!important}
+  .kc-badge-tl{
+    font-size:5px!important;padding:1px 3px!important;
+    top:14px!important;left:3px!important;border-radius:3px!important;
+  }
+  .kc-badge-new{
+    font-size:5px!important;padding:1px 3px!important;
+    bottom:3px!important;left:3px!important;border-radius:3px!important;
+  }
+  .kc-plats{gap:2px!important;top:14px!important;right:3px!important}
+  .kc-plat{width:12px!important;height:12px!important;border-width:1px!important}
+  .kc-plat img{width:8px!important;height:8px!important}
+  .kc-wm{font-size:4.5px!important;padding:1px 2px!important;letter-spacing:.05em!important}
+  .kc-card-bottom{left:3px!important;right:3px!important;bottom:3px!important;gap:2px!important}
+  .kc-card-grad{background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,20,.95) 100%)!important}
+
+  /* Section mobile */
+  .kc-section{margin-bottom:26px!important}
+  .kc-section-title{font-size:22px!important}
   .kc-section-actions .kc-circle-btn{display:none!important}
-  .kc-section-actions .kc-pill-btn{padding:8px 14px!important;font-size:10px!important}
-  .kc-section-badge{display:inline-block!important;margin-left:6px!important}
+  .kc-section-actions .kc-pill-btn{padding:6px 12px!important;font-size:9px!important}
+  .kc-section-badge{display:inline-block!important;margin-left:6px!important;font-size:8px!important;padding:1px 6px!important}
 
-  /* ===== Detail mobile ===== */
+  /* Detail mobile */
   .kc-detail-top{height:54px!important;padding:0 12px!important}
   .kc-detail-brand{font-size:20px!important}
   .kc-back-btn,.kc-home-btn{height:34px!important;padding:0 12px!important;font-size:9px!important}
   .kc-detail-main{padding-top:76px!important;padding-bottom:40px!important}
 
   /* ============================================================
-     SEARCH MOBILE (foto 2)
+     SEARCH MOBILE
      ============================================================ */
   .kc-search-eyebrow{font-size:8px!important;margin-bottom:8px!important}
   .kc-search-title{font-size:26px!important}
@@ -310,7 +332,6 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
   .kc-quick-pills::-webkit-scrollbar{display:none!important}
   .kc-quick-pill{flex-shrink:0!important;padding:10px 16px!important;font-size:11px!important;border-radius:10px!important}
 
-  /* Recent search — tampil di mobile saat ada item */
   .kc-recent-search.has-items{
     display:block!important;margin-top:14px!important;
     padding-top:14px!important;border-top:1px solid rgba(237,255,69,.12)!important;
@@ -329,7 +350,6 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
 
   .kc-search-layout{display:flex!important;flex-direction:column!important;gap:14px!important}
 
-  /* Filter jadi bottom-sheet */
   .kc-filter-side{display:none!important}
   .kc-filter-side.open{
     display:block!important;
@@ -340,7 +360,6 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
     border:1px solid rgba(237,255,69,.25)!important;border-bottom:none!important;
     box-shadow:0 -24px 60px rgba(0,0,0,.7)!important;
     padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))!important;
-    top:auto!important;
   }
   .kc-filter-toggle{display:inline-flex!important}
 
