@@ -1,7 +1,7 @@
 /* ============================================================
-   HYDEA — app.js (v5)
+   HYDEA — app.js (v6)
    Shared: config, helpers, gates, nav, recent, stats
-   + inject style header/tabs koycash proportions (semua halaman)
+   + inject style header/tabs + tombol bulat ala koycash
    ============================================================ */
 
 const HYDEA = {
@@ -12,18 +12,54 @@ const HYDEA = {
   ageCancelRedirect: 'https://www.google.com/',
 };
 
-/* ---------- Inject top-bar proportions (koycash) ---------- */
+/* ---------- Inject top-bar proportions + tombol bulat (koycash) ---------- */
 (function injectTopBarStyle() {
   if (document.getElementById('kc-top-style')) return;
   const style = document.createElement('style');
   style.id = 'kc-top-style';
   style.textContent = `
-/* ===== Header ===== */
+/* ===== Header bar ===== */
 .kc-header{height:64px!important;padding:0 22px!important;background:rgba(0,0,12,.9)!important}
-.kc-hamburger,.kc-icon-btn{width:42px!important;height:42px!important;background:rgba(0,0,20,.55)!important}
-.kc-hamburger svg,.kc-icon-btn svg{width:18px!important;height:18px!important}
-.kc-brand{font-size:32px!important}
+
+/* ===== Tombol bulat: hamburger · bell · search ===== */
+.kc-hamburger,.kc-icon-btn{
+  position:relative!important;
+  width:42px!important;height:42px!important;
+  border-radius:50%!important;
+  background:rgba(0,0,15,.85)!important;
+  border:1px solid rgba(237,255,69,.35)!important;
+  color:rgba(245,245,245,.92)!important;
+  box-shadow:0 0 0 1px rgba(237,255,69,.06),0 0 14px rgba(237,255,69,.12)!important;
+  transition:background .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+.kc-hamburger svg,.kc-icon-btn svg{
+  width:18px!important;height:18px!important;display:block!important;
+}
+.kc-hamburger:hover,.kc-icon-btn:hover{
+  background:rgba(237,255,69,.1)!important;
+  border-color:#edff45!important;
+  color:#edff45!important;
+  box-shadow:0 0 20px rgba(237,255,69,.4)!important;
+}
+
+/* Titik badge notifikasi ala koycash (dot pink -> neon HYDEA) */
+.kc-header-actions .kc-icon-btn[href="/notifikasi.html"]::after{
+  content:""!important;
+  position:absolute!important;
+  top:8px!important;right:9px!important;
+  width:7px!important;height:7px!important;
+  border-radius:50%!important;
+  background:#edff45!important;
+  border:1px solid rgba(0,0,15,.95)!important;
+  box-shadow:0 0 8px #edff45,0 0 2px rgba(255,255,255,.8)!important;
+  pointer-events:none!important;
+}
+
 .kc-header-actions{gap:10px!important}
+.kc-brand{font-size:32px!important}
 
 /* ===== Tabs — trapezoid koycash ===== */
 .kc-tabs{
@@ -60,16 +96,27 @@ main.kc-donasi-page{padding-top:154px!important}
 /* ===== Detail page top bar ===== */
 .kc-detail-top{height:64px!important;padding:0 22px!important}
 .kc-detail-brand{font-size:28px!important}
-.kc-back-btn,.kc-home-btn{height:38px!important;padding:0 16px!important;border-radius:999px!important}
+.kc-back-btn,.kc-home-btn{
+  height:38px!important;padding:0 16px!important;border-radius:999px!important;
+  border:1px solid rgba(237,255,69,.35)!important;
+  background:rgba(0,0,15,.85)!important;
+  box-shadow:0 0 14px rgba(237,255,69,.12)!important;
+}
+.kc-back-btn:hover,.kc-home-btn:hover{
+  border-color:#edff45!important;box-shadow:0 0 20px rgba(237,255,69,.4)!important;
+}
 .kc-detail-main{padding-top:92px!important}
 
 /* ===== Mobile ===== */
 @media (max-width:768px){
   .kc-header{height:54px!important;padding:0 14px!important}
   .kc-brand{font-size:22px!important}
-  .kc-hamburger,.kc-icon-btn{width:34px!important;height:34px!important}
-  .kc-hamburger svg,.kc-icon-btn svg{width:14px!important;height:14px!important}
+  .kc-hamburger,.kc-icon-btn{width:36px!important;height:36px!important}
+  .kc-hamburger svg,.kc-icon-btn svg{width:15px!important;height:15px!important}
   .kc-header-actions{gap:6px!important}
+  .kc-header-actions .kc-icon-btn[href="/notifikasi.html"]::after{
+    top:6px!important;right:7px!important;width:6px!important;height:6px!important;
+  }
   .kc-tabs{top:54px!important;height:62px!important;width:calc(100% - 12px)!important}
   .kc-tabs a{font-size:9px!important;letter-spacing:.08em!important;gap:4px!important;padding:0 2px!important}
   .kc-tabs a svg{width:14px!important;height:14px!important}
