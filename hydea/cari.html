@@ -8,10 +8,412 @@
   <link rel="stylesheet" href="/assets/css/style.css" />
   <link rel="stylesheet" href="/assets/css/responsive.css" />
   <link rel="stylesheet" href="/assets/css/koycash.css" />
+
+  <!-- CSS khusus halaman cari (self-contained, aman kalau koycash.css belum update) -->
+  <style>
+    main.kc-cari-page {
+      display: block !important;
+      width: 100% !important;
+      max-width: 1180px !important;
+      margin: 0 auto !important;
+      padding: 110px 20px 40px !important;
+      box-sizing: border-box !important;
+    }
+    .kc-cari-page .kc-search-head,
+    .kc-cari-page .kc-search-layout,
+    .kc-cari-page .kc-hashtags {
+      width: 100% !important;
+    }
+
+    /* Header search */
+    .kc-search-head { margin-bottom: 28px; }
+    .kc-search-eyebrow {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--neon);
+      margin-bottom: 10px;
+    }
+    .kc-search-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 900;
+      font-size: 32px;
+      line-height: 1.05;
+      margin: 0 0 6px;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.8);
+    }
+    .kc-search-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: rgba(245, 245, 245, 0.6);
+      margin: 0 0 18px;
+    }
+
+    /* Search row */
+    .kc-search-row {
+      display: flex !important;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 6px 6px 14px;
+      border: 1px solid rgba(237, 255, 69, 0.3);
+      border-radius: 10px;
+      background: rgba(0, 0, 30, 0.75);
+      margin-bottom: 14px;
+      width: 100% !important;
+      box-sizing: border-box;
+    }
+    .kc-search-icon {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      color: rgba(245, 245, 245, 0.55);
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+    }
+    .kc-search-icon svg {
+      width: 16px !important;
+      height: 16px !important;
+      display: block !important;
+      flex-shrink: 0;
+    }
+    .kc-search-row .kc-search-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: transparent !important;
+      border: none !important;
+      padding: 12px 4px !important;
+      color: var(--white) !important;
+      font-family: var(--font-mono) !important;
+      font-size: 13px !important;
+      outline: none;
+    }
+    .kc-search-row .kc-search-input::placeholder {
+      color: rgba(245, 245, 245, 0.35);
+    }
+    .kc-search-submit {
+      padding: 11px 18px;
+      border-radius: 6px;
+      background: var(--neon);
+      color: var(--bg-blue);
+      border: 1px solid var(--neon);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+    .kc-search-submit:hover {
+      background: #f2ff7a;
+      box-shadow: 0 0 18px rgba(237, 255, 69, 0.5);
+    }
+
+    /* Quick pills */
+    .kc-quick-tags {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .kc-quick-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: rgba(245, 245, 245, 0.5);
+      text-transform: uppercase;
+    }
+    .kc-quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .kc-quick-pill {
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(245, 245, 245, 0.18);
+      background: rgba(0, 0, 30, 0.5);
+      color: rgba(245, 245, 245, 0.78);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .kc-quick-pill:hover {
+      border-color: var(--neon);
+      color: var(--neon);
+      background: rgba(237, 255, 69, 0.06);
+    }
+
+    /* 2-column layout */
+    .kc-search-layout {
+      display: grid !important;
+      grid-template-columns: 240px minmax(0, 1fr) !important;
+      gap: 24px;
+      align-items: start;
+      width: 100% !important;
+    }
+
+    /* Filter sidebar */
+    .kc-filter-side {
+      background: rgba(0, 0, 30, 0.55);
+      border: 1px solid rgba(237, 255, 69, 0.16);
+      border-radius: 12px;
+      padding: 16px;
+      position: sticky;
+      top: 120px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .kc-filter-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(237, 255, 69, 0.1);
+    }
+    .kc-filter-icon { color: var(--neon); font-size: 12px; }
+    .kc-filter-head strong {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      text-transform: uppercase;
+      flex: 1;
+    }
+    .kc-filter-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(237, 255, 69, 0.3);
+      border-radius: 6px;
+      color: var(--neon);
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+      font-size: 12px;
+      align-items: center;
+      justify-content: center;
+    }
+    .kc-filter-body { display: block; }
+    .kc-filter-group { margin-bottom: 18px; }
+    .kc-filter-group:last-child { margin-bottom: 0; }
+    .kc-filter-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: rgba(245, 245, 245, 0.5);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(237, 255, 69, 0.08);
+    }
+    .kc-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      color: rgba(245, 245, 245, 0.78);
+      cursor: pointer;
+      user-select: none;
+    }
+    .kc-check input { display: none; }
+    .kc-check-box {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1px solid rgba(237, 255, 69, 0.35);
+      background: rgba(0, 0, 20, 0.7);
+      position: relative;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+      display: inline-block;
+    }
+    .kc-check input:checked + .kc-check-box {
+      background: var(--neon);
+      border-color: var(--neon);
+      box-shadow: 0 0 10px rgba(237, 255, 69, 0.5);
+    }
+    .kc-check input:checked + .kc-check-box::after {
+      content: "✓";
+      position: absolute;
+      top: -1px;
+      left: 2px;
+      color: var(--bg-blue);
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .kc-check:hover { color: var(--neon); }
+
+    /* Results */
+    .kc-search-results { min-width: 0; width: 100%; }
+    .kc-results-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(237, 255, 69, 0.1);
+    }
+    .kc-results-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 900;
+      font-size: 22px;
+      color: var(--white);
+      margin: 0 0 4px;
+      letter-spacing: -0.01em;
+    }
+    .kc-results-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: rgba(245, 245, 245, 0.55);
+      margin: 0;
+    }
+    .kc-sort {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(237, 255, 69, 0.25);
+      background: rgba(0, 0, 30, 0.7);
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      cursor: pointer;
+      outline: none;
+    }
+    .kc-sort:hover { border-color: var(--neon); }
+
+    /* Grid hasil */
+    .kc-search-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 14px;
+      width: 100% !important;
+    }
+    .kc-search-grid .kc-card {
+      width: 100% !important;
+      margin: 0 !important;
+      flex: none !important;
+      display: block !important;
+      text-decoration: none !important;
+      color: inherit !important;
+    }
+    .kc-search-grid .kc-card-media {
+      width: 100% !important;
+      aspect-ratio: 3 / 4 !important;
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid rgba(237, 255, 69, 0.22);
+      background: #05052a;
+    }
+    .kc-search-grid .kc-card-media img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover;
+      display: block;
+    }
+    .kc-search-grid .kc-card-title { font-size: 11px; }
+    .kc-search-grid .kc-card-meta { margin-top: 5px; font-size: 8px; }
+
+    .kc-empty {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border: 1px solid rgba(237, 255, 69, 0.16);
+      border-radius: 12px;
+      background: rgba(0, 0, 30, 0.45);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(245, 245, 245, 0.75);
+    }
+
+    /* Hashtags */
+    .kc-hashtags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(237, 255, 69, 0.1);
+    }
+    .kc-hash-tag {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(245, 245, 245, 0.15);
+      background: rgba(0, 0, 30, 0.5);
+      color: rgba(245, 245, 245, 0.7);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .kc-hash-tag:hover { border-color: var(--neon); color: var(--neon); }
+
+    /* Responsive */
+    @media (min-width: 640px) {
+      .kc-search-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 14px; }
+    }
+    @media (min-width: 900px) {
+      .kc-search-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 16px; }
+    }
+    @media (min-width: 1200px) {
+      .kc-search-grid { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 18px; }
+    }
+    @media (max-width: 900px) {
+      .kc-search-layout { grid-template-columns: 1fr !important; gap: 16px; }
+      .kc-filter-side { position: static; padding: 12px 14px; }
+      .kc-filter-toggle { display: inline-flex; }
+      .kc-filter-body { display: none; margin-top: 12px; }
+      .kc-filter-side.open .kc-filter-body { display: block; }
+      .kc-filter-side.open .kc-filter-head {
+        margin-bottom: 12px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(237, 255, 69, 0.1);
+      }
+    }
+    @media (max-width: 640px) {
+      main.kc-cari-page { padding: 90px 14px 30px !important; }
+      .kc-search-title { font-size: 24px; }
+      .kc-search-row { flex-wrap: wrap; padding: 10px; }
+      .kc-search-row .kc-search-icon { order: 1; }
+      .kc-search-row .kc-search-input { order: 2; width: 100%; flex: 1 1 auto; }
+      .kc-search-submit { order: 3; width: 100%; margin-top: 6px; }
+      .kc-results-head { flex-direction: column; align-items: stretch; gap: 10px; }
+      .kc-sort { width: 100%; }
+      .kc-search-grid { gap: 10px; }
+      .kc-quick-tags { flex-direction: column; align-items: flex-start; gap: 6px; }
+    }
+  </style>
 </head>
 <body class="hermes-shell" data-page="cari">
   <div class="hermes-bg"></div>
-  <main class="kc-main">
+
+  <main class="kc-main kc-cari-page">
 
     <header class="kc-search-head">
       <span class="kc-search-eyebrow">PENCARIAN HYDEA</span>
@@ -20,11 +422,14 @@
 
       <div class="kc-search-row">
         <span class="kc-search-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
         </span>
         <input class="kc-search-input" id="searchInput" type="text"
                placeholder="Cari game, genre, atau kata kunci..." autocomplete="off" />
-        <button class="kc-search-submit" id="searchSubmit">Cari Game →</button>
+        <button class="kc-search-submit" id="searchSubmit" type="button">Cari Game →</button>
       </div>
 
       <div class="kc-quick-tags">
@@ -39,7 +444,7 @@
         <div class="kc-filter-head">
           <span class="kc-filter-icon">⚙</span>
           <strong>Sesuaikan Pencarian</strong>
-          <button class="kc-filter-toggle" id="filterToggle" aria-label="Tampilkan filter">▾</button>
+          <button type="button" class="kc-filter-toggle" id="filterToggle" aria-label="Tampilkan filter">▾</button>
         </div>
 
         <div class="kc-filter-body" id="filterBody">
