@@ -1,7 +1,8 @@
 /* ============================================================
-   HYDEA — app.js (v7)
+   HYDEA — app.js (v8)
    Shared: config, helpers, gates, nav, recent, stats
-   + inject style header container terbatas + tombol bulat koycash
+   + inject style: header container terbatas, tombol bulat koycash,
+     tab bar trapezoid di atas (desktop) & kotak fixed di bawah (mobile)
    ============================================================ */
 
 const HYDEA = {
@@ -54,7 +55,7 @@ const HYDEA = {
   box-shadow:0 0 20px rgba(237,255,69,.4)!important;
 }
 
-/* Titik badge notifikasi ala koycash (dot pink -> neon HYDEA) */
+/* Titik badge notifikasi (dot pink -> neon HYDEA) */
 .kc-header-actions .kc-icon-btn[href="/notifikasi.html"]::after{
   content:""!important;
   position:absolute!important;
@@ -70,7 +71,7 @@ const HYDEA = {
 .kc-header-actions{gap:10px!important}
 .kc-brand{font-size:32px!important}
 
-/* ===== Tabs — trapezoid koycash, terbatas di tengah ===== */
+/* ===== Tabs — trapezoid koycash, terbatas di tengah (desktop) ===== */
 .kc-tabs{
   top:64px!important;left:50%!important;right:auto!important;
   transform:translateX(-50%)!important;
@@ -116,8 +117,11 @@ main.kc-donasi-page{padding-top:154px!important}
 }
 .kc-detail-main{padding-top:92px!important}
 
-/* ===== Mobile ===== */
+/* ============================================================
+   MOBILE (≤768px) — tab bar pindah ke BAWAH sebagai kotak fixed
+   ============================================================ */
 @media (max-width:768px){
+  /* Header mobile */
   .kc-header{
     height:54px!important;padding:0 14px!important;
     width:100%!important;
@@ -129,16 +133,55 @@ main.kc-donasi-page{padding-top:154px!important}
   .kc-header-actions .kc-icon-btn[href="/notifikasi.html"]::after{
     top:6px!important;right:7px!important;width:6px!important;height:6px!important;
   }
-  .kc-tabs{top:54px!important;height:62px!important;width:calc(100% - 12px)!important}
-  .kc-tabs a{font-size:9px!important;letter-spacing:.08em!important;gap:4px!important;padding:0 2px!important}
-  .kc-tabs a svg{width:14px!important;height:14px!important}
-  .kc-main{padding-top:132px!important}
-  main.kc-cari-page{padding-top:132px!important}
-  main.kc-donasi-page{padding-top:132px!important}
+
+  /* Tabs -> bottom fixed box */
+  .kc-tabs{
+    top:auto!important;
+    bottom:0!important;
+    left:0!important;
+    right:0!important;
+    transform:none!important;
+    width:100%!important;
+    height:72px!important;
+    clip-path:none!important;
+    border-radius:0!important;
+    background:rgba(0,0,12,.97)!important;
+    border-top:1px solid rgba(237,255,69,.18)!important;
+    border-bottom:none!important;
+    box-shadow:0 -12px 30px rgba(0,0,0,.55)!important;
+    padding-bottom:env(safe-area-inset-bottom,0px)!important;
+    z-index:150!important;
+    overflow:hidden!important;
+  }
+  .kc-tabs a{
+    flex-direction:column!important;
+    gap:5px!important;
+    font-size:9px!important;
+    letter-spacing:.08em!important;
+    padding:0 2px!important;
+    border-bottom:none!important;
+    border-top:3px solid transparent!important;
+    color:rgba(245,245,245,.65)!important;
+  }
+  .kc-tabs a svg{width:20px!important;height:20px!important}
+  .kc-tabs a.active{
+    color:#edff45!important;
+    border-top-color:#edff45!important;
+    background:linear-gradient(180deg,rgba(237,255,69,.25),rgba(237,255,69,.04))!important;
+    text-shadow:0 0 10px rgba(237,255,69,.5)!important;
+  }
+
+  /* Konten: kurangi padding-top (tab tidak di atas), tambah padding-bottom */
+  .kc-main{padding-top:78px!important;padding-bottom:100px!important}
+  main.kc-cari-page{padding-top:78px!important;padding-bottom:104px!important}
+  main.kc-donasi-page{padding-top:78px!important;padding-bottom:104px!important}
+  .kc-footer{padding-bottom:96px!important}
+
+  /* Detail page */
   .kc-detail-top{height:54px!important;padding:0 12px!important}
   .kc-detail-brand{font-size:20px!important}
   .kc-back-btn,.kc-home-btn{height:34px!important;padding:0 12px!important;font-size:9px!important}
-  .kc-detail-main{padding-top:76px!important}
+  .kc-detail-main{padding-top:76px!important;padding-bottom:40px!important}
 }
 `;
   document.head.appendChild(style);
