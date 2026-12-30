@@ -1,8 +1,26 @@
 /* ============================================================
-   HYDEA — search.js (v7 — koycash search page)
+   HYDEA — search.js (v8)
+   + recent searches (Terakhir dicari)
+   + filter bottom-sheet mobile
+   + tombol Cari Game / panah
    ============================================================ */
 
 let __allGames = [];
+
+const RECENT_SEARCH_KEY = 'hydea_recent_search';
+
+function getRecentSearches() {
+  try { return JSON.parse(localStorage.getItem(RECENT_SEARCH_KEY) || '[]'); }
+  catch (e) { return []; }
+}
+function saveRecentSearch(q) {
+  q = String(q || '').trim();
+  if (!q) return;
+  let list = getRecentSearches().filter(x => String(x).toLowerCase() !== q.toLowerCase());
+  list.unshift(q);
+  list = list.slice(0, 6);
+  try { localStorage.setItem(RECENT_SEARCH_KEY, JSON.stringify(list)); } catch (e) {}
+}
 
 function initSearchPage() {
   const grid = document.getElementById('searchGrid');
@@ -19,15 +37,16 @@ function initSearchPage() {
 
   const filterSide = document.getElementById('filterSide');
   const filterToggle = document.getElementById('filterToggle');
+  const filterOpen = document.getElementById('filterOpen');
+
+  const recentWrap = document.getElementById('recentSearch');
+  const recentPills = document.getElementById('recentSearchPills');
+  const clearRecentSearch = document.getElementById('clearRecentSearch');
 
   const qParam = getQueryParam('tag');
   if (qParam) input.value = qParam;
 
-  const state = {
-    platforms: [],
-    access: [],
-    genres: []
-  };
+  const state = { platforms: [], access: [], genres: [] };
 
   function getAllTags() {
     const counts = {};
@@ -88,13 +107,33 @@ function initSearchPage() {
     });
   }
 
+  function renderRecentSearches() {
+    if (!recentWrap || !recentPills) return;
+    const list = getRecentSearches();
+    if (!list.length) {
+      recentWrap.classList.remove('has-items');
+      recentPills.innerHTML = '';
+      return;
+    }
+    recentWrap.classList.add('has-items');
+    recentPills.innerHTML = list.map(q =>
+      `<button type="button" class="kc-recent-pill" data-recent="${escapeHtml(q)}">${escapeHtml(q)}</button>`
+    ).join('');
+
+    recentPills.querySelectorAll('[data-recent]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        input.value = btn.dataset.recent;
+        render();
+      });
+    });
+  }
+
   function toggleArr(arr, val, on) {
     const idx = arr.indexOf(val);
     if (on && idx === -1) arr.push(val);
     if (!on && idx !== -1) arr.splice(idx, 1);
   }
 
-  /* Checkbox platform & access */
   document.querySelectorAll('input[data-filter="platform"], input[data-filter="access"]').forEach(cb => {
     cb.addEventListener('change', () => {
       const type = cb.dataset.filter;
@@ -185,12 +224,32 @@ function initSearchPage() {
 
   input.addEventListener('input', render);
   sortSelect.addEventListener('change', render);
-  submitBtn.addEventListener('click', render);
-  input.addEventListener('keydown', e => { if (e.key === 'Enter') render(); });
+  submitBtn.addEventListener('click', () => {
+    saveRecentSearch(input.value);
+    render();
+    renderRecentSearches();
+  });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      saveRecentSearch(input.value);
+      render();
+      renderRecentSearches();
+    }
+  });
 
-  if (filterToggle && filterSide) {
-    filterToggle.addEventListener('click', () => {
-      filterSide.classList.toggle('open');
+  /* Filter bottom-sheet (mobile) */
+  function toggleFilter() {
+    if (!filterSide) return;
+    filterSide.classList.toggle('open');
+  }
+  if (filterOpen) filterOpen.addEventListener('click', toggleFilter);
+  if (filterToggle) filterToggle.addEventListener('click', toggleFilter);
+
+  /* Recent search — Hapus */
+  if (clearRecentSearch) {
+    clearRecentSearch.addEventListener('click', () => {
+      localStorage.removeItem(RECENT_SEARCH_KEY);
+      renderRecentSearches();
     });
   }
 
@@ -199,6 +258,7 @@ function initSearchPage() {
     buildQuickPills();
     buildGenreFilters();
     buildHashTags();
+    renderRecentSearches();
     render();
   }).catch(err => {
     console.error(err);
