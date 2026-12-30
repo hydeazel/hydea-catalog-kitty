@@ -3,105 +3,226 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bantuan — hydea last of kitty</title>
+  <title>Maintenance — hydea last of kitty</title>
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/css/style.css" />
   <link rel="stylesheet" href="/assets/css/responsive.css" />
   <link rel="stylesheet" href="/assets/css/koycash.css" />
+  <style>
+    /* ===== Maintenance fullscreen (self-contained) ===== */
+    html, body { margin: 0; padding: 0; }
+    body.mnt-page {
+      background: #000 !important;
+      color: #f5f5f5;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    body.mnt-page .hermes-bg { display: none !important; }
+
+    .mnt-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(237,255,69,.05), transparent 55%),
+        #000;
+      text-align: center;
+    }
+
+    .mnt-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 460px;
+    }
+
+    .mnt-brand {
+      font-family: 'Playfair Display', 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 900;
+      font-size: 32px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: #f5f5f5;
+      text-decoration: none;
+      margin-bottom: 28px;
+    }
+    .mnt-brand em {
+      font-style: italic;
+      color: #edff45;
+      text-shadow: 0 0 12px rgba(237,255,69,.6), 0 0 26px rgba(237,255,69,.35);
+      animation: mnt-glow 3s ease-in-out infinite alternate;
+    }
+    @keyframes mnt-glow {
+      0%   { text-shadow: 0 0 8px rgba(237,255,69,.4), 0 0 15px rgba(237,255,69,.15); }
+      100% { text-shadow: 0 0 16px rgba(237,255,69,.8), 0 0 32px rgba(237,255,69,.45); }
+    }
+
+    .mnt-icon {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      border: 1px solid rgba(237,255,69,.35);
+      background: rgba(237,255,69,.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #edff45;
+      margin-bottom: 24px;
+      box-shadow: 0 0 30px rgba(237,255,69,.18);
+    }
+    .mnt-icon svg {
+      width: 38px;
+      height: 38px;
+      display: block;
+    }
+
+    .mnt-title {
+      font-family: 'Playfair Display', 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 900;
+      font-size: 34px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #f5f5f5;
+      margin: 0 0 14px;
+      text-shadow: 0 2px 14px rgba(0,0,0,.9);
+    }
+    .mnt-title em {
+      color: #edff45;
+      font-style: italic;
+      text-shadow: 0 0 18px rgba(237,255,69,.5);
+    }
+
+    .mnt-desc {
+      font-family: 'Courier Prime', monospace;
+      font-size: 12px;
+      line-height: 1.85;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(245,245,245,.65);
+      margin: 0 0 26px;
+      font-weight: 700;
+    }
+
+    .mnt-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .mnt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      background: #edff45;
+      color: #0000f2;
+      border: 2px solid #edff45;
+      font-family: 'Courier Prime', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 10px 26px rgba(237,255,69,.3);
+      transition: all .2s ease;
+      cursor: pointer;
+    }
+    .mnt-btn:hover {
+      background: #f4ff7d;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 32px rgba(237,255,69,.5);
+    }
+
+    .mnt-btn-ghost {
+      background: transparent;
+      color: #f5f5f5;
+      border-color: rgba(245,245,245,.28);
+      box-shadow: none;
+    }
+    .mnt-btn-ghost:hover {
+      background: rgba(237,255,69,.06);
+      border-color: #edff45;
+      color: #edff45;
+      box-shadow: none;
+    }
+
+    .mnt-note {
+      font-family: 'Courier Prime', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: rgba(245,245,245,.42);
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    .mnt-footer {
+      position: absolute;
+      bottom: 22px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: 'Courier Prime', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(245,245,245,.32);
+    }
+
+    @media (max-width: 640px) {
+      .mnt-brand { font-size: 24px; margin-bottom: 22px; }
+      .mnt-title { font-size: 24px; }
+      .mnt-icon  { width: 72px; height: 72px; }
+      .mnt-icon svg { width: 32px; height: 32px; }
+      .mnt-btn   { padding: 11px 16px; font-size: 10px; }
+      .mnt-desc  { font-size: 11px; }
+    }
+  </style>
 </head>
-<body class="hermes-shell" data-page="bantuan">
-  <div class="hermes-bg"></div>
-  <main class="kc-main" style="max-width:1040px;">
+<body class="hermes-shell mnt-page" data-page="bantuan" data-chrome="off">
 
-    <div class="kc-support-hero">
-      <div class="kc-support-hero-text">
-        <span class="kc-support-eyebrow">HYDEA SUPPORT</span>
-        <h1>Bantuan &amp; Kontak <em>Admin</em></h1>
-        <p>Pilih bantuan yang kamu perlukan. Kirim kendalamu melalui formulir agar admin bisa menindaklanjutinya.</p>
-      </div>
-      <div class="kc-support-icon">🎧</div>
-    </div>
+  <div class="mnt-screen">
+    <div class="mnt-inner">
 
-    <div class="kc-quick-grid">
-      <a class="kc-quick-card" href="/request.html">
-        <div class="kc-quick-icon">🎮</div>
-        <div class="kc-quick-text">
-          <strong>Request Game</strong>
-          <span>Usulkan judul game yang ingin kamu mainkan.</span>
-        </div>
-        <span class="kc-quick-arrow">›</span>
-      </a>
-      <a class="kc-quick-card" href="#kategori">
-        <div class="kc-quick-icon">🎧</div>
-        <div class="kc-quick-text">
-          <strong>Bantuan &amp; Keluhan</strong>
-          <span>Laporkan masalah game, website, atau lainnya.</span>
-        </div>
-        <span class="kc-quick-arrow">›</span>
-      </a>
-    </div>
+      <a class="mnt-brand" href="/index.html">hydea last of <em>kitty</em></a>
 
-    <div class="kc-contact-row">
-      <div class="kc-quick-icon">✉️</div>
-      <div>
-        <strong>Butuh balasan langsung?</strong>
-        <span>Hubungi kami via WhatsApp. Sertakan informasi masalahmu.</span>
-      </div>
-      <a class="kc-contact-btn" href="https://whatsapp.com/channel/0029VbEN26C1dAw9WSQqkh3o" target="_blank" rel="noopener">
-        Buka WhatsApp ↗
-      </a>
-    </div>
-
-    <section class="kc-help-section" id="kategori">
-      <h2>Apa yang bisa kami bantu?</h2>
-      <p>Pilih kategori yang sesuai dengan kendalamu.</p>
-
-      <div class="kc-help-grid">
-        <a class="kc-help-card" href="/request.html">
-          <div class="kc-quick-icon">🔧</div>
-          <strong>Perbaikan Game</strong>
-          <p>Game error, macet, save bermasalah, atau alur tidak bisa dilanjutkan.</p>
-          <span class="kc-help-link">Pilih Game &amp; Laporkan →</span>
-        </a>
-        <a class="kc-help-card" href="https://whatsapp.com/channel/0029VbEN26C1dAw9WSQqkh3o" target="_blank" rel="noopener">
-          <div class="kc-quick-icon">🌐</div>
-          <strong>Masalah Website</strong>
-          <p>Link download, halaman, atau tampilan bermasalah.</p>
-          <span class="kc-help-link">Laporkan Website →</span>
-        </a>
-        <a class="kc-help-card" href="https://whatsapp.com/channel/0029VbEN26C1dAw9WSQqkh3o" target="_blank" rel="noopener">
-          <div class="kc-quick-icon">💬</div>
-          <strong>Keluhan Lainnya</strong>
-          <p>Pertanyaan atau keluhan yang belum termasuk kategori di atas.</p>
-          <span class="kc-help-link">Tulis Keluhan →</span>
-        </a>
+      <div class="mnt-icon" aria-hidden="true">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+        </svg>
       </div>
 
-      <p class="kc-support-note">✉️ Untuk balasan admin, cantumkan alamat WhatsApp aktif.</p>
-    </section>
+      <h1 class="mnt-title">Sedang <em>Maintenance</em></h1>
 
-    <section class="kc-acc-section">
-      <h2>Sebelum mengirim laporan</h2>
+      <p class="mnt-desc">
+        Halaman Bantuan &amp; Kontak Admin<br>
+        sedang dalam perbaikan.
+      </p>
 
-      <details class="kc-acc-item" open>
-        <summary>Informasi apa yang perlu disertakan?</summary>
-        <div class="kc-acc-body">
-          Pilih game dari katalog untuk laporan bug. Jelaskan perangkat, langkah sebelum error, dan apa yang terjadi. Screenshot serta save sebelum bug akan membantu.
-        </div>
-      </details>
+      <div class="mnt-actions">
+        <a class="mnt-btn" href="/index.html">← Kembali ke Home</a>
+        <a class="mnt-btn mnt-btn-ghost" href="https://whatsapp.com/channel/0029VbEN26C1dAw9WSQqkh3o" target="_blank" rel="noopener">💬 Saluran Resmi</a>
+      </div>
 
-      <details class="kc-acc-item">
-        <summary>Apakah bisa mengirim video?</summary>
-        <div class="kc-acc-body">
-          Bisa. Kirim video singkat lewat saluran WhatsApp agar admin bisa melihat langsung kejadiannya.
-          <br><br>
-          <a href="https://whatsapp.com/channel/0029VbEN26C1dAw9WSQqkh3o" target="_blank" rel="noopener">Kirim via WhatsApp ↗</a>
-        </div>
-      </details>
-    </section>
+      <p class="mnt-note">
+        Kami akan segera kembali. Ikuti Saluran Resmi WhatsApp<br>
+        untuk info update terbaru.
+      </p>
 
-  </main>
+    </div>
+
+    <div class="mnt-footer">&copy; 2026 hydea last of kitty</div>
+  </div>
+
   <script src="/assets/js/app.js"></script>
-  <script src="/assets/js/chrome.js"></script>
 </body>
 </html>
