@@ -1,7 +1,7 @@
 /* ============================================================
-   HYDEA — catalog.js (v12 — no mascot)
-   Home    : hero List Game + Game Diperbarui + Baru Kamu Buka + banner
-   Premium : rail section + LIST GAME PREMIUM
+   HYDEA — catalog.js (v13)
+   Home    : hero List Game (desktop+mobile) + Game Diperbarui + Recent + Banner
+   Premium : rail sections + LIST GAME PREMIUM
    ============================================================ */
 
 function sortByDateDesc(a, b) {
@@ -28,7 +28,6 @@ function escapeUrl(u) {
     .replace(/\)/g, '%29').replace(/\(/g, '%28');
 }
 
-/* ---------- Platform icons ---------- */
 const ICON_ANDROID = 'https://cdn.photo2url.com/uploads/2026/12/aa1f4d1a-9833-4cf6-87f5-86cc9e5060e0.png';
 const ICON_WINDOWS = 'https://cdn.photo2url.com/uploads/2026/12/3f977f09-153e-4e54-bf8b-b738e6cdcd6e.png';
 
@@ -37,20 +36,13 @@ function platformIcons(game) {
     ? game.platforms : ['android'];
   return platforms.map(p => {
     const k = String(p).toLowerCase();
-    if (k === 'android') {
-      return `<span class="kc-plat kc-plat-android" title="Android"><img src="${ICON_ANDROID}" alt="Android"></span>`;
-    }
-    if (k === 'pc' || k === 'windows') {
-      return `<span class="kc-plat kc-plat-windows" title="PC"><img src="${ICON_WINDOWS}" alt="PC"></span>`;
-    }
-    if (k === 'joiplay') {
-      return `<span class="kc-plat" title="Joiplay">🎮</span>`;
-    }
+    if (k === 'android') return `<span class="kc-plat kc-plat-android" title="Android"><img src="${ICON_ANDROID}" alt="Android"></span>`;
+    if (k === 'pc' || k === 'windows') return `<span class="kc-plat kc-plat-windows" title="PC"><img src="${ICON_WINDOWS}" alt="PC"></span>`;
+    if (k === 'joiplay') return `<span class="kc-plat" title="Joiplay">🎮</span>`;
     return '';
   }).join('');
 }
 
-/* ---------- Badge BARU ---------- */
 function isNewGame(g) {
   if (!g.dateAdded) return false;
   const d = new Date(g.dateAdded + 'T00:00:00');
@@ -58,7 +50,6 @@ function isNewGame(g) {
   return (Date.now() - d.getTime()) < 7 * 86400000;
 }
 
-/* ---------- Rail card ---------- */
 function buildRailCard(game) {
   const id = gameId(game);
   const href = `/game.html?slug=${encodeURIComponent(id)}`;
@@ -76,8 +67,7 @@ function buildRailCard(game) {
       <div class="kc-card-media">
         <div class="kc-wm">HYDEA LAST OF KITTY</div>
         <img src="${cover}" alt="${title}" loading="lazy" draggable="false" oncontextmenu="return false;">
-        ${tlBadge}
-        ${newBadge}
+        ${tlBadge}${newBadge}
         <div class="kc-plats">${platformIcons(game)}</div>
         <div class="kc-card-grad"></div>
         <div class="kc-card-bottom">
@@ -90,7 +80,6 @@ function buildRailCard(game) {
   `;
 }
 
-/* ---------- Dense card ---------- */
 function buildDenseCard(game) {
   const id = gameId(game);
   const href = `/game.html?slug=${encodeURIComponent(id)}`;
@@ -106,8 +95,7 @@ function buildDenseCard(game) {
       <div class="kc-dense-media">
         <div class="kc-wm">HYDEA LAST OF KITTY</div>
         <img src="${cover}" alt="${title}" loading="lazy" draggable="false" oncontextmenu="return false;">
-        ${tlBadge}
-        ${newBadge}
+        ${tlBadge}${newBadge}
         <div class="kc-plats">${platformIcons(game)}</div>
         <div class="kc-card-grad"></div>
         <div class="kc-dense-title">${title}</div>
@@ -137,7 +125,6 @@ function renderDense(container, games, emptyMsg = 'Belum ada game.') {
   container.innerHTML = games.map(buildDenseCard).join('');
 }
 
-/* ---------- Rail scroll buttons ---------- */
 function bindRailButtons() {
   document.querySelectorAll('[data-rail-scroll]').forEach(btn => {
     if (btn.dataset.bound) return;
@@ -153,7 +140,6 @@ function bindRailButtons() {
   });
 }
 
-/* ---------- Recent ---------- */
 function initRecent(allGames) {
   const rail = document.getElementById('recentRail');
   const empty = document.getElementById('recentEmpty');
@@ -203,14 +189,14 @@ function buildListGameHero(games) {
 
   return `
     <section class="kc-list-hero">
-      <div class="kc-list-hero-left">
-        <h1 class="kc-list-hero-title">List Game</h1>
-        <p class="kc-list-hero-sub">
-          <span class="kc-list-hero-pill">✦ ${subLine}</span>
-          Jelajahi game terbaru dari hydea last of kitty
-        </p>
+      <div class="kc-list-hero-head">
+        <div class="kc-list-hero-title-row">
+          <h1 class="kc-list-hero-title">List Game</h1>
+          <a href="/premium.html" class="kc-pill-btn kc-list-hero-see-all">Lihat Semua ›</a>
+        </div>
+        <p class="kc-list-hero-sub">Jelajahi game terbaru dari hydea last of kitty</p>
+        <p class="kc-list-hero-pill">✦ ${subLine}</p>
         <div class="kc-list-hero-actions">
-          <a href="/premium.html" class="kc-pill-btn">Lihat Semua →</a>
           <button class="kc-circle-btn" data-rail-scroll="heroListRail" data-dir="-1" aria-label="Geser kiri">‹</button>
           <button class="kc-circle-btn" data-rail-scroll="heroListRail" data-dir="1" aria-label="Geser kanan">›</button>
         </div>
@@ -332,7 +318,6 @@ async function initPremiumPage() {
     const premium = sorted.filter(isPremiumGame);
 
     let html = '';
-
     html += buildRailSection('PREMIUM TERBARU', '👑', premium.slice(0, 12), 'secPrem');
     html += buildRailSection('WAJIB DICOBA', '⭐',
       games.filter(g => g.featured).sort(sortByDateDesc).slice(0, 12), 'secWajib');
