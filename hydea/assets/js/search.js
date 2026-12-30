@@ -1,8 +1,6 @@
 /* ============================================================
-   HYDEA — search.js (v8)
-   + recent searches (Terakhir dicari)
-   + filter bottom-sheet mobile
-   + tombol Cari Game / panah
+   HYDEA — search.js (v9)
+   + debounce input 150ms (fix lag saat mengetik)
    ============================================================ */
 
 let __allGames = [];
@@ -47,6 +45,13 @@ function initSearchPage() {
   if (qParam) input.value = qParam;
 
   const state = { platforms: [], access: [], genres: [] };
+
+  /* Debounce input — jangan re-render tiap keystroke */
+  let __renderTimer = null;
+  function scheduleRender() {
+    if (__renderTimer) clearTimeout(__renderTimer);
+    __renderTimer = setTimeout(() => { __renderTimer = null; render(); }, 150);
+  }
 
   function getAllTags() {
     const counts = {};
@@ -222,22 +227,27 @@ function initSearchPage() {
     renderRail(grid, sorted);
   }
 
-  input.addEventListener('input', render);
+  /* Debounce input events */
+  input.addEventListener('input', scheduleRender);
+
   sortSelect.addEventListener('change', render);
+
   submitBtn.addEventListener('click', () => {
+    if (__renderTimer) { clearTimeout(__renderTimer); __renderTimer = null; }
     saveRecentSearch(input.value);
     render();
     renderRecentSearches();
   });
+
   input.addEventListener('keydown', e => {
     if (e.key === 'Enter') {
+      if (__renderTimer) { clearTimeout(__renderTimer); __renderTimer = null; }
       saveRecentSearch(input.value);
       render();
       renderRecentSearches();
     }
   });
 
-  /* Filter bottom-sheet (mobile) */
   function toggleFilter() {
     if (!filterSide) return;
     filterSide.classList.toggle('open');
@@ -245,7 +255,6 @@ function initSearchPage() {
   if (filterOpen) filterOpen.addEventListener('click', toggleFilter);
   if (filterToggle) filterToggle.addEventListener('click', toggleFilter);
 
-  /* Recent search — Hapus */
   if (clearRecentSearch) {
     clearRecentSearch.addEventListener('click', () => {
       localStorage.removeItem(RECENT_SEARCH_KEY);
