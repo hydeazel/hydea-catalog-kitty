@@ -1,5 +1,7 @@
 /* ============================================================
-   HYDEA — app.js
+   HYDEA — app.js (v5)
+   Shared: config, helpers, gates, nav, recent, stats
+   + inject style header/tabs koycash proportions (semua halaman)
    ============================================================ */
 
 const HYDEA = {
@@ -9,6 +11,79 @@ const HYDEA = {
   youtube: 'https://youtube.com/shorts/ffDz8Ny_WS4?si=saoiK-9pvM3xG_rD',
   ageCancelRedirect: 'https://www.google.com/',
 };
+
+/* ---------- Inject top-bar proportions (koycash) ---------- */
+(function injectTopBarStyle() {
+  if (document.getElementById('kc-top-style')) return;
+  const style = document.createElement('style');
+  style.id = 'kc-top-style';
+  style.textContent = `
+/* ===== Header ===== */
+.kc-header{height:64px!important;padding:0 22px!important;background:rgba(0,0,12,.9)!important}
+.kc-hamburger,.kc-icon-btn{width:42px!important;height:42px!important;background:rgba(0,0,20,.55)!important}
+.kc-hamburger svg,.kc-icon-btn svg{width:18px!important;height:18px!important}
+.kc-brand{font-size:32px!important}
+.kc-header-actions{gap:10px!important}
+
+/* ===== Tabs — trapezoid koycash ===== */
+.kc-tabs{
+  top:64px!important;left:50%!important;right:auto!important;
+  transform:translateX(-50%)!important;
+  width:min(840px,calc(100% - 28px))!important;
+  height:74px!important;
+  display:flex!important;justify-content:space-between!important;
+  background:rgba(0,0,12,.93)!important;
+  clip-path:polygon(0 0,100% 0,calc(100% - 34px) 100%,34px 100%)!important;
+  border-bottom:none!important;
+  overflow:hidden!important;
+}
+.kc-tabs a{
+  flex:1!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:7px!important;
+  font-family:'Oswald',sans-serif!important;font-size:11px!important;font-weight:700!important;
+  letter-spacing:.16em!important;padding:0 6px!important;
+  border-bottom:3px solid transparent!important;
+}
+.kc-tabs a svg{width:18px!important;height:18px!important}
+.kc-tabs a:hover{color:#edff45!important}
+.kc-tabs a.active{
+  color:#edff45!important;border-bottom-color:#edff45!important;
+  background:linear-gradient(180deg,rgba(237,255,69,.22),rgba(237,255,69,.03))!important;
+  text-shadow:0 0 12px rgba(237,255,69,.5)!important;
+}
+
+/* ===== Offset konten (header 64 + tabs 74) ===== */
+.kc-main{padding-top:154px!important}
+main.kc-cari-page{padding-top:154px!important}
+main.kc-donasi-page{padding-top:154px!important}
+
+/* ===== Detail page top bar ===== */
+.kc-detail-top{height:64px!important;padding:0 22px!important}
+.kc-detail-brand{font-size:28px!important}
+.kc-back-btn,.kc-home-btn{height:38px!important;padding:0 16px!important;border-radius:999px!important}
+.kc-detail-main{padding-top:92px!important}
+
+/* ===== Mobile ===== */
+@media (max-width:768px){
+  .kc-header{height:54px!important;padding:0 14px!important}
+  .kc-brand{font-size:22px!important}
+  .kc-hamburger,.kc-icon-btn{width:34px!important;height:34px!important}
+  .kc-hamburger svg,.kc-icon-btn svg{width:14px!important;height:14px!important}
+  .kc-header-actions{gap:6px!important}
+  .kc-tabs{top:54px!important;height:62px!important;width:calc(100% - 12px)!important}
+  .kc-tabs a{font-size:9px!important;letter-spacing:.08em!important;gap:4px!important;padding:0 2px!important}
+  .kc-tabs a svg{width:14px!important;height:14px!important}
+  .kc-main{padding-top:132px!important}
+  main.kc-cari-page{padding-top:132px!important}
+  main.kc-donasi-page{padding-top:132px!important}
+  .kc-detail-top{height:54px!important;padding:0 12px!important}
+  .kc-detail-brand{font-size:20px!important}
+  .kc-back-btn,.kc-home-btn{height:34px!important;padding:0 12px!important;font-size:9px!important}
+  .kc-detail-main{padding-top:76px!important}
+}
+`;
+  document.head.appendChild(style);
+})();
 
 function h(tag, attrs = {}, children = []) {
   const el = document.createElement(tag);
