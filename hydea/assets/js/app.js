@@ -1,7 +1,7 @@
 /* ============================================================
-   HYDEA — app.js (v6)
+   HYDEA — app.js (v7)
    Shared: config, helpers, gates, nav, recent, stats
-   + inject style header/tabs + tombol bulat ala koycash
+   + inject style header container terbatas + tombol bulat koycash
    ============================================================ */
 
 const HYDEA = {
@@ -18,8 +18,17 @@ const HYDEA = {
   const style = document.createElement('style');
   style.id = 'kc-top-style';
   style.textContent = `
-/* ===== Header bar ===== */
-.kc-header{height:64px!important;padding:0 22px!important;background:rgba(0,0,12,.9)!important}
+/* ===== Header container terbatas (bukan full-width black bar) ===== */
+.kc-header{
+  left:50%!important;right:auto!important;
+  transform:translateX(-50%)!important;
+  width:min(1180px,100%)!important;
+  height:64px!important;padding:0 22px!important;
+  background:rgba(0,0,15,.55)!important;
+  backdrop-filter:blur(14px)!important;
+  -webkit-backdrop-filter:blur(14px)!important;
+  border-bottom:1px solid rgba(237,255,69,.1)!important;
+}
 
 /* ===== Tombol bulat: hamburger · bell · search ===== */
 .kc-hamburger,.kc-icon-btn{
@@ -61,7 +70,7 @@ const HYDEA = {
 .kc-header-actions{gap:10px!important}
 .kc-brand{font-size:32px!important}
 
-/* ===== Tabs — trapezoid koycash ===== */
+/* ===== Tabs — trapezoid koycash, terbatas di tengah ===== */
 .kc-tabs{
   top:64px!important;left:50%!important;right:auto!important;
   transform:translateX(-50%)!important;
@@ -109,7 +118,10 @@ main.kc-donasi-page{padding-top:154px!important}
 
 /* ===== Mobile ===== */
 @media (max-width:768px){
-  .kc-header{height:54px!important;padding:0 14px!important}
+  .kc-header{
+    height:54px!important;padding:0 14px!important;
+    width:100%!important;
+  }
   .kc-brand{font-size:22px!important}
   .kc-hamburger,.kc-icon-btn{width:36px!important;height:36px!important}
   .kc-hamburger svg,.kc-icon-btn svg{width:15px!important;height:15px!important}
