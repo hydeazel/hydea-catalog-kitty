@@ -1,6 +1,6 @@
 /* ============================================================
-   HYDEA — app.js (v12)
-   Shared + inject style: topbar koycash + PERF mobile
+   HYDEA — app.js (v13)
+   Shared + style: topbar koycash + PERF + overflow lock (fix zoom-out HP)
    ============================================================ */
 
 const HYDEA = {
@@ -11,12 +11,39 @@ const HYDEA = {
   ageCancelRedirect: 'https://www.google.com/',
 };
 
+/* ---------- Safety: pastikan meta viewport selalu ada ---------- */
+(function ensureViewport() {
+  let m = document.querySelector('meta[name="viewport"]');
+  if (!m) {
+    m = document.createElement('meta');
+    m.name = 'viewport';
+    document.head.appendChild(m);
+  }
+  m.setAttribute('content', 'width=device-width, initial-scale=1.0');
+})();
+
 /* ---------- Inject style: header/tabs/tombol bulat (koycash) ---------- */
 (function injectTopBarStyle() {
   if (document.getElementById('kc-top-style')) return;
   const style = document.createElement('style');
   style.id = 'kc-top-style';
   style.textContent = `
+/* ============================================================
+   SAFETY: no horizontal overflow (fix zoom-out di HP)
+   ============================================================ */
+html { overflow-x: hidden; }
+body { max-width: 100vw; overflow-x: clip; width: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+img { max-width: 100%; height: auto; }
+.kc-main, .kc-search-layout, .kc-search-results, .kc-section { max-width: 100%; }
+.kc-card, .kc-dense-card, .kc-search-grid .kc-card, a.hermes-card-link { min-width: 0; }
+.kc-dense-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+@media (min-width: 640px)  { .kc-dense-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
+@media (min-width: 900px)  { .kc-dense-grid { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; } }
+@media (min-width: 1200px) { .kc-dense-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; } }
+.kc-dense-media, .kc-card-media, .kc-search-grid .kc-card-media { min-width: 0; max-width: 100%; }
+.kc-dense-media img, .kc-card-media img, .kc-search-grid .kc-card-media img { max-width: 100%; }
+
 /* ============================================================
    DESKTOP
    ============================================================ */
@@ -206,19 +233,33 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
 .kc-hash-tag:hover{border-color:#edff45!important;color:#edff45!important}
 
 /* ============================================================
-   MOBILE
+   MOBILE (≤768px)
    ============================================================ */
 @media (max-width:768px){
-  .kc-header{height:60px!important;padding:0 14px!important;width:100%!important;background:rgba(0,0,15,.78)!important}
-  .kc-brand{font-size:26px!important}
+  /* Header: paksa posisi & grid aman (jangan geser oleh transform desktop) */
+  .kc-header{
+    left:0!important;right:0!important;top:0!important;
+    transform:none!important;width:100%!important;max-width:100vw!important;
+    height:60px!important;padding:0 14px!important;
+    grid-template-columns:auto minmax(0,1fr) auto!important;
+    background:rgba(0,0,15,.78)!important;
+  }
+  .kc-hamburger{justify-self:start!important}
+  .kc-header-actions{justify-self:end!important;gap:8px!important}
+  .kc-brand{
+    justify-self:center!important;
+    min-width:0!important;max-width:100%!important;
+    overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+    font-size:24px!important;padding:0 8px!important;
+  }
   .kc-hamburger,.kc-icon-btn{width:38px!important;height:38px!important}
   .kc-hamburger svg,.kc-icon-btn svg{width:16px!important;height:16px!important}
-  .kc-header-actions{gap:8px!important}
   .kc-header-actions .kc-icon-btn[href="/notifikasi.html"]::after{top:6px!important;right:7px!important;width:6px!important;height:6px!important}
 
+  /* Tabs bawah kotak fixed */
   .kc-tabs{
     top:auto!important;bottom:0!important;left:0!important;right:0!important;
-    transform:none!important;width:100%!important;height:72px!important;
+    transform:none!important;width:100%!important;max-width:100vw!important;height:72px!important;
     clip-path:none!important;border-radius:0!important;
     background:rgba(0,0,12,.97)!important;
     border-top:1px solid rgba(237,255,69,.18)!important;border-bottom:none!important;
@@ -231,6 +272,7 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
     letter-spacing:.08em!important;padding:0 2px!important;
     border-bottom:none!important;border-top:3px solid transparent!important;
     color:rgba(245,245,245,.65)!important;
+    min-width:0!important;
   }
   .kc-tabs a svg{width:20px!important;height:20px!important}
   .kc-tabs a.active{
@@ -239,9 +281,9 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
     text-shadow:0 0 10px rgba(237,255,69,.5)!important;
   }
 
-  .kc-main{padding:84px 14px 100px!important;max-width:100%!important}
-  main.kc-cari-page{padding:84px 14px 110px!important;max-width:100%!important}
-  main.kc-donasi-page{padding:84px 14px 110px!important}
+  .kc-main{padding:80px 14px 100px!important;max-width:100%!important}
+  main.kc-cari-page{padding:80px 14px 110px!important;max-width:100%!important}
+  main.kc-donasi-page{padding:80px 14px 110px!important}
   .kc-footer{padding-bottom:96px!important}
 
   .kc-list-hero{
@@ -282,10 +324,29 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
   .kc-section-actions .kc-pill-btn{padding:6px 12px!important;font-size:9px!important}
   .kc-section-badge{display:inline-block!important;margin-left:6px!important;font-size:8px!important;padding:1px 6px!important}
 
-  .kc-detail-top{height:54px!important;padding:0 12px!important}
-  .kc-detail-brand{font-size:20px!important}
-  .kc-back-btn,.kc-home-btn{height:34px!important;padding:0 12px!important;font-size:9px!important}
-  .kc-detail-main{padding-top:76px!important;padding-bottom:40px!important}
+  /* Dense grid mobile: 3 kolom kecil, anti overflow */
+  .kc-dense-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+  .kc-dense-media .kc-wm{font-size:5px!important;padding:1px 2px!important}
+  .kc-dense-media .kc-badge-tl{font-size:5px!important;top:12px!important;left:3px!important;padding:1px 3px!important}
+  .kc-dense-media .kc-badge-new{font-size:5px!important;bottom:2px!important;left:3px!important;padding:1px 3px!important}
+  .kc-dense-media .kc-plats{top:12px!important;right:3px!important;gap:2px!important}
+  .kc-dense-media .kc-plat{width:11px!important;height:11px!important}
+  .kc-dense-media .kc-plat img{width:7px!important;height:7px!important}
+  .kc-dense-title{font-size:8px!important;left:3px!important;right:3px!important;bottom:3px!important}
+  .kc-dense-below{margin-top:4px!important}
+  .kc-dense-pill{font-size:5.5px!important;padding:1px 5px!important}
+  .kc-dense-meta{font-size:6px!important}
+
+  .kc-detail-top{
+    left:0!important;right:0!important;transform:none!important;
+    height:54px!important;padding:0 12px!important;
+  }
+  .kc-detail-brand{
+    font-size:18px!important;min-width:0!important;
+    overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+  }
+  .kc-back-btn,.kc-home-btn{height:34px!important;padding:0 10px!important;font-size:9px!important}
+  .kc-detail-main{padding-top:72px!important;padding-bottom:40px!important}
 
   .kc-search-eyebrow{font-size:8px!important;margin-bottom:8px!important}
   .kc-search-title{font-size:26px!important}
@@ -341,44 +402,29 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
   .kc-search-grid .kc-card-meta{font-size:7px!important}
   .kc-search-grid .kc-card-media{border-radius:10px!important}
 }
+
+@media (max-width:400px){
+  .kc-brand{font-size:20px!important;padding:0 4px!important}
+  .kc-hamburger,.kc-icon-btn{width:34px!important;height:34px!important}
+  .kc-header-actions{gap:6px!important}
+  .kc-tabs a{font-size:8px!important}
+}
 `;
   document.head.appendChild(style);
 })();
 
-/* ---------- Inject PERF style: mobile optimization ---------- */
+/* ---------- Inject PERF style ---------- */
 (function injectPerfStyle() {
   if (document.getElementById('kc-perf-style')) return;
   const style = document.createElement('style');
   style.id = 'kc-perf-style';
   style.textContent = `
-/* PERF: kill backdrop-filter blur (biggest repaint source) */
 @media (max-width:768px){
-  .kc-header,
-  .kc-tabs,
-  .kc-list-hero,
-  .kc-wm,
-  .kc-price,
-  .kc-price-prem,
-  .kc-price-free,
-  .kc-badge-tl,
-  .kc-badge-new,
-  .kc-plat,
-  .kc-filter-side,
-  .kc-search-row,
-  .kc-quick-pill,
-  .kc-recent-pill,
-  .hermes-modal,
-  .hermes-modal-card,
-  .kc-side-btn,
-  .kc-dl-card,
-  .kc-dl-btn,
-  .kc-guide-nav,
-  .kc-guide-panel,
-  .kc-acc-item,
-  .kc-empty,
-  .kc-search-input{
-    backdrop-filter:none!important;
-    -webkit-backdrop-filter:none!important;
+  .kc-header,.kc-tabs,.kc-list-hero,.kc-wm,.kc-price,.kc-price-prem,.kc-price-free,
+  .kc-badge-tl,.kc-badge-new,.kc-plat,.kc-filter-side,.kc-search-row,.kc-quick-pill,
+  .kc-recent-pill,.hermes-modal,.hermes-modal-card,.kc-side-btn,.kc-dl-card,.kc-dl-btn,
+  .kc-guide-nav,.kc-guide-panel,.kc-acc-item,.kc-empty,.kc-search-input{
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
   }
   .kc-header{background:rgba(0,0,15,.97)!important}
   .kc-tabs{background:rgba(0,0,12,.98)!important}
@@ -388,23 +434,12 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
   .kc-badge-tl{background:#edff45!important}
   .kc-plat{background:rgba(0,0,15,.95)!important}
 }
-
-/* PERF: kill drop-shadow on platform icons (×100 on premium page) */
 @media (max-width:768px){
-  .kc-plat img,
-  .kc-plat-android img,
-  .kc-plat-windows img,
-  .kc-stat-plat img,
-  .kc-info-plat img,
-  .kc-stat-plat.kc-plat-android img,
-  .kc-stat-plat.kc-plat-windows img,
-  .kc-info-plat.kc-plat-android img,
-  .kc-info-plat.kc-plat-windows img{
-    filter:none!important;
-  }
+  .kc-plat img,.kc-plat-android img,.kc-plat-windows img,
+  .kc-stat-plat img,.kc-info-plat img,
+  .kc-stat-plat.kc-plat-android img,.kc-stat-plat.kc-plat-windows img,
+  .kc-info-plat.kc-plat-android img,.kc-info-plat.kc-plat-windows img{filter:none!important}
 }
-
-/* PERF: lighter shadows on cards */
 @media (max-width:768px){
   .kc-card-media{box-shadow:0 2px 6px rgba(0,0,0,.35)!important}
   .kc-dense-media{box-shadow:none!important}
@@ -412,83 +447,35 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
   .kc-price{text-shadow:none!important}
   .kc-card-title{text-shadow:0 1px 3px rgba(0,0,0,.85)!important}
 }
-
-/* PERF: disable continuous animations on mobile */
 @media (max-width:768px){
-  .kc-brand em,
-  .hermes-brand em,
-  .hermes-agegate-brand em,
-  .kc-donate-hero h1 em,
-  .kc-footer-logo em,
-  .kc-drawer-brand em,
-  .kc-detail-brand em{
-    animation:none!important;
-    text-shadow:0 0 10px rgba(237,255,69,.55)!important;
+  .kc-brand em,.hermes-brand em,.hermes-agegate-brand em,
+  .kc-donate-hero h1 em,.kc-footer-logo em,.kc-drawer-brand em,.kc-detail-brand em{
+    animation:none!important;text-shadow:0 0 10px rgba(237,255,69,.55)!important;
   }
-  .kc-mascot,
-  .kc-list-hero-mascot svg,
-  .kc-donate-side svg{animation:none!important}
+  .kc-mascot,.kc-list-hero-mascot svg,.kc-donate-side svg{animation:none!important}
   .hermes-label-dot{animation:none!important}
 }
-
-/* PERF: no hover transitions on touch devices */
 @media (hover: none){
-  .kc-card-media,
-  .kc-card,
-  a.hermes-card-link .hermes-image-protect,
-  .kc-dense-media,
-  .kc-dense-card,
-  .kc-pill-btn,
-  .kc-circle-btn,
-  .kc-hamburger,
-  .kc-icon-btn,
-  .kc-quick-pill,
-  .kc-hash-tag,
-  .kc-price,
-  .kc-badge-tl,
-  .kc-plat{
-    transition:none!important;
-  }
+  .kc-card-media,.kc-card,a.hermes-card-link .hermes-image-protect,.kc-dense-media,.kc-dense-card,
+  .kc-pill-btn,.kc-circle-btn,.kc-hamburger,.kc-icon-btn,.kc-quick-pill,.kc-hash-tag,
+  .kc-price,.kc-badge-tl,.kc-plat{transition:none!important}
 }
-
-/* PERF: background — remove fixed-attachment + hide noise on mobile */
 .hermes-bg{background-attachment:scroll!important}
+@media (max-width:768px){ .hermes-bg::after{display:none!important} }
+.kc-dense-card,.kc-search-grid .kc-card{content-visibility:auto;contain-intrinsic-size:auto 280px}
 @media (max-width:768px){
-  .hermes-bg::after{display:none!important}
-}
-
-/* PERF: skip off-screen rendering on dense grid & search grid */
-.kc-dense-card,
-.kc-search-grid .kc-card{
-  content-visibility:auto;
-  contain-intrinsic-size:auto 280px;
-}
-@media (max-width:768px){
-  .kc-dense-card,
-  .kc-search-grid .kc-card{
-    contain-intrinsic-size:auto 165px;
-  }
-  .kc-card,
-  .kc-dense-card{
-    contain:layout paint style;
-  }
+  .kc-dense-card,.kc-search-grid .kc-card{contain-intrinsic-size:auto 165px}
+  .kc-card,.kc-dense-card{contain:layout paint style}
   .kc-rail{overscroll-behavior-x:contain}
 }
-
-/* PERF: respect reduced motion */
 @media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
-    transition-duration:.01ms!important;
-    scroll-behavior:auto!important;
-  }
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 `;
   document.head.appendChild(style);
 })();
 
-/* ---------- Async decoding untuk semua gambar (auto-handle DOM additions) ---------- */
+/* ---------- Async decoding untuk semua gambar ---------- */
 (function asyncDecodeImages() {
   function mark(img) {
     if (img && img.tagName === 'IMG' && !img.decoding) img.decoding = 'async';
@@ -499,9 +486,7 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
     else if (node.querySelectorAll) node.querySelectorAll('img').forEach(mark);
   }
   const mo = new MutationObserver(muts => {
-    for (const m of muts) {
-      for (const n of m.addedNodes) scan(n);
-    }
+    for (const m of muts) for (const n of m.addedNodes) scan(n);
   });
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('img').forEach(mark);
