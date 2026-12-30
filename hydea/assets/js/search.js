@@ -1,19 +1,8 @@
 /* ============================================================
-   HYDEA — search.js (v6 — koycash-style search page)
-   Fitur:
-   - live search (title, meta, slug, tags, platform, TL)
-   - filter platform (windows/android)
-   - filter akses (free/premium)
-   - filter genre (dari tags)
-   - sort: relevant / newest / az
-   - quick pills (Jelajahi: RPG, Visual Novel, ...)
-   - hashtags bawah
-   - sidebar filter collapsible di mobile
+   HYDEA — search.js (v7 — koycash search page)
    ============================================================ */
 
 let __allGames = [];
-let __activeTag = '';
-let __queryTag = '';
 
 function initSearchPage() {
   const grid = document.getElementById('searchGrid');
@@ -30,22 +19,16 @@ function initSearchPage() {
 
   const filterSide = document.getElementById('filterSide');
   const filterToggle = document.getElementById('filterToggle');
-  const filterBody = document.getElementById('filterBody');
 
   const qParam = getQueryParam('tag');
-  if (qParam) {
-    input.value = qParam;
-    __activeTag = qParam.toLowerCase();
-  }
+  if (qParam) input.value = qParam;
 
-  /* Filter state */
   const state = {
-    platforms: [],   // ['android','windows']
-    access: [],      // ['free','premium']
-    genres: []       // lowercase tags
+    platforms: [],
+    access: [],
+    genres: []
   };
 
-  /* Ambil semua tag unik + hitung */
   function getAllTags() {
     const counts = {};
     __allGames.forEach(g => (g.tags || []).forEach(t => {
@@ -61,14 +44,12 @@ function initSearchPage() {
   function buildQuickPills() {
     const tags = getAllTags().slice(0, 6);
     quickPills.innerHTML = tags.map(t =>
-      `<button class="kc-quick-pill" data-quick="${escapeHtml(t.tag)}">${escapeHtml(t.tag)}</button>`
+      `<button class="kc-quick-pill" type="button" data-quick="${escapeHtml(t.tag)}">${escapeHtml(t.tag)}</button>`
     ).join('');
 
     quickPills.querySelectorAll('[data-quick]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const tag = btn.dataset.quick;
-        input.value = tag;
-        __activeTag = tag.toLowerCase();
+        input.value = btn.dataset.quick;
         render();
       });
     });
@@ -82,6 +63,13 @@ function initSearchPage() {
         <span class="kc-check-box"></span> ${escapeHtml(t.tag)}
       </label>`
     ).join('');
+
+    genreFilters.querySelectorAll('input[data-filter]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        toggleArr(state.genres, cb.value.toLowerCase(), cb.checked);
+        render();
+      });
+    });
   }
 
   function buildHashTags() {
@@ -89,30 +77,16 @@ function initSearchPage() {
     const tags = getAllTags().slice(0, 5).map(t => '#' + t.tag);
     const all = [...base, ...tags];
     hashTags.innerHTML = all.map(h =>
-      `<button class="kc-hash-tag" data-hash="${escapeHtml(h.replace('#',''))}">${escapeHtml(h)}</button>`
+      `<button class="kc-hash-tag" type="button" data-hash="${escapeHtml(h.replace('#',''))}">${escapeHtml(h)}</button>`
     ).join('');
 
     hashTags.querySelectorAll('[data-hash]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const val = btn.dataset.hash;
-        input.value = val;
-        __activeTag = val.toLowerCase();
+        input.value = btn.dataset.hash;
         render();
       });
     });
   }
-
-  /* Filter checkbox handler */
-  document.querySelectorAll('input[data-filter]').forEach(cb => {
-    cb.addEventListener('change', () => {
-      const type = cb.dataset.filter;
-      const val = cb.value.toLowerCase();
-      if (type === 'platform') toggleArr(state.platforms, val, cb.checked);
-      if (type === 'access') toggleArr(state.access, val, cb.checked);
-      if (type === 'genre') toggleArr(state.genres, val, cb.checked);
-      render();
-    });
-  });
 
   function toggleArr(arr, val, on) {
     const idx = arr.indexOf(val);
@@ -120,12 +94,21 @@ function initSearchPage() {
     if (!on && idx !== -1) arr.splice(idx, 1);
   }
 
-  /* Filter logic */
+  /* Checkbox platform & access */
+  document.querySelectorAll('input[data-filter="platform"], input[data-filter="access"]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      const type = cb.dataset.filter;
+      const val = cb.value.toLowerCase();
+      if (type === 'platform') toggleArr(state.platforms, val, cb.checked);
+      if (type === 'access') toggleArr(state.access, val, cb.checked);
+      render();
+    });
+  });
+
   function applyFilters(games) {
     const q = input.value.trim().toLowerCase();
 
     return games.filter(g => {
-      /* Query match */
       if (q) {
         const platforms = Array.isArray(g.platforms) && g.platforms.length ? g.platforms : ['android'];
         const hay = [
@@ -137,21 +120,20 @@ function initSearchPage() {
         if (!hay.includes(q)) return false;
       }
 
-      /* Platform filter */
       if (state.platforms.length) {
         const plats = (Array.isArray(g.platforms) && g.platforms.length ? g.platforms : ['android'])
           .map(p => String(p).toLowerCase());
-        const hasMatch = state.platforms.some(p => plats.some(x => x === p || (p === 'windows' && x === 'pc')));
+        const hasMatch = state.platforms.some(p =>
+          plats.some(x => x === p || (p === 'windows' && x === 'pc'))
+        );
         if (!hasMatch) return false;
       }
 
-      /* Access filter */
       if (state.access.length) {
         const acc = (g.access || 'premium').toLowerCase();
         if (!state.access.includes(acc)) return false;
       }
 
-      /* Genre filter */
       if (state.genres.length) {
         const gTags = (g.tags || []).map(t => String(t).toLowerCase());
         const hasMatch = state.genres.some(gt => gTags.some(t => t.includes(gt)));
@@ -170,7 +152,6 @@ function initSearchPage() {
     } else if (sort === 'az') {
       copy.sort((a, b) => String(a.title || '').localeCompare(String(b.title || '')));
     } else {
-      /* relevant: TL dulu, lalu featured, lalu terbaru */
       copy.sort((a, b) => {
         const ta = a.tl ? 1 : 0;
         const tb = b.tl ? 1 : 0;
@@ -194,11 +175,12 @@ function initSearchPage() {
       resultsTitle.textContent = q ? `Hasil untuk "${q}"` : 'Game Populer';
     }
 
-    renderRail(grid, sorted);   /* pakai rail card portrait 3:4 */
-
     if (!sorted.length) {
       grid.innerHTML = '<div class="kc-empty">Tidak ada game yang cocok. Coba hapus filter atau ubah kata kunci.</div>';
+      return;
     }
+
+    renderRail(grid, sorted);
   }
 
   input.addEventListener('input', render);
@@ -206,14 +188,12 @@ function initSearchPage() {
   submitBtn.addEventListener('click', render);
   input.addEventListener('keydown', e => { if (e.key === 'Enter') render(); });
 
-  /* Toggle filter sidebar (mobile) */
-  if (filterToggle && filterBody) {
+  if (filterToggle && filterSide) {
     filterToggle.addEventListener('click', () => {
       filterSide.classList.toggle('open');
     });
   }
 
-  /* Load games */
   loadGames().then(games => {
     __allGames = games;
     buildQuickPills();
