@@ -1,14 +1,8 @@
 /* ============================================================
-   HYDEA — catalog.js (v14 — clean no emoji)
-   Home    : hero List Game + Game Diperbarui + Baru Kamu Buka + banner
-   Premium : rail section + LIST GAME PREMIUM
-   Icons   : SVG (crown/check) — no emoji
+   HYDEA — catalog.js (v15 — koycash 1:1 home & premium)
    ============================================================ */
 
-/* ---------- Helpers ---------- */
-function sortByDateDesc(a, b) {
-  return (b.dateAdded || '').localeCompare(a.dateAdded || '');
-}
+function sortByDateDesc(a, b) { return (b.dateAdded || '').localeCompare(a.dateAdded || ''); }
 function isPremiumGame(g) { return (g.access || 'premium') === 'premium'; }
 function isFreeGame(g) { return g.access === 'free'; }
 
@@ -30,7 +24,7 @@ function escapeUrl(u) {
     .replace(/\)/g, '%29').replace(/\(/g, '%28');
 }
 
-/* ---------- Platform icons (custom PNG) ---------- */
+/* ---------- Platform icons ---------- */
 const ICON_ANDROID = 'https://cdn.photo2url.com/uploads/2026/12/aa1f4d1a-9833-4cf6-87f5-86cc9e5060e0.png';
 const ICON_WINDOWS = 'https://cdn.photo2url.com/uploads/2026/12/3f977f09-153e-4e54-bf8b-b738e6cdcd6e.png';
 
@@ -39,23 +33,20 @@ function platformIcons(game) {
     ? game.platforms : ['android'];
   return platforms.map(p => {
     const k = String(p).toLowerCase();
-    if (k === 'android') {
-      return `<span class="kc-plat kc-plat-android" title="Android"><img src="${ICON_ANDROID}" alt="Android"></span>`;
-    }
-    if (k === 'pc' || k === 'windows') {
-      return `<span class="kc-plat kc-plat-windows" title="PC"><img src="${ICON_WINDOWS}" alt="PC"></span>`;
-    }
-    if (k === 'joiplay') {
-      return `<span class="kc-plat kc-plat-joiplay" title="JoiPlay">JP</span>`;
-    }
+    if (k === 'android') return `<span class="kc-plat kc-plat-android"><img src="${ICON_ANDROID}" alt="Android"></span>`;
+    if (k === 'pc' || k === 'windows') return `<span class="kc-plat kc-plat-windows"><img src="${ICON_WINDOWS}" alt="PC"></span>`;
     return '';
   }).join('');
 }
 
-/* ---------- SVG icons (no emoji) ---------- */
-const SVG_CROWN_SM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18L19 7l-4.5 4L12 5l-2.5 6L5 7z"/></svg>';
+/* ---------- SVG icons ---------- */
+const SVG_CROWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18L19 7l-4.5 4L12 5l-2.5 6L5 7z"/></svg>';
+const SVG_LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+const SVG_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+const SVG_DIAMOND = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 5h5l-3 5 3 5h-5l-3 5-3-5H4l3-5-3-5h5z"/></svg>';
+const SVG_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>';
+const SVG_CROWN_FILL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18L19 7l-4.5 4L12 5l-2.5 6L5 7z"/></svg>';
 
-/* ---------- Badge BARU (dateAdded <= 7 hari) ---------- */
 function isNewGame(g) {
   if (!g.dateAdded) return false;
   const d = new Date(g.dateAdded + 'T00:00:00');
@@ -63,39 +54,10 @@ function isNewGame(g) {
   return (Date.now() - d.getTime()) < 7 * 86400000;
 }
 
-/* ---------- Rail card ---------- */
+/* ============================================================
+   RAIL CARD (home style, koycash 1:1)
+   ============================================================ */
 function buildRailCard(game) {
-  const id = gameId(game);
-  const href = `/game.html?slug=${encodeURIComponent(id)}`;
-  const title = escapeHtml(game.title);
-  const cover = escapeHtml(game.cover || '');
-  const isPrem = isPremiumGame(game);
-  const tlBadge = game.tl ? '<span class="kc-badge-tl">INDONESIA</span>' : '';
-  const newBadge = isNewGame(game) ? '<span class="kc-badge-new">NEW</span>' : '';
-  const pricePill = isPrem
-    ? `<span class="kc-price kc-price-prem">${SVG_CROWN_SM} PREMIUM</span>`
-    : '<span class="kc-price kc-price-free">GRATIS</span>';
-
-  return `
-    <a class="kc-card" href="${href}">
-      <div class="kc-card-media">
-        <div class="kc-wm">HYDEA LAST OF KITTY</div>
-        <img src="${cover}" alt="${title}" loading="lazy" draggable="false" oncontextmenu="return false;">
-        ${tlBadge}${newBadge}
-        <div class="kc-plats">${platformIcons(game)}</div>
-        <div class="kc-card-grad"></div>
-        <div class="kc-card-bottom">
-          <div class="kc-card-title">${title}</div>
-          ${pricePill}
-        </div>
-      </div>
-      <div class="kc-card-meta">${escapeHtml(formatCardDate(game))}</div>
-    </a>
-  `;
-}
-
-/* ---------- Dense card ---------- */
-function buildDenseCard(game) {
   const id = gameId(game);
   const href = `/game.html?slug=${encodeURIComponent(id)}`;
   const title = escapeHtml(game.title);
@@ -104,22 +66,53 @@ function buildDenseCard(game) {
   const isPrem = isPremiumGame(game);
   const tlBadge = game.tl ? '<span class="kc-badge-tl">INDONESIA</span>' : '';
   const newBadge = isNewGame(game) ? '<span class="kc-badge-new">NEW</span>' : '';
+  const pricePill = isPrem
+    ? `<span class="kc-price kc-price-prem">${SVG_CROWN_FILL} PREMIUM</span>`
+    : '<span class="kc-price kc-price-free">GRATIS</span>';
+
+  return `
+    <a class="kc-card" href="${href}">
+      <div class="kc-card-media">
+        <img src="${cover}" alt="${title}" loading="lazy" draggable="false" oncontextmenu="return false;">
+        ${tlBadge}
+        <div class="kc-plats">${platformIcons(game)}</div>
+        ${newBadge}
+        <div class="kc-card-grad"></div>
+        <div class="kc-card-bottom">
+          <div class="kc-card-title">${title}</div>
+          <div class="kc-card-sub">${meta}</div>
+          ${pricePill}
+        </div>
+      </div>
+      <div class="kc-card-meta">${SVG_CAL} ${escapeHtml(formatCardDate(game))}</div>
+    </a>
+  `;
+}
+
+/* ============================================================
+   DENSE CARD (premium page — koycash premium style, gold border)
+   ============================================================ */
+function buildDenseCard(game) {
+  const id = gameId(game);
+  const href = `/game.html?slug=${encodeURIComponent(id)}`;
+  const title = escapeHtml(game.title);
+  const meta = escapeHtml(game.meta || '');
+  const cover = escapeHtml(game.cover || '');
+  const isPrem = isPremiumGame(game);
+  const pill = isPrem
+    ? `<span class="kc-dense-pill kc-dense-pill-prem">${SVG_LOCK} PREMIUM</span>`
+    : '<span class="kc-dense-pill kc-dense-pill-free">FREE</span>';
 
   return `
     <a class="kc-dense-card" href="${href}">
       <div class="kc-dense-media">
-        <div class="kc-wm">HYDEA LAST OF KITTY</div>
         <img src="${cover}" alt="${title}" loading="lazy" draggable="false" oncontextmenu="return false;">
-        ${tlBadge}${newBadge}
-        <div class="kc-plats">${platformIcons(game)}</div>
+        <div class="kc-dense-pill-wrap">${pill}</div>
         <div class="kc-card-grad"></div>
-        <div class="kc-dense-title">${title}</div>
-      </div>
-      <div class="kc-dense-below">
-        ${isPrem
-          ? `<span class="kc-dense-pill kc-dense-pill-prem">${SVG_CROWN_SM} PREMIUM</span>`
-          : '<span class="kc-dense-pill kc-dense-pill-free">GRATIS</span>'}
-        <span class="kc-dense-meta">${meta}</span>
+        <div class="kc-dense-bottom">
+          <div class="kc-dense-title">${title}</div>
+          <div class="kc-dense-meta">${meta}</div>
+        </div>
       </div>
     </a>
   `;
@@ -140,7 +133,6 @@ function renderDense(container, games, emptyMsg = 'Belum ada game.') {
   container.innerHTML = games.map(buildDenseCard).join('');
 }
 
-/* ---------- Rail scroll buttons ---------- */
 function bindRailButtons() {
   document.querySelectorAll('[data-rail-scroll]').forEach(btn => {
     if (btn.dataset.bound) return;
@@ -156,7 +148,6 @@ function bindRailButtons() {
   });
 }
 
-/* ---------- Recent section ---------- */
 function initRecent(allGames) {
   const rail = document.getElementById('recentRail');
   const empty = document.getElementById('recentEmpty');
@@ -201,7 +192,7 @@ function buildListGameHero(games) {
   }).length;
 
   const subLine = recentCount > 0
-    ? `Hari ini ada ${recentCount} game baru`
+    ? `1 hari yang lalu upload ${recentCount} game`
     : 'Jelajahi game terbaru';
 
   return `
@@ -212,7 +203,7 @@ function buildListGameHero(games) {
           <a href="/premium.html" class="kc-pill-btn kc-list-hero-see-all">Lihat Semua ›</a>
         </div>
         <p class="kc-list-hero-sub">Jelajahi game terbaru dari hydea last of kitty</p>
-        <p class="kc-list-hero-pill">${subLine}</p>
+        <p class="kc-list-hero-diamond">${SVG_DIAMOND} ${subLine}</p>
         <div class="kc-list-hero-actions">
           <button class="kc-circle-btn" data-rail-scroll="heroListRail" data-dir="-1" aria-label="Geser kiri">‹</button>
           <button class="kc-circle-btn" data-rail-scroll="heroListRail" data-dir="1" aria-label="Geser kanan">›</button>
@@ -239,7 +230,7 @@ function buildHomeSections(games) {
         <div class="kc-section-actions">
           <button class="kc-circle-btn" data-rail-scroll="updatedRail" data-dir="-1" aria-label="Geser kiri">‹</button>
           <button class="kc-circle-btn" data-rail-scroll="updatedRail" data-dir="1" aria-label="Geser kanan">›</button>
-          <a href="/premium.html" class="kc-pill-btn">Lihat Semua →</a>
+          <a href="/premium.html" class="kc-pill-btn">Lihat Semua ›</a>
         </div>
       </div>
       <div class="kc-rail" id="updatedRail">${sorted.slice(0, 12).map(buildRailCard).join('')}</div>
@@ -250,9 +241,7 @@ function buildHomeSections(games) {
     <section class="kc-section" id="recentSection">
       <div class="kc-section-head">
         <div>
-          <h2 class="kc-section-title">Baru Kamu Buka
-            <span class="kc-section-badge">Di perangkat ini</span>
-          </h2>
+          <h2 class="kc-section-title">Baru Kamu Buka</h2>
           <p class="kc-section-sub">Lanjutkan dari game yang terakhir kamu lihat.</p>
         </div>
         <div class="kc-section-actions">
@@ -262,28 +251,14 @@ function buildHomeSections(games) {
         </div>
       </div>
       <div class="kc-empty" id="recentEmpty">
-        <div class="kc-empty-icon">🕒</div>
         <div class="kc-empty-text">
           <strong>Belum ada game yang kamu buka.</strong>
           <span>Buka salah satu kartu game. Riwayat akan tersimpan di perangkat ini.</span>
         </div>
-        <a href="/premium.html" class="kc-empty-btn">Jelajahi Game →</a>
+        <a href="/premium.html" class="kc-empty-btn">Jelajahi Game ›</a>
       </div>
       <div class="kc-rail" id="recentRail" style="display:none;"></div>
     </section>
-  `;
-
-  html += `
-    <a class="kc-premium-banner" href="/premium.html">
-      <div class="kc-premium-left">
-        <span class="kc-premium-icon">${SVG_CROWN_SM}</span>
-        <div>
-          <strong>PREMIUM EXCLUSIVE</strong>
-          <span>Lihat koleksi premium pilihan HYDEA</span>
-        </div>
-      </div>
-      <span class="kc-premium-link">Lihat Koleksi ›</span>
-    </a>
   `;
 
   return html;
@@ -305,15 +280,55 @@ async function initHome() {
 }
 
 /* ============================================================
-   PREMIUM
+   PREMIUM PAGE (koycash 1:1: banner + filter tabs + sections)
    ============================================================ */
-function buildRailSection(title, icon, games, id) {
+function buildPremiumBanner(game) {
+  if (!game) return '';
+  const id = gameId(game);
+  const href = `/game.html?slug=${encodeURIComponent(id)}`;
+  const title = escapeHtml(game.title);
+  const meta = escapeHtml(game.meta || '');
+  const cover = escapeHtml(game.cover || '');
+
+  return `
+    <section class="kc-prem-banner" style="background-image:url(&quot;${escapeUrl(game.cover || '')}&quot;)">
+      <div class="kc-prem-banner-shade"></div>
+      <div class="kc-prem-banner-content">
+        <h2 class="kc-prem-banner-title">${title}</h2>
+        <p class="kc-prem-banner-meta">${meta}</p>
+        <div class="kc-prem-banner-actions">
+          <a class="kc-prem-banner-btn kc-prem-banner-btn-primary" href="${href}">
+            ${SVG_PLAY}<span>LIHAT GAME</span>
+          </a>
+          <a class="kc-prem-banner-btn kc-prem-banner-btn-ghost" href="#secPrem">
+            ${SVG_CROWN_FILL}<span>JELAJAHI PREMIUM</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function buildPremiumFilterTabs() {
+  return `
+    <div class="kc-prem-tabs">
+      <button class="kc-prem-tab is-active" data-prem-tab="secPrem">Terbaru</button>
+      <button class="kc-prem-tab" data-prem-tab="secWajib">Wajib Dicoba</button>
+      <button class="kc-prem-tab" data-prem-tab="secVisual">Visual Memukau</button>
+      <button class="kc-prem-tab" data-prem-tab="secStory">Alur Cerita Terbaik</button>
+      <button class="kc-prem-tab" data-prem-tab="secGame">Gameplay Terbaik</button>
+    </div>
+  `;
+}
+
+function buildRailSection(title, games, id) {
   if (!games || !games.length) return '';
   return `
     <section class="kc-section" id="${id}">
       <div class="kc-section-head">
-        <div>
-          <h2 class="kc-section-title"><span class="kc-sec-icon">${icon}</span>${escapeHtml(title)}</h2>
+        <div class="kc-section-title-wrap">
+          <span class="kc-section-icon">${SVG_CROWN_FILL}</span>
+          <h2 class="kc-section-title">${escapeHtml(title)}</h2>
         </div>
         <div class="kc-section-actions">
           <button class="kc-circle-btn" data-rail-scroll="${id}Rail" data-dir="-1" aria-label="Geser kiri">‹</button>
@@ -333,27 +348,33 @@ async function initPremiumPage() {
     const games = await loadGames();
     const sorted = [...games].sort(sortByDateDesc);
     const premium = sorted.filter(isPremiumGame);
+    const featured = games.filter(g => g.featured).sort(sortByDateDesc);
+
+    /* Featured banner: featured terbaru → premium terbaru → terbaru */
+    let bannerGame = featured[0] || premium[0] || sorted[0];
 
     let html = '';
-    html += buildRailSection('PREMIUM TERBARU', '', premium.slice(0, 12), 'secPrem');
-    html += buildRailSection('WAJIB DICOBA', '',
-      games.filter(g => g.featured).sort(sortByDateDesc).slice(0, 12), 'secWajib');
-    html += buildRailSection('VISUAL MEMUKAU', '',
+    html += buildPremiumBanner(bannerGame);
+    html += buildPremiumFilterTabs();
+
+    html += buildRailSection('PREMIUM TERBARU', premium.slice(0, 12), 'secPrem');
+    html += buildRailSection('WAJIB DICOBA', featured.slice(0, 12), 'secWajib');
+    html += buildRailSection('VISUAL MEMUKAU',
       sorted.filter(g => tagHasAny(g, ['live2d','visual','anime','3d','simulation'])).slice(0, 12), 'secVisual');
-    html += buildRailSection('ALUR CERITA TERBAIK', '',
+    html += buildRailSection('ALUR CERITA TERBAIK',
       sorted.filter(g => tagHasAny(g, ['story','romance','adventure','fantasy','visual novel','novel'])).slice(0, 12), 'secStory');
-    html += buildRailSection('GAMEPLAY TERBAIK', '',
+    html += buildRailSection('GAMEPLAY TERBAIK',
       sorted.filter(g => tagHasAny(g, ['action','rpg','management','simulation','puzzle','strategy','gameplay'])).slice(0, 12), 'secGame');
 
     html += `
       <section class="kc-section" id="secListPremium">
         <div class="kc-section-head">
-          <div>
+          <div class="kc-section-title-wrap">
+            <span class="kc-section-icon">${SVG_CROWN_FILL}</span>
             <h2 class="kc-section-title">LIST GAME PREMIUM</h2>
-            <p class="kc-section-sub">Semua koleksi premium HYDEA · <span id="catalogCount">${premium.length}</span> game.</p>
           </div>
           <div class="kc-section-actions">
-            <a href="/top-game.html" class="kc-pill-btn">Top Game →</a>
+            <a href="/top-game.html" class="kc-pill-btn">Top Game ›</a>
           </div>
         </div>
         <div class="kc-dense-grid">${premium.map(buildDenseCard).join('')}</div>
@@ -362,6 +383,16 @@ async function initPremiumPage() {
 
     root.innerHTML = html;
     bindRailButtons();
+
+    /* Filter tab scroll-to */
+    root.querySelectorAll('[data-prem-tab]').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = document.getElementById(tab.dataset.premTab);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        root.querySelectorAll('.kc-prem-tab').forEach(t => t.classList.toggle('is-active', t === tab));
+      });
+    });
+
   } catch (err) {
     console.error(err);
     root.innerHTML = '<div class="kc-empty">Failed to load data.</div>';
