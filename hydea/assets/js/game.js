@@ -1,5 +1,6 @@
 /* ============================================================
-   HYDEA — game.js (v9 — no icon collision)
+   HYDEA — game.js (v10)
+   + sticky download bar mobile
    ============================================================ */
 
 function escUrl(u) {
@@ -7,7 +8,6 @@ function escUrl(u) {
     .replace(/\)/g, '%29').replace(/\(/g, '%28');
 }
 
-/* --- Icon vars unik biar tidak tabrakan dengan catalog.js --- */
 var G_ICON_ANDROID = 'https://cdn.photo2url.com/uploads/2026/12/aa1f4d1a-9833-4cf6-87f5-86cc9e5060e0.png';
 var G_ICON_WINDOWS = 'https://cdn.photo2url.com/uploads/2026/12/3f977f09-153e-4e54-bf8b-b738e6cdcd6e.png';
 
@@ -230,6 +230,27 @@ function buildDetailPage(game) {
   return html;
 }
 
+/* ---------- Sticky download bar (mobile) ---------- */
+function buildStickyDLBar(game) {
+  if (!game.link) return null;
+  var version = escapeHtml(game.version || '—');
+  var label = escapeHtml(game.linkLabel || 'Download Game');
+  var bar = document.createElement('div');
+  bar.className = 'kc-sticky-dl';
+  bar.id = 'kcStickyDL';
+  bar.innerHTML =
+    '<div class="kc-sticky-info">' +
+      '<div class="kc-sticky-label">VERSI GAME</div>' +
+      '<div class="kc-sticky-ver">' + version + '</div>' +
+    '</div>' +
+    '<a class="kc-sticky-btn" href="' + escapeHtml(game.link) + '" target="_blank" rel="noopener">' +
+      '<span class="kc-sticky-ic">⬇</span>' +
+      '<span>' + label + '</span>' +
+      '<span class="kc-sticky-arrow">›</span>' +
+    '</a>';
+  return bar;
+}
+
 /* ---------- Suggestions ---------- */
 function buildSuggestions(allGames, current) {
   var curTags = (current.tags || []).map(function(t) { return String(t).toLowerCase(); });
@@ -314,6 +335,12 @@ async function initDetailPage() {
     if (twImg && game.cover) twImg.setAttribute('content', game.cover);
 
     root.innerHTML = buildDetailPage(game);
+
+    /* ==== Sticky Download Bar (append ke body) ==== */
+    var oldBar = document.getElementById('kcStickyDL');
+    if (oldBar) oldBar.remove();
+    var stickyBar = buildStickyDLBar(game);
+    if (stickyBar) document.body.appendChild(stickyBar);
 
     var copyBtns = root.querySelectorAll('[data-copy]');
     for (var c = 0; c < copyBtns.length; c++) {
