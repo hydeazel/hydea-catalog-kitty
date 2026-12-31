@@ -1,6 +1,5 @@
 /* ============================================================
-   HYDEA — game.js (v10)
-   + sticky download bar mobile
+   HYDEA — game.js (v11 — koycash 1:1 detail page)
    ============================================================ */
 
 function escUrl(u) {
@@ -11,37 +10,22 @@ function escUrl(u) {
 var G_ICON_ANDROID = 'https://cdn.photo2url.com/uploads/2026/12/aa1f4d1a-9833-4cf6-87f5-86cc9e5060e0.png';
 var G_ICON_WINDOWS = 'https://cdn.photo2url.com/uploads/2026/12/3f977f09-153e-4e54-bf8b-b738e6cdcd6e.png';
 
-function platformIconsDetail(game) {
-  var platforms = Array.isArray(game.platforms) && game.platforms.length
-    ? game.platforms : ['android'];
-  return platforms.map(function(p) {
-    var k = String(p).toLowerCase();
-    if (k === 'android') {
-      return '<span class="kc-stat-plat kc-plat-android" title="Android"><img src="' + G_ICON_ANDROID + '" alt="Android" style="width:12px;height:12px;"></span>';
-    }
-    if (k === 'pc' || k === 'windows') {
-      return '<span class="kc-stat-plat kc-plat-windows" title="PC"><img src="' + G_ICON_WINDOWS + '" alt="PC" style="width:12px;height:12px;"></span>';
-    }
-    if (k === 'joiplay') {
-      return '<span class="kc-stat-plat" title="Joiplay">🎮</span>';
-    }
-    return '';
-  }).join('');
-}
+var G_GLOBE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
 
-function platformIconsInfo(game) {
+/* ---------- Platform icons (rounded square, koycash style) ---------- */
+function platformIconsBox(game) {
   var platforms = Array.isArray(game.platforms) && game.platforms.length
     ? game.platforms : ['android'];
   return platforms.map(function(p) {
     var k = String(p).toLowerCase();
     if (k === 'android') {
-      return '<span class="kc-info-plat kc-plat-android" title="Android"><img src="' + G_ICON_ANDROID + '" alt="Android" style="width:11px;height:11px;"></span>';
+      return '<span class="os-icon os-android" title="Android"><img src="' + G_ICON_ANDROID + '" alt="Android"></span>';
     }
     if (k === 'pc' || k === 'windows') {
-      return '<span class="kc-info-plat kc-plat-windows" title="PC"><img src="' + G_ICON_WINDOWS + '" alt="PC" style="width:11px;height:11px;"></span>';
+      return '<span class="os-icon os-windows" title="Windows"><img src="' + G_ICON_WINDOWS + '" alt="Windows"></span>';
     }
     if (k === 'joiplay') {
-      return '<span class="kc-info-plat" title="Joiplay">🎮</span>';
+      return '<span class="os-icon os-joiplay" title="Joiplay">🎮</span>';
     }
     return '';
   }).join('');
@@ -62,12 +46,11 @@ function getScreenshots(game) {
   return game.cover ? [game.cover] : [];
 }
 
-/* ---------- Detail builder ---------- */
+/* ---------- Build detail page (koycash 1:1) ---------- */
 function buildDetailPage(game) {
   var title = escapeHtml(game.title);
   var meta = escapeHtml(game.meta || '');
   var cover = escapeHtml(game.cover || '');
-  var coverBg = escUrl(game.cover || '');
   var about = escapeHtml(game.about || '');
   var pw = game.pw || '';
   var isPrem = (game.access || 'premium') === 'premium';
@@ -75,23 +58,25 @@ function buildDetailPage(game) {
   var tags = game.tags || [];
   var chips = tags.slice(0, 4)
     .map(function(t) {
-      return '<a class="kc-genre-chip" href="/cari.html?tag=' + encodeURIComponent(t) + '">' + escapeHtml(t) + '</a>';
+      return '<a class="genre-chip" href="/cari.html?tag=' + encodeURIComponent(t) + '">' + escapeHtml(t) + '</a>';
     }).join('');
   var moreCount = tags.length > 4
-    ? '<span class="kc-genre-chip">+' + (tags.length - 4) + ' genre</span>' : '';
+    ? '<span class="genre-chip is-more">+' + (tags.length - 4) + ' genre</span>' : '';
 
-  var badges = [];
-  badges.push(isPrem
-    ? '<span class="kc-inline-badge kc-inline-prem">👑 PREMIUM</span>'
-    : '<span class="kc-inline-badge kc-inline-free">✓ GRATIS</span>');
-  if (game.tl) badges.push('<span class="kc-inline-badge kc-inline-tl">🇮🇩 TL Indonesia</span>');
+  var badgeText = isPrem ? '👑 PREMIUM' : '✓ FREE / GRATIS';
+  var badgeCls = isPrem ? 'is-premium' : 'is-free';
+  var accessBadge = '<span class="access-badge ' + badgeCls + '">' + badgeText + '</span>';
 
   var shots = getScreenshots(game);
   var shotsHtml = shots.map(function(s, i) {
-    return '<div class="kc-shot">' +
+    return '<div class="gallery-slide">' +
       '<img src="' + escapeHtml(s) + '" alt="' + title + ' screenshot ' + (i + 1) + '" loading="lazy" draggable="false" oncontextmenu="return false;">' +
-      '<span class="kc-shot-tag">' + (i === 0 ? 'Cover' : 'Screenshot ' + i) + '</span>' +
+      '<span class="gallery-slide-tag">' + (i === 0 ? 'Cover' : 'Screenshot ' + i) + '</span>' +
     '</div>';
+  }).join('');
+
+  var slidesHtml = shots.map(function(s, i) {
+    return '<div class="detail-slide ' + (i === 0 ? 'is-active' : '') + '" style="background-image:url(&quot;' + escUrl(s) + '&quot;)"></div>';
   }).join('');
 
   var primaryLabel = escapeHtml(game.linkLabel || 'Download Game');
@@ -104,75 +89,136 @@ function buildDetailPage(game) {
   var studio = escapeHtml(game.studio || '—');
   var posting = formatPosting(game);
   var status = isPrem ? 'Premium' : 'Gratis / Free';
-  var bahasa = game.tl ? 'Indonesia' : 'Original';
+
+  var langPill = game.tl
+    ? '<span class="lang-pill">' + G_GLOBE + ' Indonesia</span>'
+    : '<strong class="meta-item-value">Original</strong>';
 
   var html = '';
 
-  /* HERO */
-  html += '<section class="kc-detail-hero">';
-  html += '<div class="kc-detail-hero-bg" style="background-image:url(&quot;' + coverBg + '&quot;)"></div>';
-  html += '<div class="kc-detail-hero-overlay"></div>';
-  html += '<div class="kc-detail-hero-inner">';
-  html += '<div class="kc-detail-poster" oncontextmenu="return false;">';
+  /* ==== BREADCRUMB ==== */
+  html += '<nav class="breadcrumb" aria-label="Breadcrumb">';
+  html += '<a href="/index.html">Home</a><span>›</span><span>' + title + '</span>';
+  html += '</nav>';
+
+  /* ==== HERO ==== */
+  html += '<section class="detail-hero" data-detail-hero>';
+  html += '<div class="detail-hero-slider">' + slidesHtml + '</div>';
+  html += '<div class="detail-hero-overlay"></div>';
+  html += '<div class="detail-hero-info">';
+  html += '<div class="detail-identity">';
+  html += '<div class="detail-poster" oncontextmenu="return false;">';
   html += '<div class="kc-wm">HYDEA LAST OF KITTY</div>';
   html += '<img src="' + cover + '" alt="' + title + '" draggable="false" oncontextmenu="return false;">';
+  html += '<span class="detail-poster-index" id="heroCounter">1 / ' + shots.length + '</span>';
   html += '</div>';
-  html += '<div class="kc-detail-info">';
-  html += '<div class="kc-detail-badges">' + badges.join('') + '</div>';
-  html += '<h1 class="kc-detail-title">' + title + '</h1>';
-  html += '<div class="kc-detail-genres">' + chips + moreCount + '</div>';
-  html += '<button type="button" class="kc-shots-toggle" id="gotoShots">🖼 Lihat screenshot ›</button>';
-  html += '</div></div></section>';
-
-  /* STATS STRIP */
-  html += '<div class="kc-stats-strip">';
-  html += '<div class="kc-stat-cell"><div class="kc-stat-label">Versi Game</div><div class="kc-stat-value">' + version + '</div></div>';
-  html += '<div class="kc-stat-cell"><div class="kc-stat-label">Bahasa</div><div class="kc-stat-value">' +
-    (game.tl ? '<span class="kc-stat-lang">🇮🇩 Indonesia</span>' : escapeHtml(bahasa)) +
-    '</div></div>';
-  html += '<div class="kc-stat-cell"><div class="kc-stat-label">Ukuran Game</div><div class="kc-stat-value">' + size + '</div></div>';
-  html += '<div class="kc-stat-cell"><div class="kc-stat-label">Platform</div><div class="kc-stat-value"><span class="kc-stat-plats">' + platformIconsDetail(game) + '</span></div></div>';
+  html += '<div class="detail-title-block">';
+  html += accessBadge;
+  html += '<h1 class="detail-title">' + title + '</h1>';
+  html += '<div class="genre-group">' + chips + moreCount + '</div>';
+  html += '<a class="detail-preview-link" href="#detail-gallery" id="gotoShots">🖼 Lihat screenshot ›</a>';
   html += '</div>';
+  html += '</div>';
+  html += '<div class="detail-slider-nav">';
+  html += '<button type="button" class="detail-slider-btn" data-hero-prev aria-label="Sebelumnya">‹</button>';
+  html += '<button type="button" class="detail-slider-btn" data-hero-next aria-label="Berikutnya">›</button>';
+  html += '</div>';
+  html += '</div>';
+  html += '</section>';
 
-  /* GRID */
-  html += '<div class="kc-detail-grid">';
+  /* ==== META STRIP (2x2) ==== */
+  html += '<section class="detail-meta-strip">';
+  html += '<div class="meta-item">';
+  html += '<span class="meta-item-label">Versi Game</span>';
+  html += '<strong class="meta-item-value">' + version + '</strong>';
+  html += '</div>';
+  html += '<div class="meta-item">';
+  html += '<span class="meta-item-label">Bahasa</span>';
+  html += langPill;
+  html += '</div>';
+  html += '<div class="meta-item">';
+  html += '<span class="meta-item-label">Ukuran Game</span>';
+  html += '<strong class="meta-item-value">' + size + '</strong>';
+  html += '</div>';
+  html += '<div class="meta-item">';
+  html += '<span class="meta-item-label">Platform</span>';
+  html += '<div class="platform-links">' + platformIconsBox(game) + '</div>';
+  html += '</div>';
+  html += '</section>';
 
-  /* LEFT */
-  html += '<div class="kc-detail-left">';
-  html += '<div class="kc-panel">';
-  html += '<h2 class="kc-panel-title">Tentang Game</h2>';
-  html += '<p class="kc-about-text">' + (about || meta) + '</p>';
+  /* ==== CONTENT: main + sidebar ==== */
+  html += '<div class="detail-content">';
+
+  /* LEFT (main column) */
+  html += '<div class="detail-main-column">';
+
+  /* Tab bar */
+  html += '<nav class="detail-tab-bar">';
+  html += '<button type="button" class="detail-tab is-active" data-tab="detail-about">Tentang</button>';
+  html += '<button type="button" class="detail-tab" data-tab="detail-gallery">Screenshot</button>';
+  html += '<button type="button" class="detail-tab" data-tab="detail-info">Informasi</button>';
+  html += '</nav>';
+
+  /* About section */
+  html += '<section class="detail-section" id="detail-about">';
+  html += '<div class="section-head"><div><h2 class="section-title">Tentang Game</h2></div></div>';
+  html += '<p class="detail-desc">' + (about || meta) + '</p>';
   if (about) {
-    html += '<button type="button" class="hermes-tutorial-btn" data-modal="modalAbout" style="margin-top:6px;"><span>ℹ️ About Game</span></button>';
+    html += '<button type="button" class="hermes-tutorial-btn" data-modal="modalAbout" style="margin-top:8px;"><span>ℹ️ About Game</span></button>';
   }
+  html += '</section>';
+
+  /* Gallery section */
+  html += '<section class="detail-section" id="detail-gallery">';
+  html += '<div class="section-head">';
+  html += '<div>';
+  html += '<h2 class="section-title">Screenshot Game</h2>';
+  html += '<p class="section-sub">Geser kiri / kanan · Ketuk untuk memperbesar</p>';
+  html += '</div>';
+  html += '<div class="gallery-controls">';
+  html += '<span class="gallery-counter" id="shotsCounter">1 / ' + shots.length + '</span>';
+  html += '<button type="button" class="gallery-nav-btn" data-shots-scroll="-1" aria-label="Sebelumnya">‹</button>';
+  html += '<button type="button" class="gallery-nav-btn" data-shots-scroll="1" aria-label="Berikutnya">›</button>';
+  html += '</div>';
+  html += '</div>';
+  html += '<div class="detail-gallery-rail" id="shotsRail">' + shotsHtml + '</div>';
+  html += '</section>';
+
+  /* Info section */
+  html += '<section class="detail-info" id="detail-info">';
+  html += '<div class="section-head"><div><h2 class="section-title">Informasi Game</h2></div></div>';
+  html += '<ul class="detail-info-list">';
+  html += '<li class="detail-info-item"><span class="detail-info-label">Versi Game</span><strong class="detail-info-value">' + version + '</strong></li>';
+  html += '<li class="detail-info-item"><span class="detail-info-label">Platform</span><div class="platform-links">' + platformIconsBox(game) + '</div></li>';
+  html += '<li class="detail-info-item"><span class="detail-info-label">Bahasa</span>' + (game.tl ? '<span class="lang-pill">' + G_GLOBE + ' Indonesia</span>' : '<strong class="detail-info-value">Original</strong>') + '</li>';
+  html += '<li class="detail-info-item"><span class="detail-info-label">Ukuran File</span><strong class="detail-info-value">' + size + '</strong></li>';
+  html += '<li class="detail-info-item"><span class="detail-info-label">Tahun Rilis</span><strong class="detail-info-value">' + year + '</strong></li>';
+  html += '<li class="detail-info-item"><span class="detail-info-label">Studio</span><strong class="detail-info-value">' + studio + '</strong></li>';
+  html += '<li class="detail-info-item"><span class="detail-info-label">Posting</span><strong class="detail-info-value">' + escapeHtml(posting) + '</strong></li>';
+  html += '<li class="detail-info-item"><span class="detail-info-label">Status Game</span><strong class="detail-info-value">' + escapeHtml(status) + '</strong></li>';
+  html += '</ul>';
+  html += '</section>';
+
+  /* Action row */
+  html += '<div class="detail-action-row">';
+  html += '<a class="detail-action-btn" href="' + HYDEA.whatsapp + '" target="_blank" rel="noopener"><span>🚩 Laporkan Masalah</span><span class="detail-action-arrow">›</span></a>';
+  html += '<button type="button" class="detail-action-btn" id="shareGameBtn"><span>↗ Bagikan Game</span><span class="detail-action-arrow">›</span></button>';
   html += '</div>';
 
-  html += '<div class="kc-panel" id="shotsPanel">';
-  html += '<div class="kc-shots-head"><div>';
-  html += '<h2 class="kc-panel-title" style="margin:0 0 2px;">Screenshot Game</h2>';
-  html += '<div class="kc-shots-counter" id="shotsCounter">1 / ' + shots.length + '</div>';
-  html += '</div>';
-  html += '<div class="kc-shots-arrows">';
-  html += '<button class="kc-circle-btn" data-shots-scroll="-1" aria-label="Geser kiri">‹</button>';
-  html += '<button class="kc-circle-btn" data-shots-scroll="1" aria-label="Geser kanan">›</button>';
-  html += '</div></div>';
-  html += '<div class="kc-shots-rail" id="shotsRail">' + shotsHtml + '</div>';
-  html += '</div>';
-
-  html += '<div class="hermes-bottom-nav" style="margin-top:6px;">';
+  /* Bottom nav WA + YouTube (identity) */
+  html += '<div class="hermes-bottom-nav" style="margin-top:14px;">';
   html += '<a class="hermes-bottom-item" href="' + HYDEA.whatsapp + '" target="_blank" rel="noopener"><span class="emoji">💬</span><span class="meta">Saluran Resmi</span></a>';
   html += '<a class="hermes-bottom-item" href="' + HYDEA.youtube + '" target="_blank" rel="noopener"><span class="emoji">📺</span><span class="meta">Tutorial Download</span></a>';
   html += '</div>';
+
+  html += '</div>'; /* /detail-main-column */
+
+  /* RIGHT (sidebar download card) */
+  html += '<aside class="detail-download">';
+  html += '<div class="download-head">';
+  html += accessBadge;
+  html += '<h2>Download Game</h2>';
   html += '</div>';
-
-  /* SIDEBAR */
-  html += '<aside class="kc-detail-side">';
-
-  html += '<div class="kc-dl-card">';
-  html += '<div class="kc-dl-badges">' +
-    (isPrem ? '<span class="kc-inline-badge kc-inline-prem">👑 PREMIUM</span>' : '<span class="kc-inline-badge kc-inline-free">✓ GRATIS</span>') +
-    '</div>';
-  html += '<h2 class="kc-dl-title">Download Game</h2>';
 
   if (pw) {
     html += '<div class="kc-pw-box"><code>' + escapeHtml(pw) + '</code>' +
@@ -180,44 +226,26 @@ function buildDetailPage(game) {
   }
 
   if (primary) {
-    html += '<a class="kc-dl-btn" href="' + escapeHtml(primary.url) + '" target="_blank" rel="noopener">' +
+    html += '<a class="detail-download-btn" href="' + escapeHtml(primary.url) + '" target="_blank" rel="noopener">' +
       '<span>⬇ ' + escapeHtml(primary.label) + '</span>' +
-      '<span class="kc-dl-btn-arrow">&rarr;</span></a>';
+      '<span class="download-arrow">›</span>' +
+    '</a>';
   }
 
   mirrors.forEach(function(l) {
-    html += '<a class="kc-side-btn" href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener" style="margin-top:10px;">' +
+    html += '<a class="detail-side-btn" href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener">' +
       '<span>🔗 ' + escapeHtml(l.label || 'Mirror') + '</span>' +
-      '<span class="kc-side-btn-arrow">↗</span></a>';
+      '<span class="detail-side-arrow">›</span>' +
+    '</a>';
   });
 
-  html += '<p class="kc-dl-note">File dan petunjuk tersedia di halaman download.</p>';
-  html += '<a class="kc-dl-guide" href="/cara.html">Panduan download ›</a>';
-  html += '</div>';
-
-  html += '<div class="kc-panel">';
-  html += '<h2 class="kc-panel-title">Informasi Game</h2>';
-  html += '<ul class="kc-info-list">';
-  html += '<li class="kc-info-row"><span class="kc-info-key">Versi Game</span><span class="kc-info-val">' + version + '</span></li>';
-  html += '<li class="kc-info-row"><span class="kc-info-key">Platform</span><span class="kc-info-val"><span class="kc-info-plats">' + platformIconsInfo(game) + '</span></span></li>';
-  html += '<li class="kc-info-row"><span class="kc-info-key">Bahasa</span><span class="kc-info-val">' +
-    (game.tl ? '<span class="kc-stat-lang">🇮🇩 Indonesia</span>' : escapeHtml(bahasa)) +
-    '</span></li>';
-  html += '<li class="kc-info-row"><span class="kc-info-key">Ukuran File</span><span class="kc-info-val">' + size + '</span></li>';
-  html += '<li class="kc-info-row"><span class="kc-info-key">Tahun Rilis</span><span class="kc-info-val">' + year + '</span></li>';
-  html += '<li class="kc-info-row"><span class="kc-info-key">Studio</span><span class="kc-info-val">' + studio + '</span></li>';
-  html += '<li class="kc-info-row"><span class="kc-info-key">Posting</span><span class="kc-info-val">' + escapeHtml(posting) + '</span></li>';
-  html += '<li class="kc-info-row"><span class="kc-info-key">Status Game</span><span class="kc-info-val">' + escapeHtml(status) + '</span></li>';
-  html += '</ul></div>';
-
-  html += '<div class="kc-detail-side-actions">';
-  html += '<a class="kc-side-btn" href="' + HYDEA.whatsapp + '" target="_blank" rel="noopener"><span>🚩 Laporkan Masalah</span><span class="kc-side-btn-arrow">›</span></a>';
-  html += '<button type="button" class="kc-side-btn" id="shareGameBtn"><span>↗ Bagikan Game</span><span class="kc-side-btn-arrow">›</span></button>';
-  html += '</div>';
-
+  html += '<p class="download-note">File dan petunjuk tersedia di halaman download.</p>';
+  html += '<a class="download-guide" href="/cara.html">Panduan download ›</a>';
   html += '</aside>';
-  html += '</div>';
 
+  html += '</div>'; /* /detail-content */
+
+  /* Modal About (identity) */
   if (about) {
     html += '<div class="hermes-modal" id="modalAbout" role="dialog" aria-modal="true">' +
       '<div class="hermes-modal-card">' +
@@ -230,23 +258,23 @@ function buildDetailPage(game) {
   return html;
 }
 
-/* ---------- Sticky download bar (mobile) ---------- */
-function buildStickyDLBar(game) {
+/* ---------- Sticky download bar (mobile only) ---------- */
+function buildStickyDownload(game) {
   if (!game.link) return null;
   var version = escapeHtml(game.version || '—');
   var label = escapeHtml(game.linkLabel || 'Download Game');
   var bar = document.createElement('div');
-  bar.className = 'kc-sticky-dl';
-  bar.id = 'kcStickyDL';
+  bar.className = 'detail-sticky-download';
+  bar.id = 'detailSticky';
   bar.innerHTML =
-    '<div class="kc-sticky-info">' +
-      '<div class="kc-sticky-label">VERSI GAME</div>' +
-      '<div class="kc-sticky-ver">' + version + '</div>' +
+    '<div class="detail-sticky-info">' +
+      '<span class="detail-sticky-label">VERSI GAME</span>' +
+      '<strong class="detail-sticky-version">' + version + '</strong>' +
     '</div>' +
-    '<a class="kc-sticky-btn" href="' + escapeHtml(game.link) + '" target="_blank" rel="noopener">' +
-      '<span class="kc-sticky-ic">⬇</span>' +
+    '<a class="detail-sticky-btn" href="' + escapeHtml(game.link) + '" target="_blank" rel="noopener">' +
+      '<span class="detail-sticky-ic">⬇</span>' +
       '<span>' + label + '</span>' +
-      '<span class="kc-sticky-arrow">›</span>' +
+      '<span class="detail-sticky-arrow">›</span>' +
     '</a>';
   return bar;
 }
@@ -279,20 +307,21 @@ function renderSuggestions(games, current) {
 
   var cards = '';
   for (var i = 0; i < list.length; i++) {
-    cards += (typeof buildRailCard === 'function')
-      ? buildRailCard(list[i])
-      : '';
+    cards += (typeof buildRailCard === 'function') ? buildRailCard(list[i]) : '';
   }
 
   slot.innerHTML =
-    '<section class="kc-section kc-suggest-section">' +
-    '<div class="kc-section-head"><div>' +
-    '<h2 class="kc-section-title">Mungkin Kamu Suka</h2>' +
-    '<p class="kc-section-sub">Rekomendasi game dari hydea last of kitty</p>' +
-    '</div><div class="kc-section-actions">' +
-    '<button class="kc-circle-btn" data-rail-scroll="suggestRail" data-dir="-1" aria-label="Geser kiri">‹</button>' +
-    '<button class="kc-circle-btn" data-rail-scroll="suggestRail" data-dir="1" aria-label="Geser kanan">›</button>' +
-    '</div></div>' +
+    '<section class="detail-related">' +
+    '<div class="detail-related-head">' +
+      '<div>' +
+        '<h2 class="detail-related-title">Mungkin Kamu Suka</h2>' +
+        '<p class="detail-related-sub">Rekomendasi game dari hydea last of kitty</p>' +
+      '</div>' +
+      '<div class="detail-related-nav">' +
+        '<button class="detail-related-nav-btn" data-rail-scroll="suggestRail" data-dir="-1" aria-label="Geser kiri">‹</button>' +
+        '<button class="detail-related-nav-btn" data-rail-scroll="suggestRail" data-dir="1" aria-label="Geser kanan">›</button>' +
+      '</div>' +
+    '</div>' +
     '<div class="kc-rail" id="suggestRail">' + cards + '</div>' +
     '</section>';
 
@@ -336,64 +365,95 @@ async function initDetailPage() {
 
     root.innerHTML = buildDetailPage(game);
 
-    /* ==== Sticky Download Bar (append ke body) ==== */
-    var oldBar = document.getElementById('kcStickyDL');
+    /* ==== Sticky Download Bar (mobile) ==== */
+    var oldBar = document.getElementById('detailSticky');
     if (oldBar) oldBar.remove();
-    var stickyBar = buildStickyDLBar(game);
+    var stickyBar = buildStickyDownload(game);
     if (stickyBar) document.body.appendChild(stickyBar);
 
-    var copyBtns = root.querySelectorAll('[data-copy]');
-    for (var c = 0; c < copyBtns.length; c++) {
-      (function(btn) {
-        btn.addEventListener('click', function() { copyText(btn.dataset.copy); });
-      })(copyBtns[c]);
+    /* ==== Hero slider ==== */
+    var shots = getScreenshots(game);
+    var slideEls = root.querySelectorAll('.detail-slide');
+    var heroCounter = document.getElementById('heroCounter');
+    var heroIdx = 0;
+
+    function updateHero() {
+      for (var j = 0; j < slideEls.length; j++) {
+        slideEls[j].classList.toggle('is-active', j === heroIdx);
+      }
+      if (heroCounter) heroCounter.textContent = (heroIdx + 1) + ' / ' + shots.length;
     }
 
-    var modalBtns = root.querySelectorAll('[data-modal]');
-    for (var m = 0; m < modalBtns.length; m++) {
-      (function(btn) {
-        btn.addEventListener('click', function() {
-          var modal = document.getElementById(btn.getAttribute('data-modal'));
-          if (modal) modal.classList.add('is-open');
+    root.querySelectorAll('[data-hero-prev]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        heroIdx = (heroIdx - 1 + shots.length) % shots.length;
+        updateHero();
+      });
+    });
+    root.querySelectorAll('[data-hero-next]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        heroIdx = (heroIdx + 1) % shots.length;
+        updateHero();
+      });
+    });
+
+    /* ==== Tabs ==== */
+    root.querySelectorAll('.detail-tab').forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        var targetId = tab.getAttribute('data-tab');
+        var target = document.getElementById(targetId);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        root.querySelectorAll('.detail-tab').forEach(function(t) {
+          t.classList.toggle('is-active', t === tab);
         });
-      })(modalBtns[m]);
-    }
+      });
+    });
 
-    var modals = root.querySelectorAll('.hermes-modal');
-    for (var mm = 0; mm < modals.length; mm++) {
-      (function(modal) {
-        modal.addEventListener('click', function(e) {
-          if (e.target === modal || e.target.hasAttribute('data-close')) {
-            modal.classList.remove('is-open');
-          }
-        });
-      })(modals[mm]);
-    }
+    /* ==== Copy pw ==== */
+    root.querySelectorAll('[data-copy]').forEach(function(btn) {
+      btn.addEventListener('click', function() { copyText(btn.dataset.copy); });
+    });
 
+    /* ==== Modal About ==== */
+    root.querySelectorAll('[data-modal]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var modal = document.getElementById(btn.getAttribute('data-modal'));
+        if (modal) modal.classList.add('is-open');
+      });
+    });
+    root.querySelectorAll('.hermes-modal').forEach(function(modal) {
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal || e.target.hasAttribute('data-close')) {
+          modal.classList.remove('is-open');
+        }
+      });
+    });
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') {
-        var open = root.querySelectorAll('.hermes-modal.is-open');
-        for (var k = 0; k < open.length; k++) open[k].classList.remove('is-open');
+        root.querySelectorAll('.hermes-modal.is-open').forEach(function(m) { m.classList.remove('is-open'); });
       }
     });
 
+    /* ==== Goto gallery ==== */
     var goto = document.getElementById('gotoShots');
-    var shotsPanel = document.getElementById('shotsPanel');
-    if (goto && shotsPanel) {
-      goto.addEventListener('click', function() {
-        shotsPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var gallerySec = document.getElementById('detail-gallery');
+    if (goto && gallerySec) {
+      goto.addEventListener('click', function(e) {
+        e.preventDefault();
+        gallerySec.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     }
 
+    /* ==== Gallery carousel ==== */
     var rail = document.getElementById('shotsRail');
     var counter = document.getElementById('shotsCounter');
     if (rail) {
-      var shots = rail.querySelectorAll('.kc-shot');
-      var total = shots.length;
+      var slides = rail.querySelectorAll('.gallery-slide');
+      var total = slides.length;
 
       function updateCounter() {
-        if (!counter || !shots.length) return;
-        var first = shots[0];
+        if (!counter || !slides.length) return;
+        var first = slides[0];
         var w = first.offsetWidth + 12;
         var idx = Math.min(total, Math.max(1, Math.round(rail.scrollLeft / w) + 1));
         counter.textContent = idx + ' / ' + total;
@@ -401,20 +461,18 @@ async function initDetailPage() {
 
       rail.addEventListener('scroll', updateCounter, { passive: true });
 
-      var shotBtns = root.querySelectorAll('[data-shots-scroll]');
-      for (var sb = 0; sb < shotBtns.length; sb++) {
-        (function(btn) {
-          btn.addEventListener('click', function() {
-            var dir = parseInt(btn.dataset.shotsScroll, 10) || 1;
-            var w = (shots[0] ? shots[0].offsetWidth : 400) + 12;
-            rail.scrollBy({ left: dir * w, behavior: 'smooth' });
-          });
-        })(shotBtns[sb]);
-      }
+      root.querySelectorAll('[data-shots-scroll]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var dir = parseInt(btn.dataset.shotsScroll, 10) || 1;
+          var w = (slides[0] ? slides[0].offsetWidth : 400) + 12;
+          rail.scrollBy({ left: dir * w, behavior: 'smooth' });
+        });
+      });
 
       updateCounter();
     }
 
+    /* ==== Share ==== */
     var shareBtn = document.getElementById('shareGameBtn');
     if (shareBtn) {
       shareBtn.addEventListener('click', async function() {
