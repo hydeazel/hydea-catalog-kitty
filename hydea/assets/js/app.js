@@ -1,6 +1,6 @@
 /* ============================================================
-   HYDEA — app.js (v13)
-   Shared + style: topbar koycash + PERF + overflow lock (fix zoom-out HP)
+   HYDEA — app.js (v14)
+   + sticky download bar di detail mobile
    ============================================================ */
 
 const HYDEA = {
@@ -29,7 +29,7 @@ const HYDEA = {
   style.id = 'kc-top-style';
   style.textContent = `
 /* ============================================================
-   SAFETY: no horizontal overflow (fix zoom-out di HP)
+   SAFETY: no horizontal overflow
    ============================================================ */
 html { overflow-x: hidden; }
 body { max-width: 100vw; overflow-x: clip; width: 100%; }
@@ -170,6 +170,9 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
 .kc-back-btn:hover,.kc-home-btn:hover{border-color:#edff45!important;box-shadow:0 0 20px rgba(237,255,69,.4)!important}
 .kc-detail-main{padding-top:100px!important;max-width:1400px!important}
 
+/* Sticky download bar — desktop sembunyikan */
+.kc-sticky-dl{display:none!important}
+
 .kc-search-head{margin-bottom:28px!important}
 .kc-search-eyebrow{display:inline-block!important;font-family:'Courier Prime',monospace!important;font-size:9px!important;font-weight:700!important;letter-spacing:.2em!important;text-transform:uppercase!important;color:#edff45!important;margin-bottom:10px!important}
 .kc-search-title{font-family:'Playfair Display',serif!important;font-style:italic!important;font-weight:900!important;font-size:32px!important;line-height:1.05!important;margin:0 0 6px!important;color:#f5f5f5!important;letter-spacing:-.02em!important;text-shadow:0 2px 12px rgba(0,0,0,.8)!important}
@@ -233,10 +236,9 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
 .kc-hash-tag:hover{border-color:#edff45!important;color:#edff45!important}
 
 /* ============================================================
-   MOBILE (≤768px)
+   MOBILE
    ============================================================ */
 @media (max-width:768px){
-  /* Header: paksa posisi & grid aman (jangan geser oleh transform desktop) */
   .kc-header{
     left:0!important;right:0!important;top:0!important;
     transform:none!important;width:100%!important;max-width:100vw!important;
@@ -256,7 +258,6 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
   .kc-hamburger svg,.kc-icon-btn svg{width:16px!important;height:16px!important}
   .kc-header-actions .kc-icon-btn[href="/notifikasi.html"]::after{top:6px!important;right:7px!important;width:6px!important;height:6px!important}
 
-  /* Tabs bawah kotak fixed */
   .kc-tabs{
     top:auto!important;bottom:0!important;left:0!important;right:0!important;
     transform:none!important;width:100%!important;max-width:100vw!important;height:72px!important;
@@ -324,7 +325,6 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
   .kc-section-actions .kc-pill-btn{padding:6px 12px!important;font-size:9px!important}
   .kc-section-badge{display:inline-block!important;margin-left:6px!important;font-size:8px!important;padding:1px 6px!important}
 
-  /* Dense grid mobile: 3 kolom kecil, anti overflow */
   .kc-dense-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
   .kc-dense-media .kc-wm{font-size:5px!important;padding:1px 2px!important}
   .kc-dense-media .kc-badge-tl{font-size:5px!important;top:12px!important;left:3px!important;padding:1px 3px!important}
@@ -346,8 +346,61 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
     overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
   }
   .kc-back-btn,.kc-home-btn{height:34px!important;padding:0 10px!important;font-size:9px!important}
-  .kc-detail-main{padding-top:72px!important;padding-bottom:40px!important}
 
+  /* Detail mobile — padding bottom lebih besar untuk sticky download */
+  .kc-detail-main{padding-top:72px!important;padding-bottom:110px!important}
+  .kc-detail-footer{padding-bottom:130px!important}
+
+  /* ===== Sticky Download Bar (mobile) ===== */
+  .kc-sticky-dl{
+    display:flex!important;
+    position:fixed!important;
+    bottom:0!important;left:0!important;right:0!important;
+    z-index:140!important;
+    padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px))!important;
+    background:rgba(0,0,12,.98)!important;
+    border-top:1px solid rgba(237,255,69,.28)!important;
+    box-shadow:0 -14px 34px rgba(0,0,0,.65)!important;
+    align-items:center!important;
+    gap:12px!important;
+    backdrop-filter:blur(12px)!important;
+    -webkit-backdrop-filter:blur(12px)!important;
+  }
+  .kc-sticky-info{flex-shrink:0!important;min-width:60px!important}
+  .kc-sticky-label{
+    font-family:'Courier Prime',monospace!important;
+    font-size:7px!important;letter-spacing:.14em!important;
+    text-transform:uppercase!important;
+    color:rgba(245,245,245,.55)!important;
+    font-weight:700!important;margin-bottom:3px!important;line-height:1!important;
+  }
+  .kc-sticky-ver{
+    font-family:'Oswald',sans-serif!important;
+    font-size:13px!important;font-weight:700!important;
+    color:var(--white)!important;letter-spacing:.04em!important;
+    line-height:1!important;
+  }
+  .kc-sticky-btn{
+    flex:1!important;min-width:0!important;
+    display:inline-flex!important;align-items:center!important;
+    justify-content:flex-start!important;gap:8px!important;
+    padding:13px 16px!important;
+    border-radius:10px!important;
+    background:var(--neon)!important;
+    color:var(--bg-blue)!important;
+    font-family:'Courier Prime',monospace!important;
+    font-size:12px!important;font-weight:700!important;
+    letter-spacing:.08em!important;text-transform:uppercase!important;
+    text-decoration:none!important;
+    border:2px solid var(--neon)!important;
+    box-shadow:0 8px 22px rgba(237,255,69,.38)!important;
+    transition:all .2s ease!important;
+  }
+  .kc-sticky-btn:active{background:#f2ff7a!important}
+  .kc-sticky-ic{font-size:15px!important;line-height:1!important}
+  .kc-sticky-arrow{margin-left:auto!important;font-size:16px!important;line-height:1!important}
+
+  /* Search mobile */
   .kc-search-eyebrow{font-size:8px!important;margin-bottom:8px!important}
   .kc-search-title{font-size:26px!important}
   .kc-search-sub{font-size:10px!important;margin-bottom:14px!important}
@@ -475,7 +528,7 @@ main.kc-donasi-page{max-width:1400px!important;padding-top:174px!important;paddi
   document.head.appendChild(style);
 })();
 
-/* ---------- Async decoding untuk semua gambar ---------- */
+/* ---------- Async decoding images ---------- */
 (function asyncDecodeImages() {
   function mark(img) {
     if (img && img.tagName === 'IMG' && !img.decoding) img.decoding = 'async';
