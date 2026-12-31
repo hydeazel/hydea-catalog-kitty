@@ -1,6 +1,7 @@
 /* ============================================================
-   HYDEA — chrome.js (v2)
-   Inject header + tabs + drawer + footer koycash
+   HYDEA — chrome.js (v3)
+   Header + tabs + drawer + footer
+   Brand: full "hydea last of kitty" desktop · short "Hydea" mobile
    ============================================================ */
 (function () {
   if (document.body.dataset.chrome === 'off') return;
@@ -25,13 +26,27 @@
     bell:    '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
   };
 
+  /* Brand CSS — full on desktop, short "Hydea" on mobile */
+  if (!document.getElementById('kc-brand-style')) {
+    const bs = document.createElement('style');
+    bs.id = 'kc-brand-style';
+    bs.textContent = `
+.kc-brand-short{display:none!important}
+@media (max-width:768px){
+  .kc-brand-full{display:none!important}
+  .kc-brand-short{display:inline!important;font-weight:900!important;font-style:italic!important;letter-spacing:-.01em!important}
+}
+`;
+    document.head.appendChild(bs);
+  }
+
   const header = document.createElement('header');
   header.className = 'kc-header';
   header.innerHTML = `
     <button class="kc-hamburger" id="drawerOpen" aria-label="Menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${icons.menu}</svg>
     </button>
-    <a class="kc-brand" href="/index.html">hydea last of <em>kitty</em></a>
+    <a class="kc-brand" href="/index.html"><span class="kc-brand-full">hydea last of <em>kitty</em></span><span class="kc-brand-short">Hydea</span></a>
     <div class="kc-header-actions">
       <a class="kc-icon-btn" href="/notifikasi.html" aria-label="Notifikasi">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icons.bell}</svg>
