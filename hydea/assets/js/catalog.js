@@ -1,9 +1,11 @@
 /* ============================================================
-   HYDEA — catalog.js (v13)
-   Home    : hero List Game (desktop+mobile) + Game Diperbarui + Recent + Banner
-   Premium : rail sections + LIST GAME PREMIUM
+   HYDEA — catalog.js (v14 — clean no emoji)
+   Home    : hero List Game + Game Diperbarui + Baru Kamu Buka + banner
+   Premium : rail section + LIST GAME PREMIUM
+   Icons   : SVG (crown/check) — no emoji
    ============================================================ */
 
+/* ---------- Helpers ---------- */
 function sortByDateDesc(a, b) {
   return (b.dateAdded || '').localeCompare(a.dateAdded || '');
 }
@@ -28,6 +30,7 @@ function escapeUrl(u) {
     .replace(/\)/g, '%29').replace(/\(/g, '%28');
 }
 
+/* ---------- Platform icons (custom PNG) ---------- */
 const ICON_ANDROID = 'https://cdn.photo2url.com/uploads/2026/12/aa1f4d1a-9833-4cf6-87f5-86cc9e5060e0.png';
 const ICON_WINDOWS = 'https://cdn.photo2url.com/uploads/2026/12/3f977f09-153e-4e54-bf8b-b738e6cdcd6e.png';
 
@@ -36,13 +39,23 @@ function platformIcons(game) {
     ? game.platforms : ['android'];
   return platforms.map(p => {
     const k = String(p).toLowerCase();
-    if (k === 'android') return `<span class="kc-plat kc-plat-android" title="Android"><img src="${ICON_ANDROID}" alt="Android"></span>`;
-    if (k === 'pc' || k === 'windows') return `<span class="kc-plat kc-plat-windows" title="PC"><img src="${ICON_WINDOWS}" alt="PC"></span>`;
-    if (k === 'joiplay') return `<span class="kc-plat" title="Joiplay">🎮</span>`;
+    if (k === 'android') {
+      return `<span class="kc-plat kc-plat-android" title="Android"><img src="${ICON_ANDROID}" alt="Android"></span>`;
+    }
+    if (k === 'pc' || k === 'windows') {
+      return `<span class="kc-plat kc-plat-windows" title="PC"><img src="${ICON_WINDOWS}" alt="PC"></span>`;
+    }
+    if (k === 'joiplay') {
+      return `<span class="kc-plat kc-plat-joiplay" title="JoiPlay">JP</span>`;
+    }
     return '';
   }).join('');
 }
 
+/* ---------- SVG icons (no emoji) ---------- */
+const SVG_CROWN_SM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18L19 7l-4.5 4L12 5l-2.5 6L5 7z"/></svg>';
+
+/* ---------- Badge BARU (dateAdded <= 7 hari) ---------- */
 function isNewGame(g) {
   if (!g.dateAdded) return false;
   const d = new Date(g.dateAdded + 'T00:00:00');
@@ -50,6 +63,7 @@ function isNewGame(g) {
   return (Date.now() - d.getTime()) < 7 * 86400000;
 }
 
+/* ---------- Rail card ---------- */
 function buildRailCard(game) {
   const id = gameId(game);
   const href = `/game.html?slug=${encodeURIComponent(id)}`;
@@ -59,7 +73,7 @@ function buildRailCard(game) {
   const tlBadge = game.tl ? '<span class="kc-badge-tl">INDONESIA</span>' : '';
   const newBadge = isNewGame(game) ? '<span class="kc-badge-new">NEW</span>' : '';
   const pricePill = isPrem
-    ? '<span class="kc-price kc-price-prem">👑 PREMIUM</span>'
+    ? `<span class="kc-price kc-price-prem">${SVG_CROWN_SM} PREMIUM</span>`
     : '<span class="kc-price kc-price-free">GRATIS</span>';
 
   return `
@@ -75,11 +89,12 @@ function buildRailCard(game) {
           ${pricePill}
         </div>
       </div>
-      <div class="kc-card-meta">🕐 ${escapeHtml(formatCardDate(game))}</div>
+      <div class="kc-card-meta">${escapeHtml(formatCardDate(game))}</div>
     </a>
   `;
 }
 
+/* ---------- Dense card ---------- */
 function buildDenseCard(game) {
   const id = gameId(game);
   const href = `/game.html?slug=${encodeURIComponent(id)}`;
@@ -102,7 +117,7 @@ function buildDenseCard(game) {
       </div>
       <div class="kc-dense-below">
         ${isPrem
-          ? '<span class="kc-dense-pill kc-dense-pill-prem">👑 PREMIUM</span>'
+          ? `<span class="kc-dense-pill kc-dense-pill-prem">${SVG_CROWN_SM} PREMIUM</span>`
           : '<span class="kc-dense-pill kc-dense-pill-free">GRATIS</span>'}
         <span class="kc-dense-meta">${meta}</span>
       </div>
@@ -125,6 +140,7 @@ function renderDense(container, games, emptyMsg = 'Belum ada game.') {
   container.innerHTML = games.map(buildDenseCard).join('');
 }
 
+/* ---------- Rail scroll buttons ---------- */
 function bindRailButtons() {
   document.querySelectorAll('[data-rail-scroll]').forEach(btn => {
     if (btn.dataset.bound) return;
@@ -133,13 +149,14 @@ function bindRailButtons() {
       const rail = document.getElementById(btn.dataset.railScroll);
       if (!rail) return;
       const dir = parseInt(btn.dataset.dir, 10) || 1;
-      const card = rail.querySelector('.kc-card, .kc-list-card');
+      const card = rail.querySelector('.kc-card, .kc-list-card, .gd-related-card');
       const step = (card ? card.offsetWidth : 150) + 12;
       rail.scrollBy({ left: dir * step * 2, behavior: 'smooth' });
     });
   });
 }
 
+/* ---------- Recent section ---------- */
 function initRecent(allGames) {
   const rail = document.getElementById('recentRail');
   const empty = document.getElementById('recentEmpty');
@@ -195,7 +212,7 @@ function buildListGameHero(games) {
           <a href="/premium.html" class="kc-pill-btn kc-list-hero-see-all">Lihat Semua ›</a>
         </div>
         <p class="kc-list-hero-sub">Jelajahi game terbaru dari hydea last of kitty</p>
-        <p class="kc-list-hero-pill">✦ ${subLine}</p>
+        <p class="kc-list-hero-pill">${subLine}</p>
         <div class="kc-list-hero-actions">
           <button class="kc-circle-btn" data-rail-scroll="heroListRail" data-dir="-1" aria-label="Geser kiri">‹</button>
           <button class="kc-circle-btn" data-rail-scroll="heroListRail" data-dir="1" aria-label="Geser kanan">›</button>
@@ -259,7 +276,7 @@ function buildHomeSections(games) {
   html += `
     <a class="kc-premium-banner" href="/premium.html">
       <div class="kc-premium-left">
-        <span class="kc-premium-icon">👑</span>
+        <span class="kc-premium-icon">${SVG_CROWN_SM}</span>
         <div>
           <strong>PREMIUM EXCLUSIVE</strong>
           <span>Lihat koleksi premium pilihan HYDEA</span>
@@ -318,21 +335,21 @@ async function initPremiumPage() {
     const premium = sorted.filter(isPremiumGame);
 
     let html = '';
-    html += buildRailSection('PREMIUM TERBARU', '👑', premium.slice(0, 12), 'secPrem');
-    html += buildRailSection('WAJIB DICOBA', '⭐',
+    html += buildRailSection('PREMIUM TERBARU', '', premium.slice(0, 12), 'secPrem');
+    html += buildRailSection('WAJIB DICOBA', '',
       games.filter(g => g.featured).sort(sortByDateDesc).slice(0, 12), 'secWajib');
-    html += buildRailSection('VISUAL MEMUKAU', '👁',
+    html += buildRailSection('VISUAL MEMUKAU', '',
       sorted.filter(g => tagHasAny(g, ['live2d','visual','anime','3d','simulation'])).slice(0, 12), 'secVisual');
-    html += buildRailSection('ALUR CERITA TERBAIK', '📖',
+    html += buildRailSection('ALUR CERITA TERBAIK', '',
       sorted.filter(g => tagHasAny(g, ['story','romance','adventure','fantasy','visual novel','novel'])).slice(0, 12), 'secStory');
-    html += buildRailSection('GAMEPLAY TERBAIK', '🎮',
+    html += buildRailSection('GAMEPLAY TERBAIK', '',
       sorted.filter(g => tagHasAny(g, ['action','rpg','management','simulation','puzzle','strategy','gameplay'])).slice(0, 12), 'secGame');
 
     html += `
       <section class="kc-section" id="secListPremium">
         <div class="kc-section-head">
           <div>
-            <h2 class="kc-section-title"><span class="kc-sec-icon">👑</span>LIST GAME PREMIUM</h2>
+            <h2 class="kc-section-title">LIST GAME PREMIUM</h2>
             <p class="kc-section-sub">Semua koleksi premium HYDEA · <span id="catalogCount">${premium.length}</span> game.</p>
           </div>
           <div class="kc-section-actions">
