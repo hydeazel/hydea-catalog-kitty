@@ -1,24 +1,24 @@
 /* ============================================================
-   HYDEA — game.js (v12 — clean koycash 1:1 detail, no emoji)
+   HYDEA — game.js (v13 — clean, GD_SVG_* anti-collision)
    ============================================================ */
 
 var G_ICON_ANDROID = 'https://cdn.photo2url.com/uploads/2026/12/aa1f4d1a-9833-4cf6-87f5-86cc9e5060e0.png';
 var G_ICON_WINDOWS = 'https://cdn.photo2url.com/uploads/2026/12/3f977f09-153e-4e54-bf8b-b738e6cdcd6e.png';
 
-/* ---------- SVG icons (no emoji) ---------- */
-var SVG_CHEVRON_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
-var SVG_CHEVRON_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
-var SVG_CROWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18L19 7l-4.5 4L12 5l-2.5 6L5 7z"/></svg>';
-var SVG_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
-var SVG_IMAGE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>';
-var SVG_GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
-var SVG_DOWNLOAD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
-var SVG_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
-var SVG_FLAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>';
-var SVG_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
-var SVG_INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
-var SVG_CHAT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
-var SVG_PLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>';
+/* ---------- SVG icons (prefix GD_ biar tidak tabrakan catalog.js) ---------- */
+var GD_SVG_CHEVRON_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+var GD_SVG_CHEVRON_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
+var GD_SVG_CROWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18L19 7l-4.5 4L12 5l-2.5 6L5 7z"/></svg>';
+var GD_SVG_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+var GD_SVG_IMAGE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>';
+var GD_SVG_GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
+var GD_SVG_DOWNLOAD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+var GD_SVG_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+var GD_SVG_FLAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>';
+var GD_SVG_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
+var GD_SVG_INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
+var GD_SVG_CHAT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+var GD_SVG_PLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>';
 
 function escUrl(u) {
   return String(u || '').replace(/"/g, '%22').replace(/'/g, '%27')
@@ -40,7 +40,6 @@ function getScreenshots(game) {
   return game.cover ? [game.cover] : [];
 }
 
-/* ---------- Platform boxes (clean) ---------- */
 function platformBoxes(game) {
   var platforms = Array.isArray(game.platforms) && game.platforms.length
     ? game.platforms : ['android'];
@@ -59,7 +58,6 @@ function platformBoxes(game) {
   }).join('');
 }
 
-/* ---------- Small related card (clean, no emoji) ---------- */
 function buildRelatedCard(game) {
   var id = gameId(game);
   var href = '/game.html?slug=' + encodeURIComponent(id);
@@ -71,8 +69,8 @@ function buildRelatedCard(game) {
   var newBadge = (typeof isNewGame === 'function' && isNewGame(game))
     ? '<span class="kc-badge-new">NEW</span>' : '';
   var pill = isPrem
-    ? '<span class="gd-price-pill is-prem">' + SVG_CROWN + ' PREMIUM</span>'
-    : '<span class="gd-price-pill is-free">' + SVG_CHECK + ' FREE</span>';
+    ? '<span class="gd-price-pill is-prem">' + GD_SVG_CROWN + ' PREMIUM</span>'
+    : '<span class="gd-price-pill is-free">' + GD_SVG_CHECK + ' FREE</span>';
 
   return '' +
     '<a class="gd-related-card" href="' + href + '">' +
@@ -87,7 +85,6 @@ function buildRelatedCard(game) {
     '</a>';
 }
 
-/* ---------- Main detail builder ---------- */
 function buildDetailPage(game) {
   var title = escapeHtml(game.title);
   var meta = escapeHtml(game.meta || '');
@@ -105,8 +102,8 @@ function buildDetailPage(game) {
     ? '<span class="gd-genre is-more">+' + (tags.length - 4) + ' genre</span>' : '';
 
   var accessPill = isPrem
-    ? '<span class="gd-badge gd-badge-premium">' + SVG_CROWN + ' PREMIUM</span>'
-    : '<span class="gd-badge gd-badge-free">' + SVG_CHECK + ' FREE / GRATIS</span>';
+    ? '<span class="gd-badge gd-badge-premium">' + GD_SVG_CROWN + ' PREMIUM</span>'
+    : '<span class="gd-badge gd-badge-free">' + GD_SVG_CHECK + ' FREE / GRATIS</span>';
   var tlPill = game.tl ? '<span class="gd-badge gd-badge-status">TL Indonesia</span>' : '';
 
   var slides = shots.map(function(s, i) {
@@ -132,25 +129,23 @@ function buildDetailPage(game) {
   var status = isPrem ? 'Premium' : 'Gratis / Free';
 
   var langBlock = game.tl
-    ? '<span class="gd-lang-pill">' + SVG_GLOBE + ' Indonesia</span>'
+    ? '<span class="gd-lang-pill">' + GD_SVG_GLOBE + ' Indonesia</span>'
     : '<strong class="gd-meta-value">Original</strong>';
 
   var html = '';
 
-  /* Breadcrumb */
   html += '<nav class="gd-breadcrumb" aria-label="Breadcrumb">';
   html += '<a href="/index.html">Home</a><span class="sep">›</span><span class="current">' + title + '</span>';
   html += '</nav>';
 
-  /* Hero */
   html += '<section class="gd-hero">';
   html += '<div class="gd-hero-media">';
   html += slides;
   html += '<div class="gd-hero-shade"></div>';
   html += '<div class="gd-hero-nav">';
-  html += '<button type="button" class="gd-nav-btn" data-hero-prev aria-label="Sebelumnya">' + SVG_CHEVRON_L + '</button>';
+  html += '<button type="button" class="gd-nav-btn" data-hero-prev aria-label="Sebelumnya">' + GD_SVG_CHEVRON_L + '</button>';
   html += '<span class="gd-hero-counter" id="gdHeroCounter">1 / ' + shots.length + '</span>';
-  html += '<button type="button" class="gd-nav-btn" data-hero-next aria-label="Berikutnya">' + SVG_CHEVRON_R + '</button>';
+  html += '<button type="button" class="gd-nav-btn" data-hero-next aria-label="Berikutnya">' + GD_SVG_CHEVRON_R + '</button>';
   html += '</div>';
   html += '</div>';
 
@@ -162,12 +157,11 @@ function buildDetailPage(game) {
   html += '<div class="gd-badge-row">' + accessPill + tlPill + '</div>';
   html += '<h1 class="gd-title">' + title + '</h1>';
   html += '<div class="gd-genres">' + chips + moreCount + '</div>';
-  html += '<a class="gd-shot-link" href="#gdGallery" id="gdGotoShots">' + SVG_IMAGE + ' Lihat screenshot ' + SVG_CHEVRON_R + '</a>';
+  html += '<a class="gd-shot-link" href="#gdGallery" id="gdGotoShots">' + GD_SVG_IMAGE + ' Lihat screenshot ' + GD_SVG_CHEVRON_R + '</a>';
   html += '</div>';
   html += '</div>';
   html += '</section>';
 
-  /* Meta strip */
   html += '<section class="gd-meta">';
   html += '<div class="gd-meta-cell"><span class="gd-meta-label">VERSI GAME</span><strong class="gd-meta-value">' + version + '</strong></div>';
   html += '<div class="gd-meta-cell"><span class="gd-meta-label">Bahasa</span>' + langBlock + '</div>';
@@ -175,10 +169,8 @@ function buildDetailPage(game) {
   html += '<div class="gd-meta-cell"><span class="gd-meta-label">Platform</span><div class="gd-platforms">' + platformBoxes(game) + '</div></div>';
   html += '</section>';
 
-  /* Content: main + sidebar */
   html += '<div class="gd-content">';
 
-  /* MAIN COLUMN */
   html += '<div class="gd-main">';
   html += '<nav class="gd-tabs">';
   html += '<button type="button" class="gd-tab is-active" data-tab="gdAbout">Tentang</button>';
@@ -190,7 +182,7 @@ function buildDetailPage(game) {
   html += '<h2 class="gd-section-title">Tentang Game</h2>';
   html += '<p class="gd-desc">' + (about || meta) + '</p>';
   if (about) {
-    html += '<button type="button" class="gd-inline-btn" data-modal="modalAbout">' + SVG_INFO + ' About Game</button>';
+    html += '<button type="button" class="gd-inline-btn" data-modal="modalAbout">' + GD_SVG_INFO + ' About Game</button>';
   }
   html += '</section>';
 
@@ -199,8 +191,8 @@ function buildDetailPage(game) {
   html += '<div><h2 class="gd-section-title">Screenshot Game</h2><p class="gd-section-sub">Geser kiri / kanan · Ketuk untuk memperbesar</p></div>';
   html += '<div class="gd-gallery-controls">';
   html += '<span class="gd-gallery-counter" id="gdShotsCounter">1 / ' + shots.length + '</span>';
-  html += '<button type="button" class="gd-nav-btn" data-shots-scroll="-1" aria-label="Sebelumnya">' + SVG_CHEVRON_L + '</button>';
-  html += '<button type="button" class="gd-nav-btn" data-shots-scroll="1" aria-label="Berikutnya">' + SVG_CHEVRON_R + '</button>';
+  html += '<button type="button" class="gd-nav-btn" data-shots-scroll="-1" aria-label="Sebelumnya">' + GD_SVG_CHEVRON_L + '</button>';
+  html += '<button type="button" class="gd-nav-btn" data-shots-scroll="1" aria-label="Berikutnya">' + GD_SVG_CHEVRON_R + '</button>';
   html += '</div></div>';
   html += '<div class="gd-gallery-rail" id="gdShotsRail">' + gallerySlides + '</div>';
   html += '</section>';
@@ -210,7 +202,7 @@ function buildDetailPage(game) {
   html += '<ul class="gd-info-list">';
   html += '<li class="gd-info-row"><span class="gd-info-label">Versi Game</span><strong class="gd-info-value">' + version + '</strong></li>';
   html += '<li class="gd-info-row"><span class="gd-info-label">Platform</span><div class="gd-platforms">' + platformBoxes(game) + '</div></li>';
-  html += '<li class="gd-info-row"><span class="gd-info-label">Bahasa</span>' + (game.tl ? '<span class="gd-lang-pill">' + SVG_GLOBE + ' Indonesia</span>' : '<strong class="gd-info-value">Original</strong>') + '</li>';
+  html += '<li class="gd-info-row"><span class="gd-info-label">Bahasa</span>' + (game.tl ? '<span class="gd-lang-pill">' + GD_SVG_GLOBE + ' Indonesia</span>' : '<strong class="gd-info-value">Original</strong>') + '</li>';
   html += '<li class="gd-info-row"><span class="gd-info-label">Ukuran File</span><strong class="gd-info-value">' + size + '</strong></li>';
   html += '<li class="gd-info-row"><span class="gd-info-label">Tahun Rilis</span><strong class="gd-info-value">' + year + '</strong></li>';
   html += '<li class="gd-info-row"><span class="gd-info-label">Studio</span><strong class="gd-info-value">' + studio + '</strong></li>';
@@ -219,21 +211,18 @@ function buildDetailPage(game) {
   html += '</ul>';
   html += '</section>';
 
-  /* Action rows */
   html += '<div class="gd-actions">';
-  html += '<a class="gd-action-row" href="' + HYDEA.whatsapp + '" target="_blank" rel="noopener">' + SVG_FLAG + '<span>Laporkan Masalah</span>' + SVG_CHEVRON_R + '</a>';
-  html += '<button type="button" class="gd-action-row" id="gdShareBtn">' + SVG_SHARE + '<span>Bagikan Game</span>' + SVG_CHEVRON_R + '</button>';
+  html += '<a class="gd-action-row" href="' + HYDEA.whatsapp + '" target="_blank" rel="noopener">' + GD_SVG_FLAG + '<span>Laporkan Masalah</span>' + GD_SVG_CHEVRON_R + '</a>';
+  html += '<button type="button" class="gd-action-row" id="gdShareBtn">' + GD_SVG_SHARE + '<span>Bagikan Game</span>' + GD_SVG_CHEVRON_R + '</button>';
   html += '</div>';
 
-  /* Identity links */
   html += '<div class="gd-identity-links">';
-  html += '<a href="' + HYDEA.whatsapp + '" target="_blank" rel="noopener">' + SVG_CHAT + ' Saluran Resmi</a>';
-  html += '<a href="' + HYDEA.youtube + '" target="_blank" rel="noopener">' + SVG_PLAY + ' Tutorial Download</a>';
+  html += '<a href="' + HYDEA.whatsapp + '" target="_blank" rel="noopener">' + GD_SVG_CHAT + ' Saluran Resmi</a>';
+  html += '<a href="' + HYDEA.youtube + '" target="_blank" rel="noopener">' + GD_SVG_PLAY + ' Tutorial Download</a>';
   html += '</div>';
 
   html += '</div>'; /* /gd-main */
 
-  /* SIDEBAR DOWNLOAD (desktop) */
   html += '<aside class="gd-side">';
   html += '<div class="gd-download-panel">';
   html += '<div class="gd-download-head">' + accessPill + '<h2>Download Game</h2></div>';
@@ -245,24 +234,23 @@ function buildDetailPage(game) {
 
   if (primary) {
     html += '<a class="gd-download-btn" href="' + escapeHtml(primary.url) + '" target="_blank" rel="noopener">' +
-      SVG_DOWNLOAD + '<span>' + escapeHtml(primary.label) + '</span>' + SVG_CHEVRON_R +
+      GD_SVG_DOWNLOAD + '<span>' + escapeHtml(primary.label) + '</span>' + GD_SVG_CHEVRON_R +
     '</a>';
   }
 
   mirrors.forEach(function(l) {
     html += '<a class="gd-mirror-btn" href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener">' +
-      SVG_LINK + '<span>' + escapeHtml(l.label || 'Mirror') + '</span>' + SVG_CHEVRON_R +
+      GD_SVG_LINK + '<span>' + escapeHtml(l.label || 'Mirror') + '</span>' + GD_SVG_CHEVRON_R +
     '</a>';
   });
 
   html += '<p class="gd-download-note">File dan petunjuk tersedia di halaman download.</p>';
-  html += '<a class="gd-download-guide" href="/cara.html">Panduan download ' + SVG_CHEVRON_R + '</a>';
+  html += '<a class="gd-download-guide" href="/cara.html">Panduan download ' + GD_SVG_CHEVRON_R + '</a>';
   html += '</div>';
   html += '</aside>';
 
   html += '</div>'; /* /gd-content */
 
-  /* Modal About */
   if (about) {
     html += '<div class="hermes-modal" id="modalAbout" role="dialog" aria-modal="true">' +
       '<div class="hermes-modal-card">' +
@@ -275,7 +263,6 @@ function buildDetailPage(game) {
   return html;
 }
 
-/* ---------- Sticky bottom download (mobile) ---------- */
 function buildStickyDownload(game) {
   if (!game.link) return null;
   var version = escapeHtml(game.version || '—');
@@ -289,14 +276,13 @@ function buildStickyDownload(game) {
       '<strong class="gd-sticky-version">' + version + '</strong>' +
     '</div>' +
     '<a class="gd-sticky-btn" href="' + escapeHtml(game.link) + '" target="_blank" rel="noopener">' +
-      SVG_DOWNLOAD +
+      GD_SVG_DOWNLOAD +
       '<span>' + label + '</span>' +
-      SVG_CHEVRON_R +
+      GD_SVG_CHEVRON_R +
     '</a>';
   return bar;
 }
 
-/* ---------- Suggestions ---------- */
 function buildSuggestions(allGames, current) {
   var curTags = (current.tags || []).map(function(t) { return String(t).toLowerCase(); });
   var curId = gameId(current);
@@ -332,8 +318,8 @@ function renderSuggestions(games, current) {
         '<p class="gd-related-sub">Rekomendasi game dari hydea last of kitty</p>' +
       '</div>' +
       '<div class="gd-related-nav">' +
-        '<button class="gd-nav-btn" data-rail-scroll="gdSuggestRail" data-dir="-1" aria-label="Geser kiri">' + SVG_CHEVRON_L + '</button>' +
-        '<button class="gd-nav-btn" data-rail-scroll="gdSuggestRail" data-dir="1" aria-label="Geser kanan">' + SVG_CHEVRON_R + '</button>' +
+        '<button class="gd-nav-btn" data-rail-scroll="gdSuggestRail" data-dir="-1" aria-label="Geser kiri">' + GD_SVG_CHEVRON_L + '</button>' +
+        '<button class="gd-nav-btn" data-rail-scroll="gdSuggestRail" data-dir="1" aria-label="Geser kanan">' + GD_SVG_CHEVRON_R + '</button>' +
       '</div>' +
     '</div>' +
     '<div class="gd-related-rail" id="gdSuggestRail">' + cards + '</div>' +
@@ -342,7 +328,6 @@ function renderSuggestions(games, current) {
   if (typeof bindRailButtons === 'function') bindRailButtons();
 }
 
-/* ---------- Init detail ---------- */
 async function initDetailPage() {
   var slug = getQueryParam('slug');
   var root = document.getElementById('detailRoot');
@@ -379,13 +364,11 @@ async function initDetailPage() {
 
     root.innerHTML = buildDetailPage(game);
 
-    /* Sticky bar mobile */
     var oldBar = document.getElementById('gdSticky');
     if (oldBar) oldBar.remove();
     var stickyBar = buildStickyDownload(game);
     if (stickyBar) document.body.appendChild(stickyBar);
 
-    /* Hero slider */
     var shots = getScreenshots(game);
     var slideEls = root.querySelectorAll('.gd-slide');
     var heroCounter = document.getElementById('gdHeroCounter');
@@ -411,7 +394,6 @@ async function initDetailPage() {
       });
     });
 
-    /* Tabs */
     root.querySelectorAll('.gd-tab').forEach(function(tab) {
       tab.addEventListener('click', function() {
         var targetId = tab.getAttribute('data-tab');
@@ -423,12 +405,10 @@ async function initDetailPage() {
       });
     });
 
-    /* Copy pw */
     root.querySelectorAll('[data-copy]').forEach(function(btn) {
       btn.addEventListener('click', function() { copyText(btn.dataset.copy); });
     });
 
-    /* Modal About */
     root.querySelectorAll('[data-modal]').forEach(function(btn) {
       btn.addEventListener('click', function() {
         var modal = document.getElementById(btn.getAttribute('data-modal'));
@@ -448,7 +428,6 @@ async function initDetailPage() {
       }
     });
 
-    /* Goto gallery */
     var goto = document.getElementById('gdGotoShots');
     var gallerySec = document.getElementById('gdGallery');
     if (goto && gallerySec) {
@@ -458,7 +437,6 @@ async function initDetailPage() {
       });
     }
 
-    /* Gallery carousel */
     var rail = document.getElementById('gdShotsRail');
     var counter = document.getElementById('gdShotsCounter');
     if (rail) {
@@ -486,7 +464,6 @@ async function initDetailPage() {
       updateCounter();
     }
 
-    /* Share */
     var shareBtn = document.getElementById('gdShareBtn');
     if (shareBtn) {
       shareBtn.addEventListener('click', async function() {
@@ -513,7 +490,6 @@ async function initDetailPage() {
   var style = document.createElement('style');
   style.id = 'gd-style';
   style.textContent = `
-/* Hide koycash tabs/footer on detail — keep header only */
 body.page-detail .kc-tabs,
 body.page-detail .kc-footer,
 body.page-detail .hermes-topnav { display: none !important; }
@@ -541,7 +517,6 @@ body.page-detail .kc-detail-main{
 .gd-breadcrumb .sep{opacity:.5}
 .gd-breadcrumb .current{color:#f5f5f5;font-weight:600}
 
-/* ===== HERO: image 16:9 + poster overlap ===== */
 .gd-hero{position:relative;margin-bottom:18px}
 .gd-hero-media{
   position:relative;
@@ -654,7 +629,6 @@ a.gd-genre:hover{border-color:#edff45;color:#edff45}
 .gd-shot-link svg{width:15px;height:15px;display:block}
 .gd-shot-link:hover{color:#edff45}
 
-/* ===== META STRIP 2x2 ===== */
 .gd-meta{
   display:grid;grid-template-columns:1fr 1fr;
   background:rgba(0,0,25,.55);
@@ -700,7 +674,6 @@ a.gd-genre:hover{border-color:#edff45;color:#edff45}
 .gd-os img{width:20px;height:20px;object-fit:contain;display:block}
 .gd-os.gd-os-text{width:auto;padding:0 10px;font-family:'Oswald',sans-serif;font-size:10px;font-weight:700;color:#f5f5f5}
 
-/* ===== CONTENT ===== */
 .gd-content{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}
 
 .gd-tabs{
@@ -721,14 +694,8 @@ a.gd-genre:hover{border-color:#edff45;color:#edff45}
 .gd-tab:hover{color:#edff45}
 .gd-tab.is-active{background:rgba(237,255,69,.14);color:#edff45}
 
-.gd-section{
-  padding:16px 0 20px;
-  border-bottom:1px solid rgba(255,255,255,.08);
-}
-.gd-section-head{
-  display:flex;justify-content:space-between;align-items:flex-end;
-  gap:12px;margin-bottom:12px;
-}
+.gd-section{padding:16px 0 20px;border-bottom:1px solid rgba(255,255,255,.08)}
+.gd-section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}
 .gd-section-title{
   font-family:'Oswald',sans-serif;font-size:20px;font-weight:700;
   margin:0 0 4px;color:#f5f5f5;letter-spacing:-.01em;
@@ -753,7 +720,6 @@ a.gd-genre:hover{border-color:#edff45;color:#edff45}
 .gd-inline-btn svg{width:13px;height:13px}
 .gd-inline-btn:hover{border-color:#edff45;color:#edff45}
 
-/* Gallery */
 .gd-gallery-controls{display:flex;gap:6px;align-items:center;flex-shrink:0}
 .gd-gallery-counter{
   font-family:'Oswald',sans-serif;font-size:12px;font-weight:600;
@@ -781,7 +747,6 @@ a.gd-genre:hover{border-color:#edff45;color:#edff45}
   font-size:8px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
 }
 
-/* Info list */
 .gd-info-list{list-style:none;margin:0;padding:0}
 .gd-info-row{
   display:flex;justify-content:space-between;align-items:center;
@@ -798,7 +763,6 @@ a.gd-genre:hover{border-color:#edff45;color:#edff45}
   color:#f5f5f5;text-align:right;
 }
 
-/* Actions */
 .gd-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 14px}
 .gd-action-row{
   display:flex;align-items:center;gap:8px;
@@ -816,10 +780,7 @@ a.gd-genre:hover{border-color:#edff45;color:#edff45}
 .gd-action-row svg:last-child{width:14px;height:14px;opacity:.7;margin-left:auto;flex-shrink:0}
 .gd-action-row:hover{border-color:#edff45;color:#edff45}
 
-/* Identity links */
-.gd-identity-links{
-  display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px;
-}
+.gd-identity-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
 .gd-identity-links a{
   display:inline-flex;align-items:center;gap:6px;
   padding:8px 12px;border-radius:6px;
@@ -832,7 +793,6 @@ a.gd-genre:hover{border-color:#edff45;color:#edff45}
 .gd-identity-links a svg{width:13px;height:13px}
 .gd-identity-links a:hover{border-color:#edff45;color:#edff45}
 
-/* Sidebar download */
 .gd-side{min-width:0}
 .gd-download-panel{
   background:rgba(0,0,25,.6);
@@ -883,7 +843,6 @@ a.gd-genre:hover{border-color:#edff45;color:#edff45}
 }
 .gd-download-guide svg{width:13px;height:13px}
 
-/* Password box */
 .gd-pw-box{
   display:flex;align-items:center;justify-content:space-between;
   gap:8px;padding:10px 12px;margin-bottom:12px;
@@ -898,7 +857,6 @@ a.gd-genre:hover{border-color:#edff45;color:#edff45}
   text-transform:uppercase;cursor:pointer;
 }
 
-/* Related */
 .gd-related{margin-top:26px;margin-bottom:30px}
 .gd-related-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:12px}
 .gd-related-title{
@@ -954,10 +912,8 @@ a.gd-genre:hover{border-color:#edff45;color:#edff45}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 
-/* Sticky mobile hidden desktop */
 .gd-sticky{display:none}
 
-/* ===== MOBILE ===== */
 @media (max-width:768px){
   body.page-detail .kc-detail-main{
     padding:76px 16px 108px !important;
@@ -1021,7 +977,6 @@ a.gd-genre:hover{border-color:#edff45;color:#edff45}
   .gd-related-card{width:118px}
   .gd-related-title{font-size:11px}
 
-  /* Sticky bottom */
   .gd-sticky{
     display:flex;
     position:fixed;left:0;right:0;bottom:0;z-index:140;
